@@ -28,6 +28,8 @@ Teraz pokazuje wszystko, co jest nadawane. Program kanału odtwarza minione audy
 
 Program, który jeszcze się nie zaczął, ma w akcjach Przypomnij: powiadomienie przychodzi 5 minut przed początkiem. Więcej, Przypomnienia pokazuje listę; wybierz jedno, aby je anulować.
 
+Wśród akcji programu jest Dodaj do kalendarza: udostępnia plik kalendarza z tytułem, kanałem i godzinami. Wybierz Kalendarz, aby go dodać.
+
 # Odtwarzacz
 
 Na iPhonie i iPadzie Minimalizuj utrzymuje odtwarzanie w miniodtwarzaczu nad kartami. Stuknij tytuł lub wideo, aby go rozwinąć. Pauza i Zatrzymaj odtwarzanie to osobne przyciski. Rozwinięty odtwarzacz oferuje Dźwięk, Napisy, Nagraj, Miejsce odtwarzania, AirPlay i Pełny ekran. Klawisze: A dźwięk, S napisy, F pełny ekran, Escape minimalizuje. Z VoiceOver dwukrotne stuknięcie dwoma palcami odtwarza i wstrzymuje.

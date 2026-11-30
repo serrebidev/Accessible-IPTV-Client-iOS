@@ -28,6 +28,8 @@ On now lists everything airing. A channel's guide plays past programmes marked c
 
 A programme that has not started has Remind me in its actions: a notification comes 5 minutes before it starts. More, Reminders lists them; pick one to cancel it.
 
+A programme’s actions include Add to Calendar: it shares a calendar file with the title, channel and times. Choose Calendar to add it.
+
 # Player
 
 On iPhone and iPad, Minimize keeps playback running in a miniplayer above the tabs. Tap its title or video to expand it. Pause and Stop playback are separate controls. The expanded player has Audio, Subtitles, Record, Playback destination, AirPlay and Full screen. Keys: A for audio, S for subtitles, F for full screen, Escape to minimize. With VoiceOver, a two-finger double tap plays and pauses.

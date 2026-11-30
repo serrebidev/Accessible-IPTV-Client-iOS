@@ -28,6 +28,8 @@ A Most műsoron mindent felsorol, ami éppen megy. Egy csatorna műsorújsága l
 
 A még el nem kezdődött műsor műveletei között van az Emlékeztessen: 5 perccel a kezdés előtt értesítés érkezik. A Továbbiak, Emlékeztetők felsorolja őket; válasszon egyet a törléséhez.
 
+A műsor műveletei között van a Hozzáadás a naptárhoz: megoszt egy naptárfájlt a címmel, a csatornával és az időpontokkal. A hozzáadáshoz válassza a Naptárt.
+
 # Lejátszó
 
 iPhone-on és iPaden a Kis méret gomb után a lejátszás a lapfülek feletti minilejátszóban folytatódik. A címre vagy videóra koppintva újra megnyitható. A szüneteltetés és a lejátszás leállítása külön vezérlő. A nagy lejátszóban hang, felirat, rögzítés, lejátszási cél, AirPlay és teljes képernyő érhető el. Billentyűk: A hangsáv, S felirat, F teljes képernyő, Escape kis méret. VoiceOverrel a kétujjas dupla koppintás indít és szüneteltet.

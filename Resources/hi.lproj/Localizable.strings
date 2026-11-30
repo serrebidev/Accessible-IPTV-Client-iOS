@@ -21,6 +21,8 @@
 "add_m3u_file" = "M3U फ़ाइल जोड़ें";
 "add_sources" = "स्रोत जोड़ें";
 "add_stalker" = "Stalker जोड़ें";
+"add_to_calendar" = "कैलेंडर में जोड़ें";
+"add_to_calendar_failed" = "कैलेंडर फ़ाइल नहीं बनाई जा सकी।";
 "add_xtream" = "Xtream जोड़ें";
 "added_favorite" = "%1$@ जोड़ा गया।";
 "airplay_audio_stopped" = "AirPlay ऑडियो डिस्कनेक्ट हुआ";
@@ -39,6 +41,9 @@
 "audio_track_desc" = "चल रही सामग्री के ऑडियो ट्रैक बताता है या बताए गए पर जाता है।";
 "audio_track_set" = "ऑडियो: %1$@";
 "auto_next_episode" = "अगला एपिसोड अपने आप चलाएँ";
+"back_10" = "10 सेकंड पीछे";
+"back_10_seconds" = "10 सेकंड पीछे";
+"back_1_min" = "1 मिनट पीछे";
 "backup_heading" = "बैकअप";
 "browse" = "ब्राउज़ करें";
 "buffer_seconds" = "बफ़र (सेकंड)";
@@ -115,6 +120,9 @@
 "filter" = "फ़िल्टर";
 "find_channels" = "चैनल खोजें";
 "find_channels_desc" = "नाम, नंबर या समूह से लाइव चैनल खोजता है।";
+"forward_10" = "10 सेकंड आगे";
+"forward_10_seconds" = "10 सेकंड आगे";
+"forward_1_min" = "1 मिनट आगे";
 "from_time" = "से";
 "from_time_desc" = "पूछे गए समय की शुरुआत।";
 "full_screen" = "पूर्ण स्क्रीन";
@@ -154,6 +162,8 @@
 "minutes" = "मिनट";
 "more" = "और";
 "movies" = "फ़िल्में";
+"mute" = "म्यूट करें";
+"muted" = "म्यूट है";
 "n_of_m" = "%2$@ में से %1$@";
 "name_search_desc" = "नाम या उसका हिस्सा।";
 "next_episode" = "अगला एपिसोड";
@@ -161,6 +171,7 @@
 "next_programme" = "आगे: %1$@";
 "no" = "नहीं";
 "no_audio_tracks" = "कोई ऑडियो ट्रैक नहीं।";
+"no_calendar_app" = "कोई कैलेंडर ऐप नहीं है।";
 "no_catchup" = "इसका कैच-अप नहीं है।";
 "no_external_player" = "कोई दूसरा प्लेयर इंस्टॉल नहीं है।";
 "no_guide" = "अभी गाइड नहीं है।";
@@ -174,6 +185,7 @@
 "no_reminders" = "कोई रिमाइंडर नहीं";
 "no_sources" = "अभी कोई स्रोत नहीं है। सेटिंग्स में एक जोड़ें।";
 "no_subtitles" = "कोई उपशीर्षक नहीं।";
+"not_enough_space" = "जगह कम है। %1$@ खाली है।";
 "not_settings_file" = "यह सेटिंग फ़ाइल नहीं है";
 "nothing_to_continue" = "जारी रखने को कुछ नहीं";
 "now_programme" = "अभी: %1$@";
@@ -207,6 +219,9 @@
 "playback_heading" = "प्लेबैक";
 "playback_log_copied" = "प्लेबैक लॉग कॉपी हो गया।";
 "playback_log_empty" = "अभी कोई प्लेबैक लॉग नहीं है।";
+"playback_time" = "बीता समय: %1$@, कुल: %2$@, शेष: %3$@";
+"playback_time_button" = "समय";
+"playback_time_no_total" = "बीता समय: %1$@";
 "playback_unavailable" = "कुछ नहीं चल रहा है। पहले चैनल चुनें।";
 "player_title" = "%1$@";
 "playing" = "चल रहा है";
@@ -382,11 +397,16 @@
 "subtitles_off" = "बंद";
 "subtitles_set" = "उपशीर्षक: %1$@";
 "system_subtitles" = "सिस्टम उपशीर्षक";
+"time" = "समय";
+"time_position" = "%1$@ / %2$@, %3$@ बाकी";
+"time_unknown" = "अभी कोई समय नहीं है।";
 "to_time" = "तक";
 "to_time_desc" = "पूछे गए समय का अंत।";
 "track_n" = "ट्रैक %1$ld";
 "tune_channel" = "चैनल चलाएँ";
 "tune_channel_desc" = "आपकी सूची से नाम या नंबर से लाइव चैनल चलाता है।";
+"unmute" = "अनम्यूट करें";
+"unmuted" = "अनम्यूट है";
 "until" = "%1$@, %2$@ तक";
 "up_to_date" = "नवीनतम है।";
 "update_available" = "संस्करण %1$@ उपलब्ध";

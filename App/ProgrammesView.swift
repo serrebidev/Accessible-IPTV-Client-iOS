@@ -27,6 +27,7 @@ struct ProgrammesView: View {
 	@State private var loaded = false
 	@State private var window = Self.windowSize
 	@State private var lastSearch = ""
+	@State private var calendarShare: CalendarShareItem?
 	@AccessibilityFocusState private var focus: String?
 
 	/// How many rows the list is given at once; the rest are one More row away. SwiftUI
@@ -120,6 +121,11 @@ struct ProgrammesView: View {
 		.onChange(of: filter) { _, q in
 			if mode == .search { queueSearch(q) } else { window = Self.windowSize; refreshShown() }
 		}
+		#if !os(tvOS)
+		.sheet(item: $calendarShare) { item in
+			ActivityShareSheet(items: [item.url])
+		}
+		#endif
 	}
 
 	/// Rebuilds what the list shows from [all] and the filter. Runs when data or the
@@ -298,6 +304,15 @@ struct ProgrammesView: View {
 						say(L("reminder_set", p.title, Format.dateTime(p.start)))
 					} catch { say(L("reminder_failed", p.title)) }
 				}
+			})
+		}
+		#endif
+		#if !os(tvOS)
+		// No share sheet on tvOS, so no calendar action there.
+		if p.stop > now {
+			actions.append(RowAction(L("add_to_calendar")) {
+				if let url = CalendarICS.file(for: p, channel: ch) { calendarShare = CalendarShareItem(url: url) }
+				else { say(L("add_to_calendar_failed")) }
 			})
 		}
 		#endif

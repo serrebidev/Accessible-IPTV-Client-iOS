@@ -21,6 +21,8 @@
 "add_m3u_file" = "Добавить файл M3U";
 "add_sources" = "Добавить источники";
 "add_stalker" = "Добавить Stalker";
+"add_to_calendar" = "Добавить в календарь";
+"add_to_calendar_failed" = "Не удалось создать файл календаря.";
 "add_xtream" = "Добавить Xtream";
 "added_favorite" = "%1$@ добавлен.";
 "airplay_audio_stopped" = "Звук AirPlay отключён";
@@ -39,6 +41,9 @@
 "audio_track_desc" = "Перечисляет звуковые дорожки или переключает на указанную.";
 "audio_track_set" = "Звук: %1$@";
 "auto_next_episode" = "Автоматически воспроизводить следующую серию";
+"back_10" = "Назад 10 с";
+"back_10_seconds" = "Назад на 10 секунд";
+"back_1_min" = "Назад 1 мин";
 "backup_heading" = "Резервная копия";
 "browse" = "Обзор";
 "buffer_seconds" = "Буфер (секунды)";
@@ -115,6 +120,9 @@
 "filter" = "Фильтр";
 "find_channels" = "Найти каналы";
 "find_channels_desc" = "Находит каналы по названию, номеру или группе.";
+"forward_10" = "Вперёд 10 с";
+"forward_10_seconds" = "Вперёд на 10 секунд";
+"forward_1_min" = "Вперёд 1 мин";
 "from_time" = "С";
 "from_time_desc" = "Начало запрошенного времени.";
 "full_screen" = "Во весь экран";
@@ -154,6 +162,8 @@
 "minutes" = "Минуты";
 "more" = "Ещё";
 "movies" = "Фильмы";
+"mute" = "Выключить звук";
+"muted" = "Звук выключен";
 "n_of_m" = "%1$@ из %2$@";
 "name_search_desc" = "Название или его часть.";
 "next_episode" = "Следующая серия";
@@ -161,6 +171,7 @@
 "next_programme" = "Далее: %1$@";
 "no" = "Нет";
 "no_audio_tracks" = "Нет звуковых дорожек.";
+"no_calendar_app" = "Нет приложения календаря.";
 "no_catchup" = "Архива нет.";
 "no_external_player" = "Другой плеер не установлен.";
 "no_guide" = "Программы пока нет.";
@@ -174,6 +185,7 @@
 "no_reminders" = "Нет напоминаний";
 "no_sources" = "Источников пока нет. Добавьте его в настройках.";
 "no_subtitles" = "Субтитров нет.";
+"not_enough_space" = "Не хватает места. Свободно %1$@.";
 "not_settings_file" = "Это не файл настроек";
 "nothing_to_continue" = "Нечего продолжать";
 "now_programme" = "Сейчас: %1$@";
@@ -207,6 +219,9 @@
 "playback_heading" = "Воспроизведение";
 "playback_log_copied" = "Журнал воспроизведения скопирован.";
 "playback_log_empty" = "Журнал воспроизведения пока пуст.";
+"playback_time" = "Прошло: %1$@, всего: %2$@, осталось: %3$@";
+"playback_time_button" = "Время";
+"playback_time_no_total" = "Прошло: %1$@";
 "playback_unavailable" = "Ничего не воспроизводится. Сначала выберите канал.";
 "player_title" = "%1$@";
 "playing" = "Воспроизведение";
@@ -382,11 +397,16 @@
 "subtitles_off" = "Выключены";
 "subtitles_set" = "Субтитры: %1$@";
 "system_subtitles" = "Системные субтитры";
+"time" = "Время";
+"time_position" = "%1$@ из %2$@, осталось %3$@";
+"time_unknown" = "Времени пока нет.";
 "to_time" = "До";
 "to_time_desc" = "Конец запрошенного времени.";
 "track_n" = "Дорожка %1$ld";
 "tune_channel" = "Включить канал";
 "tune_channel_desc" = "Включает прямой канал из вашего списка по названию или номеру.";
+"unmute" = "Включить звук";
+"unmuted" = "Звук включён";
 "until" = "%1$@, до %2$@";
 "up_to_date" = "Обновлений нет.";
 "update_available" = "Доступна версия %1$@";

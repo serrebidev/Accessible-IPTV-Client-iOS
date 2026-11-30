@@ -26,7 +26,8 @@ SECTIONS = [
     ["s3", "s4", "s5", "s6"],
     ["s8"],
     [KEEP, "s11"],
-    None,  # Guide: every paragraph kept
+    # Guide: Android's Add to calendar opens a calendar app; iOS shares an .ics file instead.
+    [KEEP, KEEP, "CALENDAR"],
     # Player: one shared provider stream per device is Android-only; "cast" follows s20.
     ["s15", "s16", KEEP, "s18", KEEP, "s20", DROP, "EPISODES", KEEP],
     # Recordings: HLS requests one at a time is Android-only.
@@ -34,6 +35,23 @@ SECTIONS = [
     ["s26"],
     ["s28"],
 ]
+
+CALENDAR = {
+    'en': 'A programme’s actions include Add to Calendar: it shares a calendar file with the title, channel and times. Choose Calendar to add it.',
+    'ar': 'من إجراءات البرنامج إضافة إلى التقويم: يشارك ملف تقويم فيه العنوان والقناة والأوقات. اختر التقويم لإضافته.',
+    'de': 'Zu den Aktionen einer Sendung gehört Zum Kalender hinzufügen: Es teilt eine Kalenderdatei mit Titel, Sender und Zeiten. Wähle Kalender, um sie hinzuzufügen.',
+    'es': 'Las acciones de un programa incluyen Añadir al calendario: comparte un archivo de calendario con el título, el canal y las horas. Elige Calendario para añadirlo.',
+    'fr': 'Les actions d’un programme comprennent Ajouter au calendrier : un fichier de calendrier avec le titre, la chaîne et les horaires est partagé. Choisissez Calendrier pour l’ajouter.',
+    'hi': 'कार्यक्रम की कार्रवाइयों में कैलेंडर में जोड़ें है: यह शीर्षक, चैनल और समय वाली कैलेंडर फ़ाइल साझा करता है। जोड़ने के लिए कैलेंडर चुनें।',
+    'hu': 'A műsor műveletei között van a Hozzáadás a naptárhoz: megoszt egy naptárfájlt a címmel, a csatornával és az időpontokkal. A hozzáadáshoz válassza a Naptárt.',
+    'it': 'Tra le azioni di un programma c’è Aggiungi al calendario: condivide un file di calendario con titolo, canale e orari. Scegli Calendario per aggiungerlo.',
+    'ja': '番組の操作にはカレンダーに追加があります。タイトル、チャンネル、時刻を含むカレンダーファイルを共有します。カレンダーを選ぶと追加されます。',
+    'pl': 'Wśród akcji programu jest Dodaj do kalendarza: udostępnia plik kalendarza z tytułem, kanałem i godzinami. Wybierz Kalendarz, aby go dodać.',
+    'pt-BR': 'As ações de um programa incluem Adicionar ao calendário: compartilha um arquivo de calendário com o título, o canal e os horários. Escolha Calendário para adicioná-lo.',
+    'ru': 'Среди действий передачи есть Добавить в календарь: открывается отправка файла календаря с названием, каналом и временем. Выберите Календарь, чтобы добавить его.',
+    'tr': 'Bir programın işlemleri arasında Takvime ekle vardır: başlık, kanal ve saatleri içeren bir takvim dosyası paylaşır. Eklemek için Takvim’i seçin.',
+    'zh-Hans': '节目的操作中有“添加到日历”：它会共享一个包含标题、频道和时间的日历文件。选择“日历”即可添加。',
+}
 
 EPISODES = {
     'en': 'An episode has Previous episode and Next episode buttons. With Play the next episode automatically on in Settings, the next episode starts 10 seconds after one ends; Play now starts it at once, Cancel stops it.',
@@ -361,7 +379,7 @@ def main():
             for b, r in zip(paras, rule):
                 if r == DROP:
                     continue
-                out.append(b if r == KEEP else EPISODES[lang] if r == "EPISODES" else t[r])
+                out.append(b if r == KEEP else EPISODES[lang] if r == "EPISODES" else CALENDAR[lang] if r == "CALENDAR" else t[r])
                 if r != "s20":
                     continue
                 out.append(" ".join(EXTRA[key][ORDER.index(lang)] for key in ["video_cast_help", "video_cast_prepare_help", "video_cast_tracks"]))

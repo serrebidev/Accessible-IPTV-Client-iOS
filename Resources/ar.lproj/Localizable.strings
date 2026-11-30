@@ -21,6 +21,8 @@
 "add_m3u_file" = "إضافة ملف M3U";
 "add_sources" = "إضافة مصادر";
 "add_stalker" = "إضافة Stalker";
+"add_to_calendar" = "إضافة إلى التقويم";
+"add_to_calendar_failed" = "تعذّر إنشاء ملف التقويم.";
 "add_xtream" = "إضافة Xtream";
 "added_favorite" = "تمت إضافة %1$@.";
 "airplay_audio_stopped" = "تم فصل صوت AirPlay";
@@ -39,6 +41,9 @@
 "audio_track_desc" = "يسرد مسارات الصوت لما يُعرض أو ينتقل إلى المسار المذكور.";
 "audio_track_set" = "الصوت: %1$@";
 "auto_next_episode" = "تشغيل الحلقة التالية تلقائيًا";
+"back_10" = "رجوع 10 ثوانٍ";
+"back_10_seconds" = "رجوع 10 ثوانٍ";
+"back_1_min" = "رجوع دقيقة";
 "backup_heading" = "النسخ الاحتياطي";
 "browse" = "تصفح";
 "buffer_seconds" = "التخزين المؤقت (ثوانٍ)";
@@ -115,6 +120,9 @@
 "filter" = "تصفية";
 "find_channels" = "العثور على القنوات";
 "find_channels_desc" = "يعثر على قنوات البث المباشر بالاسم أو الرقم أو المجموعة.";
+"forward_10" = "تقديم 10 ثوانٍ";
+"forward_10_seconds" = "تقديم 10 ثوانٍ";
+"forward_1_min" = "تقديم دقيقة";
 "from_time" = "من";
 "from_time_desc" = "بداية الوقت المطلوب.";
 "full_screen" = "ملء الشاشة";
@@ -154,6 +162,8 @@
 "minutes" = "دقائق";
 "more" = "المزيد";
 "movies" = "أفلام";
+"mute" = "كتم الصوت";
+"muted" = "مكتوم";
 "n_of_m" = "%1$@ من %2$@";
 "name_search_desc" = "اسم أو جزء منه.";
 "next_episode" = "الحلقة التالية";
@@ -161,6 +171,7 @@
 "next_programme" = "التالي: %1$@";
 "no" = "لا";
 "no_audio_tracks" = "لا مسارات صوت.";
+"no_calendar_app" = "لا يوجد تطبيق تقويم.";
 "no_catchup" = "لا مشاهدة لاحقة لهذا.";
 "no_external_player" = "لا يوجد مشغل آخر مثبت.";
 "no_guide" = "لا يوجد دليل بعد.";
@@ -174,6 +185,7 @@
 "no_reminders" = "لا توجد تذكيرات";
 "no_sources" = "لا توجد مصادر بعد. أضف مصدرًا في الإعدادات.";
 "no_subtitles" = "لا ترجمة.";
+"not_enough_space" = "مساحة غير كافية. المتاح %1$@.";
 "not_settings_file" = "ليس ملف إعدادات";
 "nothing_to_continue" = "لا شيء لمتابعته";
 "now_programme" = "الآن: %1$@";
@@ -207,6 +219,9 @@
 "playback_heading" = "التشغيل";
 "playback_log_copied" = "تم نسخ سجل التشغيل.";
 "playback_log_empty" = "لا يوجد سجل تشغيل بعد.";
+"playback_time" = "المنقضي %1$@، الإجمالي %2$@، المتبقي %3$@";
+"playback_time_button" = "الوقت";
+"playback_time_no_total" = "المنقضي %1$@";
 "playback_unavailable" = "لا يوجد تشغيل. اختر قناة أولًا.";
 "player_title" = "%1$@";
 "playing" = "قيد التشغيل";
@@ -382,11 +397,16 @@
 "subtitles_off" = "إيقاف";
 "subtitles_set" = "الترجمة: %1$@";
 "system_subtitles" = "ترجمة النظام";
+"time" = "الوقت";
+"time_position" = "%1$@ من %2$@، يتبقى %3$@";
+"time_unknown" = "لا يوجد وقت بعد.";
 "to_time" = "حتى";
 "to_time_desc" = "نهاية الوقت المطلوب.";
 "track_n" = "المسار %1$ld";
 "tune_channel" = "تشغيل قناة";
 "tune_channel_desc" = "يشغّل قناة مباشرة من قائمتك بالاسم أو الرقم.";
+"unmute" = "إلغاء كتم الصوت";
+"unmuted" = "غير مكتوم";
 "until" = "%1$@، حتى %2$@";
 "up_to_date" = "محدث.";
 "update_available" = "الإصدار %1$@ متاح";

@@ -21,6 +21,8 @@
 "add_m3u_file" = "添加 M3U 文件";
 "add_sources" = "添加播放源";
 "add_stalker" = "添加 Stalker";
+"add_to_calendar" = "添加到日历";
+"add_to_calendar_failed" = "无法创建日历文件。";
 "add_xtream" = "添加 Xtream";
 "added_favorite" = "已添加 %1$@。";
 "airplay_audio_stopped" = "AirPlay 音频已断开";
@@ -39,6 +41,9 @@
 "audio_track_desc" = "列出音轨或切换到指定音轨。";
 "audio_track_set" = "音轨: %1$@";
 "auto_next_episode" = "自动播放下一集";
+"back_10" = "后退 10 秒";
+"back_10_seconds" = "后退10秒";
+"back_1_min" = "后退 1 分钟";
 "backup_heading" = "备份";
 "browse" = "浏览";
 "buffer_seconds" = "缓冲(秒)";
@@ -115,6 +120,9 @@
 "filter" = "筛选";
 "find_channels" = "查找频道";
 "find_channels_desc" = "按名称、编号或分组查找直播频道。";
+"forward_10" = "前进 10 秒";
+"forward_10_seconds" = "前进10秒";
+"forward_1_min" = "前进 1 分钟";
 "from_time" = "开始";
 "from_time_desc" = "所问时间的开始。";
 "full_screen" = "全屏";
@@ -154,6 +162,8 @@
 "minutes" = "分钟";
 "more" = "更多";
 "movies" = "电影";
+"mute" = "静音";
+"muted" = "已静音";
 "n_of_m" = "%1$@ / %2$@";
 "name_search_desc" = "名称或其中一部分。";
 "next_episode" = "下一集";
@@ -161,6 +171,7 @@
 "next_programme" = "接下来: %1$@";
 "no" = "否";
 "no_audio_tracks" = "没有音轨。";
+"no_calendar_app" = "没有日历应用。";
 "no_catchup" = "此节目没有回看。";
 "no_external_player" = "没有安装其他播放器。";
 "no_guide" = "还没有节目单。";
@@ -174,6 +185,7 @@
 "no_reminders" = "没有提醒";
 "no_sources" = "还没有播放源。请在设置中添加。";
 "no_subtitles" = "没有字幕。";
+"not_enough_space" = "空间不足。可用 %1$@。";
 "not_settings_file" = "不是设置文件";
 "nothing_to_continue" = "没有可继续的内容";
 "now_programme" = "正在播出: %1$@";
@@ -207,6 +219,9 @@
 "playback_heading" = "播放";
 "playback_log_copied" = "已复制播放日志。";
 "playback_log_empty" = "暂无播放日志。";
+"playback_time" = "已播放：%1$@，总时长：%2$@，剩余：%3$@";
+"playback_time_button" = "时间";
+"playback_time_no_total" = "已播放：%1$@";
 "playback_unavailable" = "当前没有播放内容。请先选择频道。";
 "player_title" = "%1$@";
 "playing" = "正在播放";
@@ -382,11 +397,16 @@
 "subtitles_off" = "关闭";
 "subtitles_set" = "字幕: %1$@";
 "system_subtitles" = "系统字幕";
+"time" = "时间";
+"time_position" = "%1$@ / %2$@，还剩 %3$@";
+"time_unknown" = "尚无时间。";
 "to_time" = "结束";
 "to_time_desc" = "所问时间的结束。";
 "track_n" = "音轨 %1$ld";
 "tune_channel" = "播放频道";
 "tune_channel_desc" = "按名称或编号播放列表中的直播频道。";
+"unmute" = "取消静音";
+"unmuted" = "未静音";
 "until" = "%1$@,至 %2$@";
 "up_to_date" = "已是最新。";
 "update_available" = "有新版本 %1$@";

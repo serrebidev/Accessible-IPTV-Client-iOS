@@ -28,6 +28,8 @@ Eylemler rotoru: başka uygulamada oynat, favori, ayrıntılar, rehber, kaydet v
 
 Henüz başlamamış bir programın işlemlerinde Hatırlat vardır: başlamadan 5 dakika önce bildirim gelir. Diğer, Hatırlatıcılar bunları listeler; iptal etmek için birini seçin.
 
+Bir programın işlemleri arasında Takvime ekle vardır: başlık, kanal ve saatleri içeren bir takvim dosyası paylaşır. Eklemek için Takvim’i seçin.
+
 # Oynatıcı
 
 iPhone ve iPad’de Küçült, oynatmayı sekmelerin üzerindeki mini oynatıcıda sürdürür. Genişletmek için başlığa veya videoya dokunun. Duraklat ve Oynatmayı durdur ayrı denetimlerdir. Büyük oynatıcıda Ses, Altyazılar, Kaydet, Oynatma hedefi, AirPlay ve Tam ekran bulunur. Tuşlar: ses için A, altyazı için S, tam ekran için F, küçültmek için Escape. VoiceOver ile iki parmakla çift dokunma oynatır ve duraklatır.

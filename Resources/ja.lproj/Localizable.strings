@@ -21,6 +21,8 @@
 "add_m3u_file" = "M3U ファイルを追加";
 "add_sources" = "ソースを追加";
 "add_stalker" = "Stalker を追加";
+"add_to_calendar" = "カレンダーに追加";
+"add_to_calendar_failed" = "カレンダーファイルを作成できませんでした。";
 "add_xtream" = "Xtream を追加";
 "added_favorite" = "%1$@ を追加しました。";
 "airplay_audio_stopped" = "AirPlay音声が切断されました";
@@ -39,6 +41,9 @@
 "audio_track_desc" = "音声トラックを一覧にするか、指定のものに切り替えます。";
 "audio_track_set" = "音声: %1$@";
 "auto_next_episode" = "次のエピソードを自動再生";
+"back_10" = "10秒戻る";
+"back_10_seconds" = "10秒戻る";
+"back_1_min" = "1分戻る";
 "backup_heading" = "バックアップ";
 "browse" = "ブラウズ";
 "buffer_seconds" = "バッファ (秒)";
@@ -115,6 +120,9 @@
 "filter" = "絞り込み";
 "find_channels" = "チャンネルを検索";
 "find_channels_desc" = "名前、番号、グループでライブチャンネルを検索します。";
+"forward_10" = "10秒進む";
+"forward_10_seconds" = "10秒進む";
+"forward_1_min" = "1分進む";
 "from_time" = "開始";
 "from_time_desc" = "尋ねられた時間の開始時刻。";
 "full_screen" = "全画面";
@@ -154,6 +162,8 @@
 "minutes" = "分";
 "more" = "その他";
 "movies" = "映画";
+"mute" = "ミュート";
+"muted" = "ミュート中";
 "n_of_m" = "%2$@ 中 %1$@";
 "name_search_desc" = "名前またはその一部。";
 "next_episode" = "次のエピソード";
@@ -161,6 +171,7 @@
 "next_programme" = "次: %1$@";
 "no" = "いいえ";
 "no_audio_tracks" = "音声トラックがありません。";
+"no_calendar_app" = "カレンダーアプリがありません。";
 "no_catchup" = "見逃し配信はありません。";
 "no_external_player" = "他のプレーヤーがありません。";
 "no_guide" = "番組表はまだありません。";
@@ -174,6 +185,7 @@
 "no_reminders" = "リマインダーはありません";
 "no_sources" = "ソースがありません。設定で追加してください。";
 "no_subtitles" = "字幕がありません。";
+"not_enough_space" = "容量不足です。空き %1$@。";
 "not_settings_file" = "設定ファイルではありません";
 "nothing_to_continue" = "続きはありません";
 "now_programme" = "放送中: %1$@";
@@ -207,6 +219,9 @@
 "playback_heading" = "再生";
 "playback_log_copied" = "再生ログをコピーしました。";
 "playback_log_empty" = "再生ログはまだありません。";
+"playback_time" = "経過: %1$@、合計: %2$@、残り: %3$@";
+"playback_time_button" = "時間";
+"playback_time_no_total" = "経過: %1$@";
 "playback_unavailable" = "何も再生していません。先にチャンネルを選んでください。";
 "player_title" = "%1$@";
 "playing" = "再生中";
@@ -382,11 +397,16 @@
 "subtitles_off" = "オフ";
 "subtitles_set" = "字幕: %1$@";
 "system_subtitles" = "システム字幕";
+"time" = "時間";
+"time_position" = "%2$@ 中 %1$@、残り %3$@";
+"time_unknown" = "時間はまだありません。";
 "to_time" = "終了";
 "to_time_desc" = "尋ねられた時間の終了時刻。";
 "track_n" = "トラック %1$ld";
 "tune_channel" = "チャンネルを再生";
 "tune_channel_desc" = "リストのライブチャンネルを名前または番号で再生します。";
+"unmute" = "ミュート解除";
+"unmuted" = "ミュート解除";
 "until" = "%1$@、%2$@ まで";
 "up_to_date" = "最新です。";
 "update_available" = "バージョン %1$@ があります";

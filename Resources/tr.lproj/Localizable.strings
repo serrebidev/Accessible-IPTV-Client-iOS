@@ -21,6 +21,8 @@
 "add_m3u_file" = "M3U dosyası ekle";
 "add_sources" = "Kaynak ekle";
 "add_stalker" = "Stalker ekle";
+"add_to_calendar" = "Takvime ekle";
+"add_to_calendar_failed" = "Takvim dosyası oluşturulamadı.";
 "add_xtream" = "Xtream ekle";
 "added_favorite" = "%1$@ eklendi.";
 "airplay_audio_stopped" = "AirPlay sesi bağlantısı kesildi";
@@ -39,6 +41,9 @@
 "audio_track_desc" = "Ses parçalarını listeler veya belirtilene geçer.";
 "audio_track_set" = "Ses: %1$@";
 "auto_next_episode" = "Sonraki bölümü otomatik oynat";
+"back_10" = "10 sn geri";
+"back_10_seconds" = "10 saniye geri";
+"back_1_min" = "1 dk geri";
 "backup_heading" = "Yedek";
 "browse" = "Göz at";
 "buffer_seconds" = "Arabellek (saniye)";
@@ -115,6 +120,9 @@
 "filter" = "Filtre";
 "find_channels" = "Kanal bul";
 "find_channels_desc" = "Canlı kanalları ad, numara veya gruba göre bulur.";
+"forward_10" = "10 sn ileri";
+"forward_10_seconds" = "10 saniye ileri";
+"forward_1_min" = "1 dk ileri";
 "from_time" = "Başlangıç";
 "from_time_desc" = "İstenen zamanın başlangıcı.";
 "full_screen" = "Tam ekran";
@@ -154,6 +162,8 @@
 "minutes" = "Dakika";
 "more" = "Diğer";
 "movies" = "Filmler";
+"mute" = "Sessize al";
+"muted" = "Sessizde";
 "n_of_m" = "%2$@ içinde %1$@";
 "name_search_desc" = "Bir ad veya bir kısmı.";
 "next_episode" = "Sonraki bölüm";
@@ -161,6 +171,7 @@
 "next_programme" = "Sonra: %1$@";
 "no" = "Hayır";
 "no_audio_tracks" = "Ses parçası yok.";
+"no_calendar_app" = "Takvim uygulaması yok.";
 "no_catchup" = "Bunun için geri izleme yok.";
 "no_external_player" = "Başka oynatıcı yüklü değil.";
 "no_guide" = "Henüz rehber yok.";
@@ -174,6 +185,7 @@
 "no_reminders" = "Hatırlatıcı yok";
 "no_sources" = "Henüz kaynak yok. Ayarlar’dan bir tane ekleyin.";
 "no_subtitles" = "Altyazı yok.";
+"not_enough_space" = "Yer yetersiz. Boş: %1$@.";
 "not_settings_file" = "Ayar dosyası değil";
 "nothing_to_continue" = "Devam edilecek bir şey yok";
 "now_programme" = "Şimdi: %1$@";
@@ -207,6 +219,9 @@
 "playback_heading" = "Oynatma";
 "playback_log_copied" = "Oynatma günlüğü kopyalandı.";
 "playback_log_empty" = "Henüz oynatma günlüğü yok.";
+"playback_time" = "Geçen: %1$@, toplam: %2$@, kalan: %3$@";
+"playback_time_button" = "Süre";
+"playback_time_no_total" = "Geçen: %1$@";
 "playback_unavailable" = "Hiçbir şey oynatılmıyor. Önce bir kanal seçin.";
 "player_title" = "%1$@";
 "playing" = "Oynatılıyor";
@@ -382,11 +397,16 @@
 "subtitles_off" = "Kapalı";
 "subtitles_set" = "Altyazı: %1$@";
 "system_subtitles" = "Sistem altyazıları";
+"time" = "Süre";
+"time_position" = "%2$@ içinde %1$@, kalan %3$@";
+"time_unknown" = "Henüz süre yok.";
 "to_time" = "Bitiş";
 "to_time_desc" = "İstenen zamanın sonu.";
 "track_n" = "Parça %1$ld";
 "tune_channel" = "Kanalı aç";
 "tune_channel_desc" = "Listenizdeki canlı kanalı ad veya numarayla oynatır.";
+"unmute" = "Sesi aç";
+"unmuted" = "Ses açık";
 "until" = "%1$@, %2$@ saatine kadar";
 "up_to_date" = "Güncel.";
 "update_available" = "%1$@ sürümü var";

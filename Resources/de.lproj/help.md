@@ -28,6 +28,8 @@ Jetzt listet alles, was gerade läuft. Das Programm eines Senders spielt vergang
 
 Eine Sendung, die noch nicht begonnen hat, hat Erinnern in ihren Aktionen: 5 Minuten vor Beginn kommt eine Benachrichtigung. Mehr, Erinnerungen listet sie auf; wähle eine aus, um sie zu löschen.
 
+Zu den Aktionen einer Sendung gehört Zum Kalender hinzufügen: Es teilt eine Kalenderdatei mit Titel, Sender und Zeiten. Wähle Kalender, um sie hinzuzufügen.
+
 # Player
 
 Auf iPhone und iPad läuft die Wiedergabe nach Minimieren im Miniplayer über den Tabs weiter. Titel oder Video antippen öffnet den Player. Pause und Wiedergabe stoppen sind getrennt. Der große Player bietet Ton, Untertitel, Aufnehmen, Wiedergabeziel, AirPlay und Vollbild. Tasten: A für Ton, S für Untertitel, F für Vollbild, Escape zum Minimieren. Mit VoiceOver startet und pausiert ein Doppeltippen mit zwei Fingern.

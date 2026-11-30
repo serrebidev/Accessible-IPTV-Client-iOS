@@ -21,6 +21,8 @@
 "add_m3u_file" = "Ajouter un fichier M3U";
 "add_sources" = "Ajouter des sources";
 "add_stalker" = "Ajouter Stalker";
+"add_to_calendar" = "Ajouter au calendrier";
+"add_to_calendar_failed" = "Impossible de créer le fichier de calendrier.";
 "add_xtream" = "Ajouter Xtream";
 "added_favorite" = "%1$@ ajouté.";
 "airplay_audio_stopped" = "Audio AirPlay déconnecté";
@@ -39,6 +41,9 @@
 "audio_track_desc" = "Liste les pistes audio ou passe à celle indiquée.";
 "audio_track_set" = "Audio : %1$@";
 "auto_next_episode" = "Lire automatiquement l'épisode suivant";
+"back_10" = "Reculer de 10 s";
+"back_10_seconds" = "Reculer de 10 secondes";
+"back_1_min" = "Reculer de 1 min";
 "backup_heading" = "Sauvegarde";
 "browse" = "Parcourir";
 "buffer_seconds" = "Tampon (secondes)";
@@ -115,6 +120,9 @@
 "filter" = "Filtrer";
 "find_channels" = "Rechercher des chaînes";
 "find_channels_desc" = "Trouve des chaînes en direct par nom, numéro ou groupe.";
+"forward_10" = "Avancer de 10 s";
+"forward_10_seconds" = "Avancer de 10 secondes";
+"forward_1_min" = "Avancer de 1 min";
 "from_time" = "De";
 "from_time_desc" = "Le début de la période demandée.";
 "full_screen" = "Plein écran";
@@ -154,6 +162,8 @@
 "minutes" = "Minutes";
 "more" = "Plus";
 "movies" = "Films";
+"mute" = "Couper le son";
+"muted" = "Son coupé";
 "n_of_m" = "%1$@ sur %2$@";
 "name_search_desc" = "Un nom ou une partie du nom.";
 "next_episode" = "Épisode suivant";
@@ -161,6 +171,7 @@
 "next_programme" = "Ensuite : %1$@";
 "no" = "Non";
 "no_audio_tracks" = "Aucune piste audio.";
+"no_calendar_app" = "Aucune application de calendrier.";
 "no_catchup" = "Pas de replay pour ceci.";
 "no_external_player" = "Aucun autre lecteur installé.";
 "no_guide" = "Pas encore de guide.";
@@ -174,6 +185,7 @@
 "no_reminders" = "Aucun rappel";
 "no_sources" = "Aucune source pour l’instant. Ajoutez-en une dans Réglages.";
 "no_subtitles" = "Pas de sous-titres.";
+"not_enough_space" = "Espace insuffisant. %1$@ libre.";
 "not_settings_file" = "Ce n’est pas un fichier de réglages";
 "nothing_to_continue" = "Rien à continuer";
 "now_programme" = "Maintenant : %1$@";
@@ -207,6 +219,9 @@
 "playback_heading" = "Lecture";
 "playback_log_copied" = "Journal de lecture copié.";
 "playback_log_empty" = "Aucun journal de lecture pour l’instant.";
+"playback_time" = "Écoulé : %1$@, total : %2$@, restant : %3$@";
+"playback_time_button" = "Temps";
+"playback_time_no_total" = "Écoulé : %1$@";
 "playback_unavailable" = "Aucune lecture en cours. Choisissez d’abord une chaîne.";
 "player_title" = "%1$@";
 "playing" = "Lecture en cours";
@@ -382,11 +397,16 @@
 "subtitles_off" = "Désactivés";
 "subtitles_set" = "Sous-titres : %1$@";
 "system_subtitles" = "Sous-titres système";
+"time" = "Temps";
+"time_position" = "%1$@ sur %2$@, encore %3$@";
+"time_unknown" = "Pas encore de temps.";
 "to_time" = "Jusqu’à";
 "to_time_desc" = "La fin de la période demandée.";
 "track_n" = "Piste %1$ld";
 "tune_channel" = "Regarder une chaîne";
 "tune_channel_desc" = "Lit une chaîne en direct de votre liste par nom ou numéro.";
+"unmute" = "Rétablir le son";
+"unmuted" = "Son rétabli";
 "until" = "%1$@, jusqu’à %2$@";
 "up_to_date" = "À jour.";
 "update_available" = "Version %1$@ disponible";

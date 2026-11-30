@@ -21,6 +21,8 @@
 "add_m3u_file" = "Add M3U file";
 "add_sources" = "Add sources";
 "add_stalker" = "Add Stalker";
+"add_to_calendar" = "Add to Calendar";
+"add_to_calendar_failed" = "Couldn’t create a calendar file.";
 "add_xtream" = "Add Xtream";
 "added_favorite" = "Added %1$@.";
 "airplay_audio_stopped" = "AirPlay audio disconnected";
@@ -39,6 +41,9 @@
 "audio_track_desc" = "Lists the audio tracks of what is playing, or switches to the named one.";
 "audio_track_set" = "Audio: %1$@";
 "auto_next_episode" = "Play the next episode automatically";
+"back_10" = "Back 10 s";
+"back_10_seconds" = "Back 10 seconds";
+"back_1_min" = "Back 1 min";
 "backup_heading" = "Backup";
 "browse" = "Browse";
 "buffer_seconds" = "Buffer (seconds)";
@@ -115,6 +120,9 @@
 "filter" = "Filter";
 "find_channels" = "Find channels";
 "find_channels_desc" = "Finds live TV channels by name, number or group.";
+"forward_10" = "Forward 10 s";
+"forward_10_seconds" = "Forward 10 seconds";
+"forward_1_min" = "Forward 1 min";
 "from_time" = "From";
 "from_time_desc" = "The start of the time being asked about.";
 "full_screen" = "Full screen";
@@ -154,6 +162,8 @@
 "minutes" = "Minutes";
 "more" = "More";
 "movies" = "Movies";
+"mute" = "Mute";
+"muted" = "Muted";
 "n_of_m" = "%1$@ of %2$@";
 "name_search_desc" = "A name, or part of one.";
 "next_episode" = "Next episode";
@@ -161,6 +171,7 @@
 "next_programme" = "Next: %1$@";
 "no" = "No";
 "no_audio_tracks" = "No audio tracks.";
+"no_calendar_app" = "No calendar app.";
 "no_catchup" = "No catch-up for this.";
 "no_external_player" = "No other player installed.";
 "no_guide" = "No guide yet.";
@@ -174,6 +185,7 @@
 "no_reminders" = "No reminders";
 "no_sources" = "No sources yet. Add one in Settings.";
 "no_subtitles" = "No subtitles.";
+"not_enough_space" = "Not enough space. %1$@ free.";
 "not_settings_file" = "Not a settings file";
 "nothing_to_continue" = "Nothing to continue";
 "now_programme" = "Now: %1$@";
@@ -207,6 +219,9 @@
 "playback_heading" = "Playback";
 "playback_log_copied" = "Playback log copied.";
 "playback_log_empty" = "No playback log yet.";
+"playback_time" = "Elapsed %1$@, total %2$@, %3$@ remaining";
+"playback_time_button" = "Time";
+"playback_time_no_total" = "Elapsed %1$@";
 "playback_unavailable" = "Nothing is playing. Choose a channel first.";
 "player_title" = "%1$@";
 "playing" = "Playing";
@@ -382,11 +397,16 @@
 "subtitles_off" = "Off";
 "subtitles_set" = "Subtitles: %1$@";
 "system_subtitles" = "System subtitles";
+"time" = "Time";
+"time_position" = "%1$@ of %2$@, %3$@ left";
+"time_unknown" = "No time yet.";
 "to_time" = "Until";
 "to_time_desc" = "The end of the time being asked about.";
 "track_n" = "Track %1$ld";
 "tune_channel" = "Tune channel";
 "tune_channel_desc" = "Plays a live channel from your playlist by name or number.";
+"unmute" = "Unmute";
+"unmuted" = "Unmuted";
 "until" = "%1$@, until %2$@";
 "up_to_date" = "Up to date.";
 "update_available" = "Version %1$@ available";

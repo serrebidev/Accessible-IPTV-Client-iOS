@@ -28,6 +28,8 @@ In onda elenca tutto ciò che va in onda. La guida di un canale riproduce i prog
 
 Un programma non ancora iniziato ha Ricordamelo tra le azioni: arriva una notifica 5 minuti prima dell'inizio. Altro, Promemoria li elenca; scegline uno per annullarlo.
 
+Tra le azioni di un programma c’è Aggiungi al calendario: condivide un file di calendario con titolo, canale e orari. Scegli Calendario per aggiungerlo.
+
 # Lettore
 
 Su iPhone e iPad, Riduci mantiene la riproduzione nel mini lettore sopra le schede. Tocca titolo o video per espanderlo. Pausa e Interrompi riproduzione sono separati. Il lettore espanso offre Audio, Sottotitoli, Registra, Destinazione di riproduzione, AirPlay e Schermo intero. Tasti: A per audio, S per sottotitoli, F per schermo intero, Escape per ridurre. Con VoiceOver, un doppio tocco con due dita riproduce e mette in pausa.

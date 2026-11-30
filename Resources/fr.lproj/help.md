@@ -28,6 +28,8 @@ En ce moment liste tout ce qui est diffusé. Le guide d’une chaîne lit les pr
 
 Un programme qui n'a pas commencé propose Me rappeler dans ses actions : une notification arrive 5 minutes avant le début. Plus, Rappels les liste ; choisissez-en un pour l'annuler.
 
+Les actions d’un programme comprennent Ajouter au calendrier : un fichier de calendrier avec le titre, la chaîne et les horaires est partagé. Choisissez Calendrier pour l’ajouter.
+
 # Lecteur
 
 Sur iPhone et iPad, Réduire maintient la lecture dans un mini-lecteur au-dessus des onglets. Touchez son titre ou sa vidéo pour l’agrandir. Pause et Arrêter la lecture sont distincts. Le grand lecteur propose Audio, Sous-titres, Enregistrer, Destination de lecture, AirPlay et Plein écran. Touches : A pour l’audio, S pour les sous-titres, F pour le plein écran, Échap pour réduire. Avec VoiceOver, un double toucher à deux doigts lance ou met en pause.

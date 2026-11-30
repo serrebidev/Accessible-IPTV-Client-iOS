@@ -21,6 +21,8 @@
 "add_m3u_file" = "M3U fájl hozzáadása";
 "add_sources" = "Források hozzáadása";
 "add_stalker" = "Stalker hozzáadása";
+"add_to_calendar" = "Hozzáadás a naptárhoz";
+"add_to_calendar_failed" = "Nem sikerült létrehozni a naptárfájlt.";
 "add_xtream" = "Xtream hozzáadása";
 "added_favorite" = "%1$@ hozzáadva.";
 "airplay_audio_stopped" = "AirPlay-hang leválasztva";
@@ -39,6 +41,9 @@
 "audio_track_desc" = "Felsorolja a hangsávokat, vagy a megnevezettre vált.";
 "audio_track_set" = "Hang: %1$@";
 "auto_next_episode" = "Következő epizód automatikus lejátszása";
+"back_10" = "Vissza 10 mp";
+"back_10_seconds" = "10 másodperc vissza";
+"back_1_min" = "Vissza 1 perc";
 "backup_heading" = "Biztonsági mentés";
 "browse" = "Böngészés";
 "buffer_seconds" = "Puffer (másodperc)";
@@ -115,6 +120,9 @@
 "filter" = "Szűrés";
 "find_channels" = "Csatornák keresése";
 "find_channels_desc" = "Élő csatornákat keres név, szám vagy csoport szerint.";
+"forward_10" = "Előre 10 mp";
+"forward_10_seconds" = "10 másodperc előre";
+"forward_1_min" = "Előre 1 perc";
 "from_time" = "Ettől";
 "from_time_desc" = "A kért időszak kezdete.";
 "full_screen" = "Teljes képernyő";
@@ -154,6 +162,8 @@
 "minutes" = "Perc";
 "more" = "Továbbiak";
 "movies" = "Filmek";
+"mute" = "Némítás";
+"muted" = "Némítva";
 "n_of_m" = "%1$@ / %2$@";
 "name_search_desc" = "Egy név vagy annak része.";
 "next_episode" = "Következő epizód";
@@ -161,6 +171,7 @@
 "next_programme" = "Következik: %1$@";
 "no" = "Nem";
 "no_audio_tracks" = "Nincs hangsáv.";
+"no_calendar_app" = "Nincs naptáralkalmazás.";
 "no_catchup" = "Ehhez nincs visszajátszás.";
 "no_external_player" = "Nincs másik lejátszó telepítve.";
 "no_guide" = "Még nincs műsorújság.";
@@ -174,6 +185,7 @@
 "no_reminders" = "Nincsenek emlékeztetők";
 "no_sources" = "Még nincs forrás. Adjon hozzá egyet a beállításokban.";
 "no_subtitles" = "Nincs felirat.";
+"not_enough_space" = "Nincs elég hely. %1$@ szabad.";
 "not_settings_file" = "Nem beállításfájl";
 "nothing_to_continue" = "Nincs folytatható";
 "now_programme" = "Most: %1$@";
@@ -207,6 +219,9 @@
 "playback_heading" = "Lejátszás";
 "playback_log_copied" = "Lejátszási napló másolva.";
 "playback_log_empty" = "Még nincs lejátszási napló.";
+"playback_time" = "Eltelt: %1$@, összesen: %2$@, hátralévő: %3$@";
+"playback_time_button" = "Idő";
+"playback_time_no_total" = "Eltelt: %1$@";
 "playback_unavailable" = "Nincs lejátszás. Előbb válasszon csatornát.";
 "player_title" = "%1$@";
 "playing" = "Lejátszás folyamatban";
@@ -382,11 +397,16 @@
 "subtitles_off" = "Ki";
 "subtitles_set" = "Feliratok: %1$@";
 "system_subtitles" = "Rendszerfeliratok";
+"time" = "Idő";
+"time_position" = "%1$@ / %2$@, még %3$@";
+"time_unknown" = "Még nincs idő.";
 "to_time" = "Eddig";
 "to_time_desc" = "A kért időszak vége.";
 "track_n" = "%1$ld. sáv";
 "tune_channel" = "Csatorna lejátszása";
 "tune_channel_desc" = "Élő csatornát indít a listájáról név vagy szám alapján.";
+"unmute" = "Némítás ki";
+"unmuted" = "Némítás kikapcsolva";
 "until" = "%1$@, %2$@-ig";
 "up_to_date" = "Naprakész.";
 "update_available" = "Elérhető: %1$@ verzió";

@@ -343,6 +343,14 @@ struct PlayerScreen: View {
 				Button(L("previous_episode")) { model.switchEpisode(-1) }
 				Button(L("next_episode")) { model.switchEpisode(1) }
 			}
+			if c.sharedPlaybackSeekable {
+				Button(L("back_10_seconds")) { _ = c.skip(by: -10) }
+					.accessibilityLabel(L("back_10_seconds"))
+				Button(L("forward_10_seconds")) { _ = c.skip(by: 10) }
+					.accessibilityLabel(L("forward_10_seconds"))
+				Button(L("playback_time_button")) { c.announcePlaybackTime() }
+					.accessibilityLabel(L("playback_time_button"))
+			}
 			Button(L("audio_track")) { chooseAudio() }.key("a")
 			Button(L("subtitles")) { chooseSubtitles() }.key("s")
 			if c.usesNative && c.subtitlesEnabled, #available(iOS 26.4, *) {
@@ -399,6 +407,14 @@ struct PlayerScreen: View {
 				if model.playingEpisode {
 					Button(L("previous_episode")) { model.switchEpisode(-1) }
 					Button(L("next_episode")) { model.switchEpisode(1) }
+				}
+				if c.sharedPlaybackSeekable {
+					Button(L("back_10_seconds")) { _ = c.skip(by: -10) }
+						.accessibilityLabel(L("back_10_seconds"))
+					Button(L("forward_10_seconds")) { _ = c.skip(by: 10) }
+						.accessibilityLabel(L("forward_10_seconds"))
+					Button(L("playback_time_button")) { c.announcePlaybackTime() }
+						.accessibilityLabel(L("playback_time_button"))
 				}
 				Button(L("audio_track")) { chooseAudio() }
 					.key("a")

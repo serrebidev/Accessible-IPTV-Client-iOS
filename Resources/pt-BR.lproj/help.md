@@ -28,6 +28,8 @@ No ar lista tudo o que está passando. O guia de um canal reproduz programas pas
 
 Um programa que ainda não começou tem Lembrar-me nas ações: uma notificação chega 5 minutos antes do início. Mais, Lembretes lista os lembretes; escolha um para cancelá-lo.
 
+As ações de um programa incluem Adicionar ao calendário: compartilha um arquivo de calendário com o título, o canal e os horários. Escolha Calendário para adicioná-lo.
+
 # Player
 
 No iPhone e iPad, Minimizar mantém a reprodução em um miniplayer acima das abas. Toque no título ou vídeo para expandir. Pausar e Parar reprodução são controles separados. O player expandido oferece Áudio, Legendas, Gravar, Destino de reprodução, AirPlay e Tela cheia. Teclas: A para áudio, S para legendas, F para tela cheia, Escape para minimizar. Com VoiceOver, um toque duplo com dois dedos reproduz e pausa.

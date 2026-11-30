@@ -28,6 +28,8 @@ Ahora muestra todo lo que se emite. La guía de un canal reproduce los programas
 
 Un programa que aún no ha empezado tiene Recordarme en sus acciones: llega una notificación 5 minutos antes de que empiece. Más, Recordatorios los muestra; elige uno para cancelarlo.
 
+Las acciones de un programa incluyen Añadir al calendario: comparte un archivo de calendario con el título, el canal y las horas. Elige Calendario para añadirlo.
+
 # Reproductor
 
 En iPhone y iPad, Minimizar mantiene la reproducción en un minirreproductor sobre las pestañas. Toca su título o vídeo para ampliarlo. Pausa y Detener reproducción son controles separados. El reproductor ampliado ofrece Audio, Subtítulos, Grabar, Destino de reproducción, AirPlay y Pantalla completa. Teclas: A para audio, S para subtítulos, F para pantalla completa, Escape para minimizar. Con VoiceOver, un doble toque con dos dedos reproduce y pausa.
