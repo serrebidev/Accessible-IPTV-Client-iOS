@@ -1,3 +1,4 @@
+"about" = "About";
 "account_balance" = "الرصيد";
 "account_connections" = "الاتصالات المستخدمة";
 "account_created" = "أُنشئ";
@@ -37,6 +38,7 @@
 "audio_track" = "الصوت";
 "audio_track_desc" = "يسرد مسارات الصوت لما يُعرض أو ينتقل إلى المسار المذكور.";
 "audio_track_set" = "الصوت: %1$@";
+"auto_next_episode" = "تشغيل الحلقة التالية تلقائيًا";
 "backup_heading" = "النسخ الاحتياطي";
 "browse" = "تصفح";
 "buffer_seconds" = "التخزين المؤقت (ثوانٍ)";
@@ -77,6 +79,7 @@
 "close" = "إغلاق";
 "compatibility_playback" = "استخدام التشغيل المتوافق";
 "connecting" = "جارٍ الاتصال…";
+"continue_watching" = "متابعة المشاهدة";
 "copy_playback_log" = "نسخ سجل التشغيل";
 "delete" = "حذف";
 "delete_recording" = "حذف تسجيل";
@@ -99,6 +102,7 @@
 "favorite_name" = "★ %1$@";
 "favorites" = "المفضلة";
 "favorites_only_desc" = "القنوات المفضلة فقط.";
+"field_backup_servers" = "الخوادم الاحتياطية، واحد في كل سطر";
 "field_epg" = "رابط الدليل (اختياري)";
 "field_mac" = "عنوان MAC";
 "field_name" = "الاسم";
@@ -152,6 +156,8 @@
 "movies" = "أفلام";
 "n_of_m" = "%1$@ من %2$@";
 "name_search_desc" = "اسم أو جزء منه.";
+"next_episode" = "الحلقة التالية";
+"next_episode_countdown" = "ستبدأ %1$@ خلال %2$ld ثانية.";
 "next_programme" = "التالي: %1$@";
 "no" = "لا";
 "no_audio_tracks" = "لا مسارات صوت.";
@@ -160,12 +166,16 @@
 "no_guide" = "لا يوجد دليل بعد.";
 "no_guide_for" = "لا دليل لـ %1$@.";
 "no_matches" = "لا نتائج.";
+"no_next_episode" = "لا توجد حلقة تالية";
 "no_previous" = "لا قناة سابقة.";
+"no_previous_episode" = "لا توجد حلقة سابقة";
 "no_recent" = "لم تشاهد شيئًا بعد.";
 "no_recording_running" = "لا يوجد تسجيل جارٍ.";
+"no_reminders" = "لا توجد تذكيرات";
 "no_sources" = "لا توجد مصادر بعد. أضف مصدرًا في الإعدادات.";
 "no_subtitles" = "لا ترجمة.";
 "not_settings_file" = "ليس ملف إعدادات";
+"nothing_to_continue" = "لا شيء لمتابعته";
 "now_programme" = "الآن: %1$@";
 "now_watching" = "ما الذي يُعرض الآن";
 "now_watching_desc" = "يذكر القناة والبرنامج المعروضين في التطبيق الآن.";
@@ -189,6 +199,7 @@
 "play_failed" = "فشل: %1$@";
 "play_last" = "التشغيل أخيرًا";
 "play_next" = "التشغيل التالي";
+"play_now" = "تشغيل الآن";
 "play_on_demand" = "تشغيل فيلم أو مسلسل";
 "play_on_demand_desc" = "يشغّل فيلمًا بالاسم أو يفتح مسلسلًا لاختيار حلقة.";
 "play_recording" = "تشغيل تسجيل";
@@ -210,6 +221,7 @@
 "preparing_video_cast" = "جارٍ تجهيز الفيديو على هذا الجهاز…";
 "previous_channel" = "القناة السابقة";
 "previous_channel_desc" = "يعود إلى القناة التي شوهدت قبل هذه.";
+"previous_episode" = "الحلقة السابقة";
 "programme" = "برنامج";
 "programme_details" = "التفاصيل";
 "programme_details_desc" = "يقرأ من الدليل موضوع برنامج تلفزيوني.";
@@ -250,13 +262,21 @@
 "refresh_guide_desc" = "ينزّل دليل التلفزيون مجددًا من المصادر.";
 "refresh_playlists" = "تحديث المصادر";
 "refreshing" = "جارٍ التحديث…";
+"remind_me" = "ذكّرني";
 "remind_programme" = "تذكير بالبرنامج";
 "remind_programme_desc" = "يرسل إشعارًا عند بدء برنامج.";
 "reminder_cancelled" = "أُلغي تذكير %1$@.";
+"reminder_failed" = "تعذّر ضبط تذكير لـ %1$@";
 "reminder_set" = "تم تعيين تذكير لـ %1$@ في %2$@.";
+"reminder_text" = "%1$@، يبدأ %2$@";
+"reminders" = "التذكيرات";
 "remove_favorite" = "إزالة من المفضلة";
 "removed_favorite" = "تمت إزالة %1$@.";
 "repeat" = "تكرار";
+"report_issue" = "الإبلاغ عن مشكلة على GitHub";
+"report_issue_details" = "الوصف";
+"report_issue_summary" = "العنوان";
+"reset_timing" = "إعادة الضبط";
 "results_limited" = "عرض أول 500 نتيجة. اكتب المزيد لتضييق النتائج.";
 "retry" = "إعادة المحاولة";
 "row_actions_hint" = "تتوفر إجراءات أخرى.";
@@ -347,8 +367,14 @@
 "stream_lost" = "فُقد البث";
 "stream_url_is" = "الرابط: %1$@";
 "subtitle_file" = "ملف ترجمة";
+"subtitle_file_failed" = "لا توجد ترجمة في هذا الملف";
+"subtitle_file_loaded" = "تم تحميل ملف الترجمة، %1$ld سطر";
 "subtitle_generated" = "%1$@، تم إنشاؤها";
 "subtitle_speech_needs_text" = "النطق يحتاج ملف SRT أو WebVTT.";
+"subtitle_timing" = "توقيت الترجمة";
+"subtitle_timing_hint" = "التأخير بالمللي ثانية";
+"subtitle_timing_invalid" = "ليس رقمًا";
+"subtitle_timing_set" = "توقيت الترجمة %1$ld مللي ثانية";
 "subtitle_translated" = "%1$@، مترجمة";
 "subtitles" = "الترجمة";
 "subtitles_enabled" = "تفعيل الترجمة";
@@ -383,7 +409,3 @@
 "whats_on_now_desc" = "يقرأ ما يُعرض الآن على القنوات، مع البدء بالمفضلة.";
 "xtream_at" = "Xtream، %1$@";
 "yes" = "نعم";
-"about" = "About";
-"report_issue" = "الإبلاغ عن مشكلة على GitHub";
-"report_issue_summary" = "العنوان";
-"report_issue_details" = "الوصف";

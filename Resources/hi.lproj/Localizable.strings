@@ -1,3 +1,4 @@
+"about" = "About";
 "account_balance" = "बैलेंस";
 "account_connections" = "उपयोग में कनेक्शन";
 "account_created" = "बनाया गया";
@@ -37,6 +38,7 @@
 "audio_track" = "ऑडियो";
 "audio_track_desc" = "चल रही सामग्री के ऑडियो ट्रैक बताता है या बताए गए पर जाता है।";
 "audio_track_set" = "ऑडियो: %1$@";
+"auto_next_episode" = "अगला एपिसोड अपने आप चलाएँ";
 "backup_heading" = "बैकअप";
 "browse" = "ब्राउज़ करें";
 "buffer_seconds" = "बफ़र (सेकंड)";
@@ -77,6 +79,7 @@
 "close" = "बंद करें";
 "compatibility_playback" = "संगत प्लेबैक चालू है";
 "connecting" = "जुड़ रहा है…";
+"continue_watching" = "देखना जारी रखें";
 "copy_playback_log" = "प्लेबैक लॉग कॉपी करें";
 "delete" = "हटाएँ";
 "delete_recording" = "रिकॉर्डिंग हटाएं";
@@ -99,6 +102,7 @@
 "favorite_name" = "★ %1$@";
 "favorites" = "पसंदीदा";
 "favorites_only_desc" = "केवल पसंदीदा चैनल।";
+"field_backup_servers" = "बैकअप सर्वर, प्रत्येक पंक्ति में एक";
 "field_epg" = "गाइड URL (वैकल्पिक)";
 "field_mac" = "MAC पता";
 "field_name" = "नाम";
@@ -152,6 +156,8 @@
 "movies" = "फ़िल्में";
 "n_of_m" = "%2$@ में से %1$@";
 "name_search_desc" = "नाम या उसका हिस्सा।";
+"next_episode" = "अगला एपिसोड";
+"next_episode_countdown" = "%1$@ %2$ld सेकंड में चलेगा।";
 "next_programme" = "आगे: %1$@";
 "no" = "नहीं";
 "no_audio_tracks" = "कोई ऑडियो ट्रैक नहीं।";
@@ -160,12 +166,16 @@
 "no_guide" = "अभी गाइड नहीं है।";
 "no_guide_for" = "%1$@ के लिए गाइड नहीं।";
 "no_matches" = "कोई परिणाम नहीं।";
+"no_next_episode" = "कोई अगला एपिसोड नहीं";
 "no_previous" = "कोई पिछला चैनल नहीं।";
+"no_previous_episode" = "कोई पिछला एपिसोड नहीं";
 "no_recent" = "अभी तक कुछ नहीं देखा।";
 "no_recording_running" = "कुछ भी रिकॉर्ड नहीं हो रहा।";
+"no_reminders" = "कोई रिमाइंडर नहीं";
 "no_sources" = "अभी कोई स्रोत नहीं है। सेटिंग्स में एक जोड़ें।";
 "no_subtitles" = "कोई उपशीर्षक नहीं।";
 "not_settings_file" = "यह सेटिंग फ़ाइल नहीं है";
+"nothing_to_continue" = "जारी रखने को कुछ नहीं";
 "now_programme" = "अभी: %1$@";
 "now_watching" = "अभी क्या चल रहा है";
 "now_watching_desc" = "बताता है कि ऐप में अभी कौन सा चैनल और कार्यक्रम चल रहा है।";
@@ -189,6 +199,7 @@
 "play_failed" = "विफल: %1$@";
 "play_last" = "अंत में चलाएँ";
 "play_next" = "अगला चलाएँ";
+"play_now" = "अभी चलाएँ";
 "play_on_demand" = "फ़िल्म या सीरीज़ चलाएं";
 "play_on_demand_desc" = "नाम से फ़िल्म चलाता है या एपिसोड चुनने के लिए सीरीज़ खोलता है।";
 "play_recording" = "रिकॉर्डिंग चलाएं";
@@ -210,6 +221,7 @@
 "preparing_video_cast" = "इस डिवाइस पर वीडियो तैयार हो रहा है…";
 "previous_channel" = "पिछला चैनल";
 "previous_channel_desc" = "इससे पहले देखे चैनल पर लौटता है।";
+"previous_episode" = "पिछला एपिसोड";
 "programme" = "कार्यक्रम";
 "programme_details" = "विवरण";
 "programme_details_desc" = "गाइड से बताता है कि कार्यक्रम किस बारे में है।";
@@ -250,13 +262,21 @@
 "refresh_guide_desc" = "स्रोतों से टीवी गाइड फिर डाउनलोड करता है।";
 "refresh_playlists" = "स्रोत रीफ़्रेश करें";
 "refreshing" = "रीफ़्रेश हो रहा है…";
+"remind_me" = "मुझे याद दिलाएँ";
 "remind_programme" = "कार्यक्रम रिमाइंडर";
 "remind_programme_desc" = "कार्यक्रम शुरू होने पर सूचना भेजता है।";
 "reminder_cancelled" = "%1$@ का रिमाइंडर रद्द हुआ।";
+"reminder_failed" = "%1$@ के लिए रिमाइंडर सेट नहीं हो सका";
 "reminder_set" = "%1$@ के लिए %2$@ पर रिमाइंडर सेट किया गया।";
+"reminder_text" = "%1$@, %2$@ पर शुरू";
+"reminders" = "रिमाइंडर";
 "remove_favorite" = "पसंदीदा से हटाएँ";
 "removed_favorite" = "%1$@ हटाया गया।";
 "repeat" = "दोहराएँ";
+"report_issue" = "GitHub पर समस्या की रिपोर्ट करें";
+"report_issue_details" = "विवरण";
+"report_issue_summary" = "शीर्षक";
+"reset_timing" = "रीसेट करें";
 "results_limited" = "पहले 500 परिणाम दिखाए जा रहे हैं। और लिखकर इन्हें कम करें।";
 "retry" = "फिर से";
 "row_actions_hint" = "और क्रियाएँ उपलब्ध हैं।";
@@ -347,8 +367,14 @@
 "stream_lost" = "स्ट्रीम खो गई";
 "stream_url_is" = "URL: %1$@";
 "subtitle_file" = "उपशीर्षक फ़ाइल";
+"subtitle_file_failed" = "इस फ़ाइल में कोई सबटाइटल नहीं";
+"subtitle_file_loaded" = "सबटाइटल फ़ाइल लोड हुई, %1$ld पंक्तियाँ";
 "subtitle_generated" = "%1$@, बनाए गए";
 "subtitle_speech_needs_text" = "बोलने के लिए SRT या WebVTT फ़ाइल चाहिए।";
+"subtitle_timing" = "सबटाइटल टाइमिंग";
+"subtitle_timing_hint" = "मिलीसेकंड में देरी";
+"subtitle_timing_invalid" = "यह संख्या नहीं है";
+"subtitle_timing_set" = "सबटाइटल टाइमिंग %1$ld ms";
 "subtitle_translated" = "%1$@, अनुवादित";
 "subtitles" = "उपशीर्षक";
 "subtitles_enabled" = "उपशीर्षक चालू करें";
@@ -383,7 +409,3 @@
 "whats_on_now_desc" = "बताता है कि अभी टीवी पर क्या चल रहा है, पहले पसंदीदा।";
 "xtream_at" = "Xtream, %1$@";
 "yes" = "हाँ";
-"about" = "About";
-"report_issue" = "GitHub पर समस्या की रिपोर्ट करें";
-"report_issue_summary" = "शीर्षक";
-"report_issue_details" = "विवरण";

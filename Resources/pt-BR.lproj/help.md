@@ -26,6 +26,8 @@ Rotor de ações: reproduzir em outro app, favorito, detalhes, guia, gravar ou p
 
 No ar lista tudo o que está passando. O guia de um canal reproduz programas passados marcados como reprise e agenda os futuros. Pesquisar no guia encontra os próximos programas.
 
+Um programa que ainda não começou tem Lembrar-me nas ações: uma notificação chega 5 minutos antes do início. Mais, Lembretes lista os lembretes; escolha um para cancelá-lo.
+
 # Player
 
 No iPhone e iPad, Minimizar mantém a reprodução em um miniplayer acima das abas. Toque no título ou vídeo para expandir. Pausar e Parar reprodução são controles separados. O player expandido oferece Áudio, Legendas, Gravar, Destino de reprodução, AirPlay e Tela cheia. Teclas: A para áudio, S para legendas, F para tela cheia, Escape para minimizar. Com VoiceOver, um toque duplo com dois dedos reproduz e pausa.
@@ -41,6 +43,10 @@ Quando o programa muda, o player diz o que está no ar. Configurações, Anúnci
 Uma transmissão ao vivo que cai se reconecta sozinha. O som continua com a tela bloqueada. Ajustes, Copiar registro de reprodução copia os detalhes de carregamento e reconexão desde a abertura, para relatar um problema.
 
 No iPhone e iPad, o AirPlay envia vídeos compatíveis pelo player da Apple. Os demais vídeos IPTV são convertidos para H.264 e AAC neste aparelho, sem servidor separado. Destino de reprodução usa a mesma conversão para Chromecast. Mantenha o app aberto na mesma rede Wi-Fi do receptor durante a conversão. Ela consome bateria e pode falhar com transmissões protegidas ou aparelhos sem desempenho suficiente. Receptores de áudio reproduzem apenas som. Apple TV e Vision Pro oferecem reprodução local; o envio de vídeo não é garantido. Escolha Destino de reprodução e depois um aparelho. Os aparelhos AirPlay e Cast estão etiquetados. A conversão de vídeo começa automaticamente quando necessário. Escolha o áudio e as legendas antes de enviar o vídeo.
+
+Um episódio tem os botões Episódio anterior e Próximo episódio. Com Reproduzir o próximo episódio automaticamente ativado em Configurações, o próximo episódio começa 10 segundos após o fim de um; Reproduzir agora começa na hora, Cancelar interrompe.
+
+Legendas, Arquivo de legendas carrega um arquivo SRT ou WebVTT. Sincronização das legendas atrasa as legendas com um número positivo de milissegundos, ou adianta com um negativo (só arquivos carregados). Redefinir volta a 0.
 
 # Gravações
 

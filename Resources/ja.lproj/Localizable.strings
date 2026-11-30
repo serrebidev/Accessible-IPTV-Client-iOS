@@ -1,3 +1,4 @@
+"about" = "About";
 "account_balance" = "残高";
 "account_connections" = "使用中の接続";
 "account_created" = "作成日";
@@ -37,6 +38,7 @@
 "audio_track" = "音声";
 "audio_track_desc" = "音声トラックを一覧にするか、指定のものに切り替えます。";
 "audio_track_set" = "音声: %1$@";
+"auto_next_episode" = "次のエピソードを自動再生";
 "backup_heading" = "バックアップ";
 "browse" = "ブラウズ";
 "buffer_seconds" = "バッファ (秒)";
@@ -77,6 +79,7 @@
 "close" = "閉じる";
 "compatibility_playback" = "互換再生を使用中";
 "connecting" = "接続中…";
+"continue_watching" = "続きを見る";
 "copy_playback_log" = "再生ログをコピー";
 "delete" = "削除";
 "delete_recording" = "録画を削除";
@@ -99,6 +102,7 @@
 "favorite_name" = "★ %1$@";
 "favorites" = "お気に入り";
 "favorites_only_desc" = "お気に入りのチャンネルのみ。";
+"field_backup_servers" = "バックアップサーバー、1行に1つ";
 "field_epg" = "番組表 URL (任意)";
 "field_mac" = "MAC アドレス";
 "field_name" = "名前";
@@ -152,6 +156,8 @@
 "movies" = "映画";
 "n_of_m" = "%2$@ 中 %1$@";
 "name_search_desc" = "名前またはその一部。";
+"next_episode" = "次のエピソード";
+"next_episode_countdown" = "%1$@ を %2$ld 秒後に再生します。";
 "next_programme" = "次: %1$@";
 "no" = "いいえ";
 "no_audio_tracks" = "音声トラックがありません。";
@@ -160,12 +166,16 @@
 "no_guide" = "番組表はまだありません。";
 "no_guide_for" = "%1$@ の番組表はありません。";
 "no_matches" = "結果なし。";
+"no_next_episode" = "次のエピソードはありません";
 "no_previous" = "前のチャンネルはありません。";
+"no_previous_episode" = "前のエピソードはありません";
 "no_recent" = "まだ何も見ていません。";
 "no_recording_running" = "録画中のものはありません。";
+"no_reminders" = "リマインダーはありません";
 "no_sources" = "ソースがありません。設定で追加してください。";
 "no_subtitles" = "字幕がありません。";
 "not_settings_file" = "設定ファイルではありません";
+"nothing_to_continue" = "続きはありません";
 "now_programme" = "放送中: %1$@";
 "now_watching" = "再生中の内容";
 "now_watching_desc" = "アプリで再生中のチャンネルと番組を伝えます。";
@@ -189,6 +199,7 @@
 "play_failed" = "失敗: %1$@";
 "play_last" = "最後に再生";
 "play_next" = "次に再生";
+"play_now" = "今すぐ再生";
 "play_on_demand" = "映画やシリーズを再生";
 "play_on_demand_desc" = "名前で映画を再生するか、シリーズを開いてエピソードを選びます。";
 "play_recording" = "録画を再生";
@@ -210,6 +221,7 @@
 "preparing_video_cast" = "このデバイスで映像を準備中…";
 "previous_channel" = "前のチャンネル";
 "previous_channel_desc" = "直前に見ていたチャンネルに戻ります。";
+"previous_episode" = "前のエピソード";
 "programme" = "番組";
 "programme_details" = "詳細";
 "programme_details_desc" = "番組表から番組の内容を読み上げます。";
@@ -250,13 +262,21 @@
 "refresh_guide_desc" = "ソースから番組表を再取得します。";
 "refresh_playlists" = "ソースを更新";
 "refreshing" = "更新中…";
+"remind_me" = "リマインド";
 "remind_programme" = "番組リマインダー";
 "remind_programme_desc" = "番組の開始時に通知を送ります。";
 "reminder_cancelled" = "%1$@のリマインダーを取り消しました。";
+"reminder_failed" = "%1$@ のリマインダーを設定できません";
 "reminder_set" = "%1$@のリマインダーを%2$@に設定しました。";
+"reminder_text" = "%1$@、%2$@ 開始";
+"reminders" = "リマインダー";
 "remove_favorite" = "お気に入りから削除";
 "removed_favorite" = "%1$@ を削除しました。";
 "repeat" = "リピート";
+"report_issue" = "GitHub で問題を報告";
+"report_issue_details" = "説明";
+"report_issue_summary" = "タイトル";
+"reset_timing" = "リセット";
 "results_limited" = "最初の500件を表示しています。追加で入力すると絞り込めます。";
 "retry" = "再試行";
 "row_actions_hint" = "ほかの操作を利用できます。";
@@ -347,8 +367,14 @@
 "stream_lost" = "ストリームが失われました";
 "stream_url_is" = "URL: %1$@";
 "subtitle_file" = "字幕ファイル";
+"subtitle_file_failed" = "このファイルに字幕はありません";
+"subtitle_file_loaded" = "字幕ファイルを読み込みました、%1$ld 行";
 "subtitle_generated" = "%1$@、生成";
 "subtitle_speech_needs_text" = "読み上げには SRT か WebVTT ファイルが必要です。";
+"subtitle_timing" = "字幕のタイミング";
+"subtitle_timing_hint" = "遅延 (ミリ秒)";
+"subtitle_timing_invalid" = "数値ではありません";
+"subtitle_timing_set" = "字幕のタイミング %1$ld ms";
 "subtitle_translated" = "%1$@、翻訳";
 "subtitles" = "字幕";
 "subtitles_enabled" = "字幕を有効にする";
@@ -383,7 +409,3 @@
 "whats_on_now_desc" = "今放送中の番組を、お気に入りから順に読み上げます。";
 "xtream_at" = "Xtream、%1$@";
 "yes" = "はい";
-"about" = "About";
-"report_issue" = "GitHub で問題を報告";
-"report_issue_summary" = "タイトル";
-"report_issue_details" = "説明";

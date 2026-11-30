@@ -1,4 +1,4 @@
-"""Builds Resources/<lang>.lproj/help.md from the Android app's raw*/help.md (31 blocks each).
+"""Builds Resources/<lang>.lproj/help.md from the Android app's raw*/help.md (nine # sections each).
 Paragraphs that say Android things (TalkBack, Menu key, Movies folder, Android installs)
 are replaced with the iOS wording below; the rest stays as the translators wrote it.
 
@@ -14,13 +14,43 @@ DEFAULT_RES = ROOT.parent / "accessible-IPTV-client-Android" / "app" / "src" / "
 LANGS = {"": "en", "ar": "ar", "de": "de", "es": "es", "fr": "fr", "hi": "hi", "hu": "hu", "it": "it",
          "ja": "ja", "pl": "pl", "pt-rBR": "pt-BR", "ru": "ru", "tr": "tr", "zh-rCN": "zh-Hans"}
 
-# Block index in the Android help -> iOS replacement. Block 1 and 4 name where the sources live
-# and what the button bar holds; block 8 is the More menu. "cast" goes after block 20; the
-# CarPlay and Apple TV sections go at the end.
-KEYS = {1: "s1", 3: "s3", 4: "s4", 5: "s5", 6: "s6", 8: "s8", 11: "s11", 15: "s15", 16: "s16", 18: "s18", 20: "s20", 23: "s22", 24: "s23", 28: "s26", 30: "s28"}
-# Android-only paragraphs: one shared provider stream per device (21), HLS requests one at a time (26).
-DROP = {21, 26}
-BLOCKS = 31
+# Per section of the Android help (Start, Main screen, More, Items, Guide, Player, Recordings,
+# Settings, Updates), what each paragraph becomes: an iOS replacement key, KEEP the translation,
+# EPISODES (the Previous / Next episode paragraph without Android's remote keys), or DROP.
+# Sections are matched rather than global paragraph numbers: the translations do not carry
+# Android-only lines (Xtream backup servers) in the same places as the English help.
+# Paragraphs past a section's rule (DROP_REST) are Android-only and left out.
+KEEP, DROP = "keep", "drop"
+SECTIONS = [
+    ["s1"],
+    ["s3", "s4", "s5", "s6"],
+    ["s8"],
+    [KEEP, "s11"],
+    None,  # Guide: every paragraph kept
+    # Player: one shared provider stream per device is Android-only; "cast" follows s20.
+    ["s15", "s16", KEEP, "s18", KEEP, "s20", DROP, "EPISODES", KEEP],
+    # Recordings: HLS requests one at a time is Android-only.
+    ["s22", "s23", KEEP, DROP],
+    ["s26"],
+    ["s28"],
+]
+
+EPISODES = {
+    'en': 'An episode has Previous episode and Next episode buttons. With Play the next episode automatically on in Settings, the next episode starts 10 seconds after one ends; Play now starts it at once, Cancel stops it.',
+    'ar': 'للحلقة زرّا الحلقة السابقة والحلقة التالية. عند تفعيل تشغيل الحلقة التالية تلقائيًا في الإعدادات، تبدأ الحلقة التالية بعد 10 ثوانٍ من انتهاء الحلقة؛ تشغيل الآن يبدأها فورًا، وإلغاء يوقفها.',
+    'de': 'Eine Folge hat die Schaltflächen Vorherige Folge und Nächste Folge. Ist in den Einstellungen Nächste Folge automatisch abspielen an, startet die nächste Folge 10 Sekunden nach dem Ende; Jetzt abspielen startet sie sofort, Abbrechen hält sie an.',
+    'es': 'Un episodio tiene los botones Episodio anterior y Episodio siguiente. Con Reproducir el siguiente episodio automáticamente activado en Ajustes, el siguiente episodio empieza 10 segundos después de que termine uno; Reproducir ahora lo inicia al momento y Cancelar lo detiene.',
+    'fr': 'Un épisode a les boutons Épisode précédent et Épisode suivant. Avec Lire automatiquement l’épisode suivant activé dans les Réglages, l’épisode suivant démarre 10 secondes après la fin d’un épisode ; Lire maintenant le lance tout de suite, Annuler l’arrête.',
+    'hi': 'एपिसोड में पिछला एपिसोड और अगला एपिसोड बटन होते हैं। सेटिंग्स में अगला एपिसोड अपने आप चलाएँ चालू हो, तो एपिसोड खत्म होने के 10 सेकंड बाद अगला शुरू होता है; अभी चलाएँ उसे तुरंत शुरू करता है, रद्द करें रोक देता है।',
+    'hu': 'Az epizódnak Előző epizód és Következő epizód gombja van. Ha a Beállításokban be van kapcsolva a Következő epizód automatikus lejátszása, egy epizód vége után 10 másodperccel indul a következő; a Lejátszás most azonnal elindítja, a Mégse leállítja.',
+    'it': 'Un episodio ha i pulsanti Episodio precedente ed Episodio successivo. Con Riproduci automaticamente l’episodio successivo attivo nelle Impostazioni, l’episodio successivo parte 10 secondi dopo la fine; Riproduci ora lo avvia subito, Annulla lo ferma.',
+    'ja': 'エピソードには前のエピソードと次のエピソードのボタンがあります。設定で次のエピソードを自動再生をオンにすると、エピソードの終了から10秒後に次のエピソードが始まります。今すぐ再生ですぐに始まり、キャンセルで止まります。',
+    'pl': 'Odcinek ma przyciski Poprzedni odcinek i Następny odcinek. Gdy w Ustawieniach włączone jest Automatycznie odtwarzaj następny odcinek, następny odcinek startuje 10 sekund po końcu poprzedniego; Odtwórz teraz uruchamia go od razu, Anuluj zatrzymuje.',
+    'pt-BR': 'Um episódio tem os botões Episódio anterior e Próximo episódio. Com Reproduzir o próximo episódio automaticamente ativado em Configurações, o próximo episódio começa 10 segundos após o fim de um; Reproduzir agora começa na hora, Cancelar interrompe.',
+    'ru': 'У серии есть кнопки Предыдущая серия и Следующая серия. Если в Настройках включено Автоматически воспроизводить следующую серию, следующая серия начнётся через 10 секунд после окончания; Воспроизвести сейчас запускает её сразу, Отмена останавливает.',
+    'tr': 'Bir bölümde Önceki bölüm ve Sonraki bölüm düğmeleri vardır. Ayarlar’da Sonraki bölümü otomatik oynat açıksa, bir bölüm bittikten 10 saniye sonra sonraki başlar; Şimdi oynat hemen başlatır, İptal durdurur.',
+    'zh-Hans': '剧集有“上一集”和“下一集”按钮。在设置中开启“自动播放下一集”后，一集结束 10 秒后开始播放下一集；“立即播放”马上开始，“取消”则停止。',
+}
 
 IOS = {
     "en": {
@@ -311,15 +341,29 @@ def main():
     for suffix, lang in LANGS.items():
         src = res / (f"raw-{suffix}" if suffix else "raw") / "help.md"
         blocks = re.split(r"\n\s*\n", src.read_text(encoding="utf-8").strip())
-        if len(blocks) != BLOCKS:
-            sys.exit(f"{src}: {len(blocks)} blocks, expected {BLOCKS}; update KEYS")
+        sections = []
+        for b in blocks:
+            if b.startswith("# "):
+                sections.append((b, []))
+            elif sections:
+                sections[-1][1].append(b)
+        if len(sections) != len(SECTIONS):
+            sys.exit(f"{src}: {len(sections)} sections, expected {len(SECTIONS)}; update SECTIONS")
         t = IOS[lang]
         out = []
-        for i, b in enumerate(blocks):
-            if i in DROP:
+        for (head, paras), rule in zip(sections, SECTIONS):
+            out.append(head)
+            if rule is None:
+                out += paras
                 continue
-            out.append(t[KEYS[i]] if i in KEYS else b)
-            if i == 20:
+            if len(paras) < len(rule):
+                sys.exit(f"{src}: {head} has {len(paras)} paragraphs, expected {len(rule)}; update SECTIONS")
+            for b, r in zip(paras, rule):
+                if r == DROP:
+                    continue
+                out.append(b if r == KEEP else EPISODES[lang] if r == "EPISODES" else t[r])
+                if r != "s20":
+                    continue
                 out.append(" ".join(EXTRA[key][ORDER.index(lang)] for key in ["video_cast_help", "video_cast_prepare_help", "video_cast_tracks"]))
         out += ["# CarPlay", t["carplay"], "# Apple TV", t["tv"]]
         out += ["# " + EXTRA["siri_shortcuts"][ORDER.index(lang)], EXTRA["siri_help"][ORDER.index(lang)], EXTRA["siri_tuning_help"][ORDER.index(lang)], EXTRA["spotlight_shortcuts_help"][ORDER.index(lang)], EXTRA["siri_programme_help"][ORDER.index(lang)]]

@@ -127,6 +127,11 @@ final class AppModel: ObservableObject {
 		}
 	}
 	private var opening: Task<Void, Never>?
+	/// The show the playing episode came from, in season order (desktop Previous / Next Episode).
+	@Published private(set) var episodeList: [Channel] = []
+	/// The next episode being counted down to (Automatically Play the Next Episode).
+	@Published var nextEpisodeOffer: Channel?
+	private var autoNext: Task<Void, Never>?
 	private var sleepTimer: Task<Void, Never>?
 
 	/// Where lists, the guide and (tvOS) recordings live. tvOS has no persistent app storage
@@ -264,10 +269,16 @@ final class AppModel: ObservableObject {
 		archiveStart: Int64? = nil, archiveStop: Int64? = nil, fromSharePlay: Bool = false, internalPlayer: Bool = false) {
 		if prefs.useExternalPlayer && !fromSharePlay && !internalPlayer && !SharePlayCenter.shared.isActive { ExternalPlayers.offer(url, title: title); return }
 		stopPlayback(leavingSharePlay: false)
+		// Anything but another episode of the same show ends Previous / Next Episode.
+		if !episodeList.contains(where: { $0.key == key }) { episodeList = [] }
 		let request = PlayRequest(url: url, title: title, channelKey: key, catchup: catchup,
 			channel: channel ?? library.channel(key), archiveStart: archiveStart, archiveStop: archiveStop)
 		let controller = PlayerController(request: request)
 		player = controller
+		controller.onEnded = { [weak self, weak controller] in
+			guard let self, let controller else { return }
+			self.episodeEnded(controller)
+		}
 		#if os(iOS)
 		if let tuned = request.channel, tuned.isLive { Donations.tuned(tuned) }
 		#endif
@@ -277,12 +288,52 @@ final class AppModel: ObservableObject {
 		SharePlayCenter.shared.playerChanged(controller, fromSession: fromSharePlay)
 	}
 
+	func openEpisode(_ ep: Channel, in list: [Channel]) {
+		episodeList = list
+		open(ep)
+	}
+
+	var playingEpisode: Bool {
+		guard let key = player?.request.channelKey else { return false }
+		return episodeList.contains { $0.key == key }
+	}
+
+	/// The current episode keeps playing until the other one is found; none leaves it unchanged.
+	func switchEpisode(_ step: Int) {
+		cancelNextEpisode()
+		guard let key = player?.request.channelKey, let ep = Episodes.neighbour(episodeList, of: key, step: step) else {
+			player?.say(L(step > 0 ? "no_next_episode" : "no_previous_episode"), 1)
+			return
+		}
+		open(ep)
+	}
+
+	private func episodeEnded(_ c: PlayerController) {
+		guard prefs.autoNextEpisode, c === player, let next = Episodes.neighbour(episodeList, of: c.request.channelKey, step: 1) else { return }
+		nextEpisodeOffer = next
+		announce(L("next_episode_countdown", next.name, Episodes.countdownSeconds))
+		autoNext?.cancel()
+		autoNext = Task { [weak self] in
+			try? await Task.sleep(nanoseconds: UInt64(Episodes.countdownSeconds) * 1_000_000_000)
+			guard !Task.isCancelled, let self, self.nextEpisodeOffer?.key == next.key else { return }
+			self.nextEpisodeOffer = nil
+			self.open(next)
+		}
+	}
+
+	func cancelNextEpisode() {
+		autoNext?.cancel()
+		autoNext = nil
+		nextEpisodeOffer = nil
+	}
+
 	func minimizePlayer() {
 		player?.fullscreen = false
 		playerPresented = false
 	}
 
 	func stopPlayback(leavingSharePlay: Bool = true) {
+		cancelNextEpisode()
 		SharePlayCenter.shared.cancelActivation()
 		opening?.cancel()
 		opening = nil

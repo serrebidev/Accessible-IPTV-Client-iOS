@@ -14,6 +14,7 @@ struct SettingsView: View {
 	@State private var showUrl = false
 	@State private var subtitlesOn = false
 	@State private var speakSubs = false
+	@State private var autoNext = false
 	@State private var announceLevel = 2
 	@State private var days = ""
 	@State private var buffer = ""
@@ -79,6 +80,7 @@ struct SettingsView: View {
 				Toggle(L("show_stream_url"), isOn: $showUrl).accessibilityLabel(L("show_stream_url"))
 				Toggle(L("subtitles_enabled"), isOn: $subtitlesOn).accessibilityLabel(L("subtitles_enabled"))
 				Toggle(L("speak_subtitles"), isOn: $speakSubs).accessibilityLabel(L("speak_subtitles"))
+				Toggle(L("auto_next_episode"), isOn: $autoNext).accessibilityLabel(L("auto_next_episode"))
 				Picker(L("announcements"), selection: $announceLevel) {
 					Text(L("announce_none")).tag(0)
 					Text(L("announce_errors")).tag(1)
@@ -198,6 +200,7 @@ struct SettingsView: View {
 		showUrl = prefs.showStreamUrl
 		subtitlesOn = prefs.subtitlesEnabled
 		speakSubs = prefs.speakSubtitles
+		autoNext = prefs.autoNextEpisode
 		announceLevel = min(3, max(0, prefs.announceLevel))
 		days = String(prefs.epgDaysAhead)
 		buffer = plain(prefs.bufferSeconds)
@@ -213,6 +216,7 @@ struct SettingsView: View {
 		prefs.showStreamUrl = showUrl
 		prefs.subtitlesEnabled = subtitlesOn
 		prefs.speakSubtitles = speakSubs
+		prefs.autoNextEpisode = autoNext
 		prefs.announceLevel = announceLevel
 		let d = Int(days.trimmingCharacters(in: .whitespaces)).map { min(14, max(1, $0)) } ?? 2
 		if d != prefs.epgDaysAhead { prefs.lastEpgImport = 0 } // re-import with the new window

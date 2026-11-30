@@ -149,6 +149,43 @@ final class PlayerController: NSObject, ObservableObject {
 		// preferences must never turn subtitles on by themselves.
 		nativePlayer.appliesMediaSelectionCriteriaAutomatically = false
 		pipBridge.owner = self
+		// A film or episode picks up where it was left; the first Playing seeks there.
+		if resumable, let saved = prefs.resume.first(where: { $0.key == request.channelKey }), saved.ms > 5_000 {
+			fallbackTime = Double(saved.ms) / 1000
+		}
+	}
+
+	/// A film or an episode (not live, catch-up or a file): its position is kept for Continue Watching.
+	private var resumable: Bool { !live && !request.catchup && !localFile && !request.channelKey.isEmpty && channel.map { !$0.isLive } == true }
+	private var resumeTicks = 0
+
+	/// The media's length in ms, or 0 while unknown.
+	var mediaDurationMs: Int64 {
+		let s: Double = usesNative ? (nativePlayer.currentItem?.duration.seconds ?? 0)
+			: usesAether ? aether.duration : Double(player.duration?.milliseconds ?? 0) / 1000
+		return s.isFinite && s > 0 ? Int64(s * 1000) : 0
+	}
+
+	private func saveResume() {
+		guard resumable, hasPlayed else { return }
+		prefs.saveResume(request.channelKey, positionMs: Int64(sharedPlaybackTime * 1000), durationMs: mediaDurationMs)
+	}
+
+	/// Called when a film or episode plays to its end (desktop Automatically Play the Next Episode).
+	var onEnded: (() -> Void)?
+
+	/// Desktop Subtitle Timing in ms, positive = later, up to ten minutes either way. New media starts at 0.
+	private(set) var subtitleDelayMs: Int64 = 0
+
+	func setSubtitleDelay(_ ms: Int64) {
+		subtitleDelayMs = min(600_000, max(-600_000, ms))
+		try? player.setSubtitleDelay(.milliseconds(subtitleDelayMs))
+		#if os(iOS)
+		try? videoRelay?.player.setSubtitleDelay(.milliseconds(subtitleDelayMs))
+		#endif
+		aether.setSoftwareSubtitleDelay(Double(subtitleDelayMs) / 1000)
+		cueIndex = nil
+		say(L("subtitle_timing_set", Int(subtitleDelayMs)), 2)
 	}
 
 	// MARK: picture in picture
@@ -337,6 +374,8 @@ final class PlayerController: NSObject, ObservableObject {
 
 	func close() {
 		guard !closing else { return }
+		// Before teardown: a stopped player no longer knows where it was.
+		saveResume()
 		closing = true
 		note("closed")
 		leaveSharePlay()
@@ -745,7 +784,10 @@ final class PlayerController: NSObject, ObservableObject {
 			// Casting stops the player on purpose and announces it, so this is not a drop.
 			if retryTask != nil || casting != nil || (live && recover(grow: false, reason: "stream stopped")) { return }
 			say(L("stream_ended"), 1)
+			let finished = hasPlayed && !live && !request.catchup
+			if finished, resumable { prefs.clearResume(request.channelKey) }
 			failed = true
+			if finished { onEnded?() }
 		default:
 			break
 		}
@@ -821,6 +863,9 @@ final class PlayerController: NSObject, ObservableObject {
 	/// stalls reopen the stream with a bigger cushion; a channel that produces nothing
 	/// restarts, then is given up on. SharePlay sessions keep their own recovery.
 	private func healthTick() {
+		// Saved now and then too, so a killed app still continues near where it was.
+		resumeTicks += 1
+		if resumeTicks % 15 == 0, !closing, isPlaying { saveResume() }
 		// Once failed, the verdicts are spent: a later "Stream lost" must not overwrite
 		// the real failure (a busy provider, a teardown timeout). While casting or
 		// relaying, the receiver owns playback, as with Android's remote device check.
@@ -1193,8 +1238,8 @@ final class PlayerController: NSObject, ObservableObject {
 	private func cueTick() {
 		guard !cues.isEmpty else { return }
 		let off = !subtitlesAllowed || !textTracks().contains { $0.isSelected }
-		// A positive delay shows cues later. The delay is libVLC's; the engine has none.
-		let ms = Int64(sharedPlaybackTime * 1000) - (usesAether ? 0 : player.subtitleDelay.milliseconds)
+		// A positive delay shows cues later (Subtitle Timing).
+		let ms = Int64(sharedPlaybackTime * 1000) - subtitleDelayMs
 		let index = off || ms < 0 ? nil : SubtitleCues.active(cues, ms)
 		guard index != cueIndex else { return }
 		cueIndex = index

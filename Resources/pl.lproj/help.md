@@ -26,6 +26,8 @@ Pokrętło Czynności: odtwórz w innej aplikacji, ulubiony, szczegóły, progra
 
 Teraz pokazuje wszystko, co jest nadawane. Program kanału odtwarza minione audycje oznaczone jako archiwum i planuje przyszłe. Szukaj w programie znajduje nadchodzące audycje.
 
+Program, który jeszcze się nie zaczął, ma w akcjach Przypomnij: powiadomienie przychodzi 5 minut przed początkiem. Więcej, Przypomnienia pokazuje listę; wybierz jedno, aby je anulować.
+
 # Odtwarzacz
 
 Na iPhonie i iPadzie Minimalizuj utrzymuje odtwarzanie w miniodtwarzaczu nad kartami. Stuknij tytuł lub wideo, aby go rozwinąć. Pauza i Zatrzymaj odtwarzanie to osobne przyciski. Rozwinięty odtwarzacz oferuje Dźwięk, Napisy, Nagraj, Miejsce odtwarzania, AirPlay i Pełny ekran. Klawisze: A dźwięk, S napisy, F pełny ekran, Escape minimalizuje. Z VoiceOver dwukrotne stuknięcie dwoma palcami odtwarza i wstrzymuje.
@@ -41,6 +43,10 @@ Gdy zmienia się audycja, odtwarzacz mówi, co jest teraz. Ustawienia, Komunikat
 Przerwany kanał na żywo sam łączy się ponownie. Dźwięk gra dalej przy zablokowanym ekranie. Ustawienia, Kopiuj dziennik odtwarzania kopiuje szczegóły buforowania i ponownych połączeń od uruchomienia, do zgłoszenia problemu.
 
 Na iPhonie i iPadzie AirPlay wysyła zgodne wideo przez odtwarzacz Apple. Pozostałe wideo IPTV jest konwertowane do H.264 i AAC na tym urządzeniu, bez osobnego serwera. Miejsce odtwarzania używa tej samej konwersji dla Chromecasta. Podczas konwersji pozostaw aplikację otwartą w tej samej sieci Wi-Fi co odbiornik. Konwersja zużywa baterię i może nie działać ze strumieniami chronionymi lub na zbyt wolnym urządzeniu. Odbiorniki audio odtwarzają tylko dźwięk. Apple TV i Vision Pro obsługują odtwarzanie lokalne; wysyłanie wideo nie jest gwarantowane. Wybierz Miejsce odtwarzania, a potem urządzenie. Urządzenia AirPlay i Cast są oznaczone. Konwersja wideo zaczyna się automatycznie, gdy jest potrzebna. Wybierz dźwięk i napisy przed wysłaniem wideo.
+
+Odcinek ma przyciski Poprzedni odcinek i Następny odcinek. Gdy w Ustawieniach włączone jest Automatycznie odtwarzaj następny odcinek, następny odcinek startuje 10 sekund po końcu poprzedniego; Odtwórz teraz uruchamia go od razu, Anuluj zatrzymuje.
+
+Napisy, Plik napisów wczytuje plik SRT lub WebVTT. Synchronizacja napisów opóźnia napisy o dodatnią liczbę milisekund albo przyspiesza o ujemną (tylko wczytane pliki). Resetuj ustawia 0.
 
 # Nagrania
 

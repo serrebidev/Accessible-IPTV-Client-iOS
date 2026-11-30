@@ -26,6 +26,8 @@ Aktionen-Rotor: in anderer App abspielen, Favorit, Details, Programm, aufnehmen 
 
 Jetzt listet alles, was gerade läuft. Das Programm eines Senders spielt vergangene Sendungen mit Mediathek ab und plant kommende. Programmsuche findet kommende Sendungen.
 
+Eine Sendung, die noch nicht begonnen hat, hat Erinnern in ihren Aktionen: 5 Minuten vor Beginn kommt eine Benachrichtigung. Mehr, Erinnerungen listet sie auf; wähle eine aus, um sie zu löschen.
+
 # Player
 
 Auf iPhone und iPad läuft die Wiedergabe nach Minimieren im Miniplayer über den Tabs weiter. Titel oder Video antippen öffnet den Player. Pause und Wiedergabe stoppen sind getrennt. Der große Player bietet Ton, Untertitel, Aufnehmen, Wiedergabeziel, AirPlay und Vollbild. Tasten: A für Ton, S für Untertitel, F für Vollbild, Escape zum Minimieren. Mit VoiceOver startet und pausiert ein Doppeltippen mit zwei Fingern.
@@ -41,6 +43,10 @@ Wechselt die Sendung, sagt der Player, was jetzt läuft. Einstellungen, Ansagen 
 Ein abgebrochener Livestream verbindet sich selbst neu. Der Ton läuft bei gesperrtem Bildschirm weiter. Einstellungen, Wiedergabeprotokoll kopieren kopiert Puffer- und Neuverbindungsdetails seit dem Start für eine Fehlermeldung.
 
 Auf iPhone und iPad sendet AirPlay kompatibles Video über Apples Player. Andere IPTV-Videos werden auf diesem Gerät in H.264 und AAC umgewandelt; ein separater Server ist nicht nötig. Wiedergabeziel nutzt dieselbe Umwandlung für Chromecast. Lass die App dabei geöffnet und bleibe im selben WLAN wie der Empfänger. Die Umwandlung benötigt Akku und kann bei geschützten Streams oder zu geringer Geräteleistung scheitern. Reine Audioempfänger geben nur Ton aus. Apple TV und Vision Pro unterstützen lokale Wiedergabe; Videosenden wird dort nicht zugesichert. Wähle Wiedergabeziel und dann ein Gerät. AirPlay- und Cast-Geräte sind gekennzeichnet. Die Videoumwandlung startet bei Bedarf automatisch. Wähle Ton und Untertitel vor dem Senden des Videos.
+
+Eine Folge hat die Schaltflächen Vorherige Folge und Nächste Folge. Ist in den Einstellungen Nächste Folge automatisch abspielen an, startet die nächste Folge 10 Sekunden nach dem Ende; Jetzt abspielen startet sie sofort, Abbrechen hält sie an.
+
+Untertitel, Untertiteldatei lädt eine SRT- oder WebVTT-Datei. Untertitel-Timing verschiebt Untertitel mit einer positiven Zahl von Millisekunden nach hinten, mit einer negativen nach vorn (nur geladene Dateien). Zurücksetzen setzt 0.
 
 # Aufnahmen
 

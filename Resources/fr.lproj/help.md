@@ -26,6 +26,8 @@ Rotor Actions : lire dans une autre app, favori, détails, guide, enregistrer ou
 
 En ce moment liste tout ce qui est diffusé. Le guide d’une chaîne lit les programmes passés marqués replay et programme les suivants. Recherche dans le guide trouve les programmes à venir.
 
+Un programme qui n'a pas commencé propose Me rappeler dans ses actions : une notification arrive 5 minutes avant le début. Plus, Rappels les liste ; choisissez-en un pour l'annuler.
+
 # Lecteur
 
 Sur iPhone et iPad, Réduire maintient la lecture dans un mini-lecteur au-dessus des onglets. Touchez son titre ou sa vidéo pour l’agrandir. Pause et Arrêter la lecture sont distincts. Le grand lecteur propose Audio, Sous-titres, Enregistrer, Destination de lecture, AirPlay et Plein écran. Touches : A pour l’audio, S pour les sous-titres, F pour le plein écran, Échap pour réduire. Avec VoiceOver, un double toucher à deux doigts lance ou met en pause.
@@ -41,6 +43,10 @@ Quand le programme change, le lecteur annonce ce qui passe. Réglages, Annonces 
 Un direct coupé se reconnecte tout seul. Le son continue écran verrouillé. Réglages, Copier le journal de lecture copie les détails de mise en mémoire tampon et de reconnexion depuis le lancement, pour signaler un problème.
 
 Sur iPhone et iPad, AirPlay envoie les vidéos compatibles avec le lecteur Apple. Les autres vidéos IPTV sont converties en H.264 et AAC sur cet appareil, sans serveur séparé. Destination de lecture utilise la même conversion pour Chromecast. Gardez l’app ouverte sur le même Wi-Fi que le récepteur pendant la conversion. Elle consomme de la batterie et peut échouer avec un flux protégé ou un appareil trop lent. Les récepteurs audio ne lisent que le son. Apple TV et Vision Pro permettent la lecture locale ; l’envoi vidéo n’y est pas garanti. Choisissez Destination de lecture, puis un appareil. Les appareils AirPlay et Cast sont étiquetés. La conversion vidéo démarre automatiquement si nécessaire. Choisissez l’audio et les sous-titres avant d’envoyer la vidéo.
+
+Un épisode a les boutons Épisode précédent et Épisode suivant. Avec Lire automatiquement l’épisode suivant activé dans les Réglages, l’épisode suivant démarre 10 secondes après la fin d’un épisode ; Lire maintenant le lance tout de suite, Annuler l’arrête.
+
+Sous-titres, Fichier de sous-titres charge un fichier SRT ou WebVTT. Synchronisation des sous-titres les retarde avec un nombre positif de millisecondes, ou les avance avec un nombre négatif (fichiers chargés uniquement). Réinitialiser remet 0.
 
 # Enregistrements
 

@@ -31,6 +31,12 @@ struct MainView: View {
 	@State private var shownFor = ""
 	@State private var searchTask: Task<Void, Never>?
 	@State private var showRecent = false
+	@State private var showContinue = false
+	#if os(iOS)
+	@State private var reminders: [(id: String, text: String)] = []
+	@State private var showReminders = false
+	@State private var cancellingReminder: Int?
+	#endif
 	@State private var showGroups = false
 	@State private var showNumber = false
 	@State private var update: Updater.Release?
@@ -195,6 +201,29 @@ struct MainView: View {
 			typeDigit(press.characters)
 			return .handled
 		}
+		.sheet(isPresented: $showContinue) {
+			let items = continueItems()
+			ChoiceSheet(title: L("continue_watching"), options: items.map(\.name)) { model.open(items[$0]) }
+		}
+		#if os(iOS)
+		.sheet(isPresented: $showReminders) {
+			ChoiceSheet(title: L("reminders"), options: reminders.map(\.text)) { i in
+				// After the sheet has gone, so the confirmation is not hidden behind it.
+				DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { cancellingReminder = i }
+			}
+		}
+		.alert(L("cancel_reminder"), isPresented: Binding(get: { cancellingReminder != nil }, set: { if !$0 { cancellingReminder = nil } })) {
+			Button(L("cancel_reminder"), role: .destructive) {
+				if let i = cancellingReminder, reminders.indices.contains(i) {
+					ProgrammeReminders.cancel(reminders[i].id)
+					model.setStatus(L("reminder_cancelled", reminders[i].text))
+				}
+			}
+			Button(L("keep"), role: .cancel) {}
+		} message: {
+			Text(cancellingReminder.flatMap { reminders.indices.contains($0) ? reminders[$0].text : nil } ?? "")
+		}
+		#endif
 		.sheet(isPresented: $showRecent) {
 			let recent = recentChannels()
 			ChoiceSheet(title: L("recently_watched"), options: recent.map(\.name)) { model.open(recent[$0]) }
@@ -271,12 +300,28 @@ struct MainView: View {
 		}
 	}
 
+	/// Desktop Continue Watching: films and episodes left part-way, newest first.
+	private func continueItems() -> [Channel] {
+		model.prefs.resume.compactMap { model.library.channel($0.key) }.filter { !$0.isLive }
+	}
+
 	private var moreMenu: some View {
 		Menu {
 			Button(L("previous_channel")) { playPrevious() }
 			Button(L("recently_watched")) {
 				if recentChannels().isEmpty { model.setStatus(L("no_recent")) } else { showRecent = true }
 			}
+			Button(L("continue_watching")) {
+				if continueItems().isEmpty { model.setStatus(L("nothing_to_continue")) } else { showContinue = true }
+			}
+			#if os(iOS)
+			Button(L("reminders")) {
+				Task {
+					reminders = await ProgrammeReminders.pending()
+					if reminders.isEmpty { model.setStatus(L("no_reminders")) } else { showReminders = true }
+				}
+			}
+			#endif
 			Button(L("go_to_number")) { showNumber = true }
 			Button(L("refresh_playlists")) { load(force: true, all: true) }
 			Button(L("import_guide")) { importGuide(manual: true) }

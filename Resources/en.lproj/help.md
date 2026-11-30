@@ -26,6 +26,8 @@ Actions rotor: play in another app, favourite, details, guide, record or stop re
 
 On now lists everything airing. A channel's guide plays past programmes marked catch-up, and schedules future ones. Guide search finds upcoming programmes.
 
+A programme that has not started has Remind me in its actions: a notification comes 5 minutes before it starts. More, Reminders lists them; pick one to cancel it.
+
 # Player
 
 On iPhone and iPad, Minimize keeps playback running in a miniplayer above the tabs. Tap its title or video to expand it. Pause and Stop playback are separate controls. The expanded player has Audio, Subtitles, Record, Playback destination, AirPlay and Full screen. Keys: A for audio, S for subtitles, F for full screen, Escape to minimize. With VoiceOver, a two-finger double tap plays and pauses.
@@ -41,6 +43,10 @@ When the programme changes, the player says what is on now. Settings, Announceme
 A live stream that drops reconnects by itself. Sound keeps playing with the screen locked. Settings, Copy playback log copies buffering and reconnect details since launch, for a problem report.
 
 On iPhone and iPad, AirPlay sends compatible video through Apple’s player. Other IPTV video is converted to H.264 and AAC on this device; no separate server is needed. Playback destination uses the same conversion for Chromecast. Keep the app open on the same Wi-Fi as the receiver while converting. Conversion uses battery and may fail for protected streams or when the device cannot keep up. Audio-only receivers play sound only. Apple TV and Vision Pro use local playback; video sending is not promised there. Choose Playback destination, then pick a device. AirPlay and Cast devices are labelled. Video conversion starts automatically when the stream needs it. Choose audio and subtitles before sending video.
+
+An episode has Previous episode and Next episode buttons. With Play the next episode automatically on in Settings, the next episode starts 10 seconds after one ends; Play now starts it at once, Cancel stops it.
+
+Subtitles, Subtitle file loads an SRT or WebVTT file. Subtitle timing moves subtitles later with a positive number of milliseconds, or earlier with a negative one (loaded files only). Reset sets 0.
 
 # Recordings
 

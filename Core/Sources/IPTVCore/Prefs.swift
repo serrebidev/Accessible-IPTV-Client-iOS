@@ -70,6 +70,41 @@ public final class Prefs {
 	public var subtitlesEnabled: Bool { get { bool("subtitlesEnabled", false) } set { d.set(newValue, forKey: "subtitlesEnabled") } }
 	/// Subtitle text is spoken as it appears.
 	public var speakSubtitles: Bool { get { bool("speakSubtitles", false) } set { d.set(newValue, forKey: "speakSubtitles") } }
+	/// Desktop Player > Automatically Play the Next Episode; off by default, as there.
+	public var autoNextEpisode: Bool { get { bool("autoNextEpisode", false) } set { d.set(newValue, forKey: "autoNextEpisode") } }
+
+	/// Where a film, episode or catch-up was left, newest first, capped at 50. Android's
+	/// `resumePositions` shape ({key: {p: ms, t: order}}), so exports move between the apps.
+	public var resume: [(key: String, ms: Int64)] {
+		get {
+			guard let o = (try? JSONSerialization.jsonObject(with: Data(str("resumePositions", "{}").utf8))) as? [String: Any] else { return [] }
+			return o.compactMap { k, v -> (String, Int64, Int64)? in
+				guard let e = v as? [String: Any], let p = (e["p"] as? NSNumber)?.int64Value, p > 0 else { return nil }
+				return (k, p, (e["t"] as? NSNumber)?.int64Value ?? 0)
+			}.sorted { $0.2 > $1.2 }.map { (key: $0.0, ms: $0.1) }
+		}
+		set {
+			let now = Int64(Date().timeIntervalSince1970 * 1000)
+			var o: [String: Any] = [:]
+			for (i, e) in newValue.prefix(50).enumerated() { o[e.key] = ["p": e.ms, "t": now - Int64(i)] }
+			let data = (try? JSONSerialization.data(withJSONObject: o, options: [.sortedKeys])) ?? Data("{}".utf8)
+			d.set(String(decoding: data, as: UTF8.self), forKey: "resumePositions")
+		}
+	}
+
+	/// Remembers where [key] was left; under 5 s is not worth resuming.
+	public func rememberResume(_ key: String, _ ms: Int64) {
+		guard !key.isEmpty, ms >= 5_000 else { return }
+		resume = [(key: key, ms: ms)] + resume.filter { $0.key != key }
+	}
+
+	public func clearResume(_ key: String) { resume = resume.filter { $0.key != key } }
+
+	/// Saves the position when leaving, or forgets it in the last 30 s (the film was finished).
+	public func saveResume(_ key: String, positionMs: Int64, durationMs: Int64) {
+		guard !key.isEmpty, positionMs >= 5_000 else { return }
+		if durationMs > 0 && positionMs >= durationMs - 30_000 { clearResume(key) } else { rememberResume(key, positionMs) }
+	}
 
 	/// Live channels played, newest first; [0] is the one on now, [1] the previous channel.
 	public var recent: [String] {
@@ -94,6 +129,7 @@ public final class Prefs {
 		"showStreamUrl": "b", "bufferSeconds": "f", "maxBufferSeconds": "f", "epgDaysAhead": "i",
 		"guideFingerprint": "i", "lastUpdateCheck": "l", "lastEpgImport": "l", "lastGroup": "s",
 		"prePad": "i", "postPad": "i", "announceLevel": "i", "subtitlesEnabled": "b", "speakSubtitles": "b", "recent": "s", "channelTracks": "s",
+		"autoNextEpisode": "b", "resumePositions": "s",
 	]
 	public static let exportApp = "AccessibleIPTV-iOS"
 	private static let importable: Set<String> = [exportApp, "AccessibleIPTV-Android"]

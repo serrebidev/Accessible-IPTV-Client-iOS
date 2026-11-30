@@ -174,6 +174,8 @@ struct PlayerScreen: View {
 	@EnvironmentObject private var model: AppModel
 	@State private var choosing: Choosing?
 	@State private var pickingSubtitle = false
+	@State private var editingTiming = false
+	@State private var timingText = ""
 	#if os(iOS)
 	@State private var pickingAirPlay = false
 	#endif
@@ -275,15 +277,34 @@ struct PlayerScreen: View {
 		.onPlayPauseCommand { c.togglePause() }
 		.onExitCommand { if c.fullscreen { setFullscreen(false) } else { model.minimizePlayer() } }
 		#endif
+		.alert(L("subtitle_timing"), isPresented: $editingTiming) {
+			TextField(L("subtitle_timing_hint"), text: $timingText)
+				.accessibilityLabel(L("subtitle_timing_hint"))
+			Button(L("ok")) {
+				if let ms = Int64(timingText.trimmingCharacters(in: .whitespaces)) { c.setSubtitleDelay(ms) }
+				else { c.say(L("subtitle_timing_invalid"), 1) }
+			}
+			Button(L("reset_timing")) { c.setSubtitleDelay(0) }
+			Button(L("cancel"), role: .cancel) {}
+		}
+		.alert(L("next_episode"), isPresented: Binding(get: { model.nextEpisodeOffer != nil }, set: { if !$0 { model.cancelNextEpisode() } }),
+			presenting: model.nextEpisodeOffer) { next in
+			Button(L("play_now")) { model.cancelNextEpisode(); model.open(next) }
+			Button(L("cancel"), role: .cancel) { model.cancelNextEpisode() }
+		} message: { next in
+			Text(L("next_episode_countdown", next.name, Episodes.countdownSeconds))
+		}
 		.sheet(item: $choosing) { choice in
 			switch choice {
 			case .audio(let list):
 				ChoiceSheet(title: L("audio_track"), options: list.map(\.name), selected: list.firstIndex { $0.isSelected }) { c.selectAudio(list[$0]) }
 			case .subtitles(let list):
 				let file = canPickFiles ? [L("subtitle_file")] : []
-				ChoiceSheet(title: L("subtitles"), options: [L("subtitles_off")] + list.map(\.name) + file,
+				ChoiceSheet(title: L("subtitles"), options: [L("subtitles_off")] + list.map(\.name) + file + [L("subtitle_timing")],
 					selected: list.firstIndex { $0.isSelected }.map { $0 + 1 } ?? 0) { i in
-					if i == 0 { c.selectSubtitle(nil) } else if i <= list.count { c.selectSubtitle(list[i - 1]) } else { pickingSubtitle = true }
+					if i == 0 { c.selectSubtitle(nil) } else if i <= list.count { c.selectSubtitle(list[i - 1]) }
+					else if i == list.count + 1 + file.count { timingText = String(c.subtitleDelayMs); editingTiming = true }
+					else { pickingSubtitle = true }
 				}
 			#if os(iOS)
 			case .destination(let list):
@@ -318,6 +339,10 @@ struct PlayerScreen: View {
 		LazyVGrid(columns: [GridItem(.adaptive(minimum: 130))], spacing: 12) {
 			Button(L(c.failed ? "retry" : c.isPaused ? "play" : "pause")) { c.togglePause() }
 				.focused($focus, equals: .pause).accessibilityFocused($voFocus, equals: .pause)
+			if model.playingEpisode {
+				Button(L("previous_episode")) { model.switchEpisode(-1) }
+				Button(L("next_episode")) { model.switchEpisode(1) }
+			}
 			Button(L("audio_track")) { chooseAudio() }.key("a")
 			Button(L("subtitles")) { chooseSubtitles() }.key("s")
 			if c.usesNative && c.subtitlesEnabled, #available(iOS 26.4, *) {
@@ -371,6 +396,10 @@ struct PlayerScreen: View {
 				Button(L(c.failed ? "retry" : c.isPlaying ? "pause" : "play")) { c.togglePause() }
 					.focused($focus, equals: .pause)
 					.accessibilityFocused($voFocus, equals: .pause)
+				if model.playingEpisode {
+					Button(L("previous_episode")) { model.switchEpisode(-1) }
+					Button(L("next_episode")) { model.switchEpisode(1) }
+				}
 				Button(L("audio_track")) { chooseAudio() }
 					.key("a")
 				Button(L("subtitles")) { chooseSubtitles() }
@@ -414,7 +443,8 @@ struct PlayerScreen: View {
 	private func chooseSubtitles() {
 		guard !c.isRelayingVideo else { c.say(L("video_cast_tracks"), 1); return }
 		let list = c.textTracks()
-		if list.isEmpty && !canPickFiles { c.say(L("no_subtitles"), 1) } else { choosing = .subtitles(list) }
+		// Subtitle timing is always offered, so the chooser opens even without tracks.
+		choosing = .subtitles(list)
 	}
 
 	private func record() {

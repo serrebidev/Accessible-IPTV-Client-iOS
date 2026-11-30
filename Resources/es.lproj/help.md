@@ -26,6 +26,8 @@ Rotor de acciones: reproducir en otra app, favorito, detalles, guía, grabar o d
 
 Ahora muestra todo lo que se emite. La guía de un canal reproduce los programas pasados marcados como diferido y programa los futuros. Buscar en la guía encuentra los próximos programas.
 
+Un programa que aún no ha empezado tiene Recordarme en sus acciones: llega una notificación 5 minutos antes de que empiece. Más, Recordatorios los muestra; elige uno para cancelarlo.
+
 # Reproductor
 
 En iPhone y iPad, Minimizar mantiene la reproducción en un minirreproductor sobre las pestañas. Toca su título o vídeo para ampliarlo. Pausa y Detener reproducción son controles separados. El reproductor ampliado ofrece Audio, Subtítulos, Grabar, Destino de reproducción, AirPlay y Pantalla completa. Teclas: A para audio, S para subtítulos, F para pantalla completa, Escape para minimizar. Con VoiceOver, un doble toque con dos dedos reproduce y pausa.
@@ -41,6 +43,10 @@ Cuando cambia el programa, el reproductor dice lo que se emite ahora. Ajustes, A
 Un directo que se corta se reconecta solo. El sonido sigue con la pantalla bloqueada. Ajustes, Copiar registro de reproducción copia los detalles de carga y reconexión desde el inicio, para informar de un problema.
 
 En iPhone y iPad, AirPlay envía vídeo compatible mediante el reproductor de Apple. Los demás vídeos IPTV se convierten a H.264 y AAC en este dispositivo, sin otro servidor. Destino de reproducción usa la misma conversión para Chromecast. Mantén la aplicación abierta y en la misma red Wi-Fi que el receptor durante la conversión. Consume batería y puede fallar con emisiones protegidas o si el dispositivo no tiene suficiente rendimiento. Los receptores de audio solo reproducen sonido. Apple TV y Vision Pro permiten reproducción local; no se garantiza el envío de vídeo. Elige Destino de reproducción y luego un dispositivo. Los dispositivos AirPlay y Cast están etiquetados. La conversión de vídeo empieza automáticamente cuando hace falta. Elige el audio y los subtítulos antes de enviar el vídeo.
+
+Un episodio tiene los botones Episodio anterior y Episodio siguiente. Con Reproducir el siguiente episodio automáticamente activado en Ajustes, el siguiente episodio empieza 10 segundos después de que termine uno; Reproducir ahora lo inicia al momento y Cancelar lo detiene.
+
+Subtítulos, Archivo de subtítulos carga un archivo SRT o WebVTT. Sincronización de subtítulos los retrasa con un número positivo de milisegundos, o los adelanta con uno negativo (solo archivos cargados). Restablecer pone 0.
 
 # Grabaciones
 

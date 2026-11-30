@@ -26,6 +26,8 @@ Rotore Azioni: riproduci in un’altra app, preferito, dettagli, guida, registra
 
 In onda elenca tutto ciò che va in onda. La guida di un canale riproduce i programmi passati segnati come replay e programma quelli futuri. Cerca nella guida trova i prossimi programmi.
 
+Un programma non ancora iniziato ha Ricordamelo tra le azioni: arriva una notifica 5 minuti prima dell'inizio. Altro, Promemoria li elenca; scegline uno per annullarlo.
+
 # Lettore
 
 Su iPhone e iPad, Riduci mantiene la riproduzione nel mini lettore sopra le schede. Tocca titolo o video per espanderlo. Pausa e Interrompi riproduzione sono separati. Il lettore espanso offre Audio, Sottotitoli, Registra, Destinazione di riproduzione, AirPlay e Schermo intero. Tasti: A per audio, S per sottotitoli, F per schermo intero, Escape per ridurre. Con VoiceOver, un doppio tocco con due dita riproduce e mette in pausa.
@@ -41,6 +43,10 @@ Quando cambia il programma, il lettore dice cosa va in onda. Impostazioni, Annun
 Una diretta interrotta si ricollega da sola. L’audio continua a schermo bloccato. Impostazioni, Copia registro di riproduzione copia i dettagli di buffering e riconnessione dall’avvio, per segnalare un problema.
 
 Su iPhone e iPad, AirPlay invia i video compatibili tramite il lettore Apple. Gli altri video IPTV vengono convertiti in H.264 e AAC su questo dispositivo, senza server separati. Destinazione di riproduzione usa la stessa conversione per Chromecast. Mantieni l’app aperta sulla stessa rete Wi-Fi del ricevitore durante la conversione. Consuma batteria e può fallire con flussi protetti o dispositivi troppo lenti. I ricevitori audio riproducono solo il suono. Apple TV e Vision Pro supportano la riproduzione locale; l’invio video non è garantito. Scegli Destinazione di riproduzione, poi un dispositivo. I dispositivi AirPlay e Cast sono etichettati. La conversione video parte automaticamente quando serve. Scegli audio e sottotitoli prima di inviare il video.
+
+Un episodio ha i pulsanti Episodio precedente ed Episodio successivo. Con Riproduci automaticamente l’episodio successivo attivo nelle Impostazioni, l’episodio successivo parte 10 secondi dopo la fine; Riproduci ora lo avvia subito, Annulla lo ferma.
+
+Sottotitoli, File di sottotitoli carica un file SRT o WebVTT. Sincronizzazione sottotitoli li ritarda con un numero positivo di millisecondi, o li anticipa con uno negativo (solo file caricati). Ripristina imposta 0.
 
 # Registrazioni
 

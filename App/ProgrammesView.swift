@@ -289,6 +289,18 @@ struct ProgrammesView: View {
 			actions.append(RowAction(L("programme_details")) { details(p) })
 		}
 		if p.stop > now { actions.append(RowAction(L("schedule_recording")) { schedule(p, ch) }) }
+		#if os(iOS)
+		if p.start > now {
+			actions.append(RowAction(L("remind_me")) {
+				Task {
+					do {
+						try await ProgrammeReminders.add(p, channelName: ch.name)
+						say(L("reminder_set", p.title, Format.dateTime(p.start)))
+					} catch { say(L("reminder_failed", p.title)) }
+				}
+			})
+		}
+		#endif
 		if catchupState(p, ch, now) {
 			actions.append(RowAction(L("download")) {
 				withCatchup(p, ch) { url in

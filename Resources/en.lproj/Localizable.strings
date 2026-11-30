@@ -1,3 +1,4 @@
+"about" = "About";
 "account_balance" = "Balance";
 "account_connections" = "Connections in use";
 "account_created" = "Created";
@@ -37,6 +38,7 @@
 "audio_track" = "Audio";
 "audio_track_desc" = "Lists the audio tracks of what is playing, or switches to the named one.";
 "audio_track_set" = "Audio: %1$@";
+"auto_next_episode" = "Play the next episode automatically";
 "backup_heading" = "Backup";
 "browse" = "Browse";
 "buffer_seconds" = "Buffer (seconds)";
@@ -77,6 +79,7 @@
 "close" = "Close";
 "compatibility_playback" = "Using compatibility playback";
 "connecting" = "Connecting…";
+"continue_watching" = "Continue watching";
 "copy_playback_log" = "Copy playback log";
 "delete" = "Delete";
 "delete_recording" = "Delete recording";
@@ -99,6 +102,7 @@
 "favorite_name" = "★ %1$@";
 "favorites" = "Favourites";
 "favorites_only_desc" = "Only favourite channels.";
+"field_backup_servers" = "Backup servers, one per line";
 "field_epg" = "Guide URL (optional)";
 "field_mac" = "MAC address";
 "field_name" = "Name";
@@ -152,6 +156,8 @@
 "movies" = "Movies";
 "n_of_m" = "%1$@ of %2$@";
 "name_search_desc" = "A name, or part of one.";
+"next_episode" = "Next episode";
+"next_episode_countdown" = "%1$@ plays in %2$ld seconds.";
 "next_programme" = "Next: %1$@";
 "no" = "No";
 "no_audio_tracks" = "No audio tracks.";
@@ -160,12 +166,16 @@
 "no_guide" = "No guide yet.";
 "no_guide_for" = "No guide for %1$@.";
 "no_matches" = "No results.";
+"no_next_episode" = "No next episode";
 "no_previous" = "No previous channel.";
+"no_previous_episode" = "No previous episode";
 "no_recent" = "Nothing watched yet.";
 "no_recording_running" = "Nothing is recording.";
+"no_reminders" = "No reminders";
 "no_sources" = "No sources yet. Add one in Settings.";
 "no_subtitles" = "No subtitles.";
 "not_settings_file" = "Not a settings file";
+"nothing_to_continue" = "Nothing to continue";
 "now_programme" = "Now: %1$@";
 "now_watching" = "What is playing";
 "now_watching_desc" = "Says which channel and programme are playing in the app now.";
@@ -189,6 +199,7 @@
 "play_failed" = "Failed: %1$@";
 "play_last" = "Play last";
 "play_next" = "Play next";
+"play_now" = "Play now";
 "play_on_demand" = "Play movie or series";
 "play_on_demand_desc" = "Plays a movie by name, or opens a series so an episode can be chosen.";
 "play_recording" = "Play recording";
@@ -210,6 +221,7 @@
 "preparing_video_cast" = "Preparing video on this device…";
 "previous_channel" = "Previous channel";
 "previous_channel_desc" = "Goes back to the channel watched before this one.";
+"previous_episode" = "Previous episode";
 "programme" = "Programme";
 "programme_details" = "Details";
 "programme_details_desc" = "Reads what a TV programme is about, from the guide.";
@@ -250,13 +262,21 @@
 "refresh_guide_desc" = "Downloads the TV guide again from the sources.";
 "refresh_playlists" = "Refresh sources";
 "refreshing" = "Refreshing…";
+"remind_me" = "Remind me";
 "remind_programme" = "Programme reminder";
 "remind_programme_desc" = "Sends a notification when a programme starts.";
 "reminder_cancelled" = "Reminder cancelled for %1$@.";
+"reminder_failed" = "Cannot set a reminder for %1$@";
 "reminder_set" = "Reminder set for %1$@ at %2$@.";
+"reminder_text" = "%1$@, starts %2$@";
+"reminders" = "Reminders";
 "remove_favorite" = "Remove favourite";
 "removed_favorite" = "Removed %1$@.";
 "repeat" = "Repeat";
+"report_issue" = "Report an issue on GitHub";
+"report_issue_details" = "Description";
+"report_issue_summary" = "Title";
+"reset_timing" = "Reset";
 "results_limited" = "Showing the first 500 results. Type more to narrow them down.";
 "retry" = "Retry";
 "row_actions_hint" = "More actions available.";
@@ -347,8 +367,14 @@
 "stream_lost" = "Stream lost";
 "stream_url_is" = "URL: %1$@";
 "subtitle_file" = "Subtitle file";
+"subtitle_file_failed" = "No subtitles in that file";
+"subtitle_file_loaded" = "Subtitle file loaded, %1$ld lines";
 "subtitle_generated" = "%1$@, generated";
 "subtitle_speech_needs_text" = "Speech needs an SRT or WebVTT file.";
+"subtitle_timing" = "Subtitle timing";
+"subtitle_timing_hint" = "Delay in milliseconds";
+"subtitle_timing_invalid" = "Not a number";
+"subtitle_timing_set" = "Subtitle timing %1$ld ms";
 "subtitle_translated" = "%1$@, translated";
 "subtitles" = "Subtitles";
 "subtitles_enabled" = "Enable subtitles";
@@ -383,7 +409,3 @@
 "whats_on_now_desc" = "Reads what is on TV right now across channels, favourites first.";
 "xtream_at" = "Xtream, %1$@";
 "yes" = "Yes";
-"about" = "About";
-"report_issue" = "Report an issue on GitHub";
-"report_issue_summary" = "Title";
-"report_issue_details" = "Description";

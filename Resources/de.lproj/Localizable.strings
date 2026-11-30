@@ -1,3 +1,4 @@
+"about" = "About";
 "account_balance" = "Guthaben";
 "account_connections" = "Verbindungen in Gebrauch";
 "account_created" = "Erstellt";
@@ -37,6 +38,7 @@
 "audio_track" = "Ton";
 "audio_track_desc" = "Nennt die Tonspuren oder wechselt zur genannten.";
 "audio_track_set" = "Ton: %1$@";
+"auto_next_episode" = "Nächste Folge automatisch abspielen";
 "backup_heading" = "Sicherung";
 "browse" = "Durchsuchen";
 "buffer_seconds" = "Puffer (Sekunden)";
@@ -77,6 +79,7 @@
 "close" = "Schließen";
 "compatibility_playback" = "Kompatible Wiedergabe aktiv";
 "connecting" = "Verbinde…";
+"continue_watching" = "Weiter schauen";
 "copy_playback_log" = "Wiedergabeprotokoll kopieren";
 "delete" = "Löschen";
 "delete_recording" = "Aufnahme löschen";
@@ -99,6 +102,7 @@
 "favorite_name" = "★ %1$@";
 "favorites" = "Favoriten";
 "favorites_only_desc" = "Nur Favoriten.";
+"field_backup_servers" = "Backup-Server, einer pro Zeile";
 "field_epg" = "Programm-URL (optional)";
 "field_mac" = "MAC-Adresse";
 "field_name" = "Name";
@@ -152,6 +156,8 @@
 "movies" = "Filme";
 "n_of_m" = "%1$@ von %2$@";
 "name_search_desc" = "Ein Name oder ein Teil davon.";
+"next_episode" = "Nächste Folge";
+"next_episode_countdown" = "%1$@ startet in %2$ld Sekunden.";
 "next_programme" = "Danach: %1$@";
 "no" = "Nein";
 "no_audio_tracks" = "Keine Tonspuren.";
@@ -160,12 +166,16 @@
 "no_guide" = "Noch kein Programm.";
 "no_guide_for" = "Kein Programm für %1$@.";
 "no_matches" = "Keine Treffer.";
+"no_next_episode" = "Keine nächste Folge";
 "no_previous" = "Kein vorheriger Sender.";
+"no_previous_episode" = "Keine vorherige Folge";
 "no_recent" = "Noch nichts gesehen.";
 "no_recording_running" = "Es läuft keine Aufnahme.";
+"no_reminders" = "Keine Erinnerungen";
 "no_sources" = "Noch keine Quellen. Füge eine in den Einstellungen hinzu.";
 "no_subtitles" = "Keine Untertitel.";
 "not_settings_file" = "Keine Einstellungsdatei";
+"nothing_to_continue" = "Nichts fortzusetzen";
 "now_programme" = "Jetzt: %1$@";
 "now_watching" = "Was gerade läuft";
 "now_watching_desc" = "Sagt, welcher Sender und welche Sendung in der App laufen.";
@@ -189,6 +199,7 @@
 "play_failed" = "Fehler: %1$@";
 "play_last" = "Zuletzt abspielen";
 "play_next" = "Als Nächstes";
+"play_now" = "Jetzt abspielen";
 "play_on_demand" = "Film oder Serie abspielen";
 "play_on_demand_desc" = "Spielt einen Film nach Name ab oder öffnet eine Serie zur Folgenwahl.";
 "play_recording" = "Aufnahme abspielen";
@@ -210,6 +221,7 @@
 "preparing_video_cast" = "Video wird auf diesem Gerät vorbereitet…";
 "previous_channel" = "Vorheriger Sender";
 "previous_channel_desc" = "Wechselt zum zuvor gesehenen Sender.";
+"previous_episode" = "Vorherige Folge";
 "programme" = "Sendung";
 "programme_details" = "Details";
 "programme_details_desc" = "Liest aus dem Programm, worum es in einer Sendung geht.";
@@ -250,13 +262,21 @@
 "refresh_guide_desc" = "Lädt das Fernsehprogramm neu aus den Quellen.";
 "refresh_playlists" = "Quellen aktualisieren";
 "refreshing" = "Aktualisiert…";
+"remind_me" = "Erinnern";
 "remind_programme" = "Sendungserinnerung";
 "remind_programme_desc" = "Sendet eine Benachrichtigung, wenn eine Sendung beginnt.";
 "reminder_cancelled" = "Erinnerung an %1$@ gelöscht.";
+"reminder_failed" = "Keine Erinnerung möglich für %1$@";
 "reminder_set" = "Erinnerung gesetzt für %1$@ um %2$@.";
+"reminder_text" = "%1$@, beginnt %2$@";
+"reminders" = "Erinnerungen";
 "remove_favorite" = "Aus Favoriten entfernen";
 "removed_favorite" = "%1$@ entfernt.";
 "repeat" = "Wiederholen";
+"report_issue" = "Problem auf GitHub melden";
+"report_issue_details" = "Beschreibung";
+"report_issue_summary" = "Titel";
+"reset_timing" = "Zurücksetzen";
 "results_limited" = "Die ersten 500 Ergebnisse werden gezeigt. Tippe mehr, um sie einzugrenzen.";
 "retry" = "Erneut";
 "row_actions_hint" = "Weitere Aktionen verfügbar.";
@@ -347,8 +367,14 @@
 "stream_lost" = "Stream verloren";
 "stream_url_is" = "URL: %1$@";
 "subtitle_file" = "Untertiteldatei";
+"subtitle_file_failed" = "Keine Untertitel in dieser Datei";
+"subtitle_file_loaded" = "Untertiteldatei geladen, %1$ld Zeilen";
 "subtitle_generated" = "%1$@, generiert";
 "subtitle_speech_needs_text" = "Sprachausgabe braucht eine SRT- oder WebVTT-Datei.";
+"subtitle_timing" = "Untertitel-Timing";
+"subtitle_timing_hint" = "Verzögerung in Millisekunden";
+"subtitle_timing_invalid" = "Keine Zahl";
+"subtitle_timing_set" = "Untertitel-Timing %1$ld ms";
 "subtitle_translated" = "%1$@, übersetzt";
 "subtitles" = "Untertitel";
 "subtitles_enabled" = "Untertitel aktivieren";
@@ -383,7 +409,3 @@
 "whats_on_now_desc" = "Liest, was gerade im Fernsehen läuft, Favoriten zuerst.";
 "xtream_at" = "Xtream, %1$@";
 "yes" = "Ja";
-"about" = "About";
-"report_issue" = "Problem auf GitHub melden";
-"report_issue_summary" = "Titel";
-"report_issue_details" = "Beschreibung";

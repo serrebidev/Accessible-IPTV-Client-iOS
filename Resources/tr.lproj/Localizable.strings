@@ -1,3 +1,4 @@
+"about" = "About";
 "account_balance" = "Bakiye";
 "account_connections" = "Kullanılan bağlantılar";
 "account_created" = "Oluşturulma";
@@ -37,6 +38,7 @@
 "audio_track" = "Ses";
 "audio_track_desc" = "Ses parçalarını listeler veya belirtilene geçer.";
 "audio_track_set" = "Ses: %1$@";
+"auto_next_episode" = "Sonraki bölümü otomatik oynat";
 "backup_heading" = "Yedek";
 "browse" = "Göz at";
 "buffer_seconds" = "Arabellek (saniye)";
@@ -77,6 +79,7 @@
 "close" = "Kapat";
 "compatibility_playback" = "Uyumlu oynatma kullanılıyor";
 "connecting" = "Bağlanıyor…";
+"continue_watching" = "İzlemeye devam et";
 "copy_playback_log" = "Oynatma günlüğünü kopyala";
 "delete" = "Sil";
 "delete_recording" = "Kaydı sil";
@@ -99,6 +102,7 @@
 "favorite_name" = "★ %1$@";
 "favorites" = "Favoriler";
 "favorites_only_desc" = "Yalnızca favori kanallar.";
+"field_backup_servers" = "Yedek sunucular, satır başına bir tane";
 "field_epg" = "Rehber URL (isteğe bağlı)";
 "field_mac" = "MAC adresi";
 "field_name" = "Ad";
@@ -152,6 +156,8 @@
 "movies" = "Filmler";
 "n_of_m" = "%2$@ içinde %1$@";
 "name_search_desc" = "Bir ad veya bir kısmı.";
+"next_episode" = "Sonraki bölüm";
+"next_episode_countdown" = "%1$@ %2$ld saniye içinde başlıyor.";
 "next_programme" = "Sonra: %1$@";
 "no" = "Hayır";
 "no_audio_tracks" = "Ses parçası yok.";
@@ -160,12 +166,16 @@
 "no_guide" = "Henüz rehber yok.";
 "no_guide_for" = "%1$@ için rehber yok.";
 "no_matches" = "Sonuç yok.";
+"no_next_episode" = "Sonraki bölüm yok";
 "no_previous" = "Önceki kanal yok.";
+"no_previous_episode" = "Önceki bölüm yok";
 "no_recent" = "Henüz bir şey izlenmedi.";
 "no_recording_running" = "Kayıt yapılmıyor.";
+"no_reminders" = "Hatırlatıcı yok";
 "no_sources" = "Henüz kaynak yok. Ayarlar’dan bir tane ekleyin.";
 "no_subtitles" = "Altyazı yok.";
 "not_settings_file" = "Ayar dosyası değil";
+"nothing_to_continue" = "Devam edilecek bir şey yok";
 "now_programme" = "Şimdi: %1$@";
 "now_watching" = "Ne oynatılıyor";
 "now_watching_desc" = "Uygulamada şu an hangi kanalın ve programın oynadığını söyler.";
@@ -189,6 +199,7 @@
 "play_failed" = "Başarısız: %1$@";
 "play_last" = "En son oynat";
 "play_next" = "Sıradaki olarak oynat";
+"play_now" = "Şimdi oynat";
 "play_on_demand" = "Film veya dizi oynat";
 "play_on_demand_desc" = "Adına göre film oynatır veya bölüm seçmek için diziyi açar.";
 "play_recording" = "Kaydı oynat";
@@ -210,6 +221,7 @@
 "preparing_video_cast" = "Video bu cihazda hazırlanıyor…";
 "previous_channel" = "Önceki kanal";
 "previous_channel_desc" = "Bundan önce izlenen kanala döner.";
+"previous_episode" = "Önceki bölüm";
 "programme" = "Program";
 "programme_details" = "Ayrıntılar";
 "programme_details_desc" = "Rehberden bir programın konusunu okur.";
@@ -250,13 +262,21 @@
 "refresh_guide_desc" = "TV rehberini kaynaklardan yeniden indirir.";
 "refresh_playlists" = "Kaynakları yenile";
 "refreshing" = "Yenileniyor…";
+"remind_me" = "Hatırlat";
 "remind_programme" = "Program hatırlatıcısı";
 "remind_programme_desc" = "Bir program başladığında bildirim gönderir.";
 "reminder_cancelled" = "%1$@ hatırlatıcısı iptal edildi.";
+"reminder_failed" = "%1$@ için hatırlatıcı kurulamıyor";
 "reminder_set" = "%1$@ için %2$@ saatine hatırlatıcı ayarlandı.";
+"reminder_text" = "%1$@, başlangıç %2$@";
+"reminders" = "Hatırlatıcılar";
 "remove_favorite" = "Favorilerden çıkar";
 "removed_favorite" = "%1$@ çıkarıldı.";
 "repeat" = "Tekrarla";
+"report_issue" = "GitHub'da sorun bildir";
+"report_issue_details" = "Açıklama";
+"report_issue_summary" = "Başlık";
+"reset_timing" = "Sıfırla";
 "results_limited" = "İlk 500 sonuç gösteriliyor. Daraltmak için yazmaya devam edin.";
 "retry" = "Yeniden dene";
 "row_actions_hint" = "Başka eylemler kullanılabilir.";
@@ -347,8 +367,14 @@
 "stream_lost" = "Yayın kaybedildi";
 "stream_url_is" = "URL: %1$@";
 "subtitle_file" = "Altyazı dosyası";
+"subtitle_file_failed" = "Bu dosyada altyazı yok";
+"subtitle_file_loaded" = "Altyazı dosyası yüklendi, %1$ld satır";
 "subtitle_generated" = "%1$@, oluşturuldu";
 "subtitle_speech_needs_text" = "Seslendirme için SRT veya WebVTT dosyası gerekir.";
+"subtitle_timing" = "Altyazı zamanlaması";
+"subtitle_timing_hint" = "Milisaniye cinsinden gecikme";
+"subtitle_timing_invalid" = "Sayı değil";
+"subtitle_timing_set" = "Altyazı zamanlaması %1$ld ms";
 "subtitle_translated" = "%1$@, çevrildi";
 "subtitles" = "Altyazı";
 "subtitles_enabled" = "Altyazıları etkinleştir";
@@ -383,7 +409,3 @@
 "whats_on_now_desc" = "Şu anda TV’de ne olduğunu okur, önce favoriler.";
 "xtream_at" = "Xtream, %1$@";
 "yes" = "Evet";
-"about" = "About";
-"report_issue" = "GitHub'da sorun bildir";
-"report_issue_summary" = "Başlık";
-"report_issue_details" = "Açıklama";

@@ -1,3 +1,4 @@
+"about" = "About";
 "account_balance" = "Saldo";
 "account_connections" = "Używane połączenia";
 "account_created" = "Utworzono";
@@ -37,6 +38,7 @@
 "audio_track" = "Dźwięk";
 "audio_track_desc" = "Wymienia ścieżki dźwiękowe lub przełącza na podaną.";
 "audio_track_set" = "Dźwięk: %1$@";
+"auto_next_episode" = "Automatycznie odtwarzaj następny odcinek";
 "backup_heading" = "Kopia zapasowa";
 "browse" = "Przeglądaj";
 "buffer_seconds" = "Bufor (sekundy)";
@@ -77,6 +79,7 @@
 "close" = "Zamknij";
 "compatibility_playback" = "Odtwarzanie zgodne";
 "connecting" = "Łączenie…";
+"continue_watching" = "Kontynuuj oglądanie";
 "copy_playback_log" = "Kopiuj dziennik odtwarzania";
 "delete" = "Usuń";
 "delete_recording" = "Usuń nagranie";
@@ -99,6 +102,7 @@
 "favorite_name" = "★ %1$@";
 "favorites" = "Ulubione";
 "favorites_only_desc" = "Tylko ulubione kanały.";
+"field_backup_servers" = "Serwery zapasowe, jeden na linię";
 "field_epg" = "URL programu (opcjonalny)";
 "field_mac" = "Adres MAC";
 "field_name" = "Nazwa";
@@ -152,6 +156,8 @@
 "movies" = "Filmy";
 "n_of_m" = "%1$@ z %2$@";
 "name_search_desc" = "Nazwa lub jej część.";
+"next_episode" = "Następny odcinek";
+"next_episode_countdown" = "%1$@ za %2$ld s.";
 "next_programme" = "Potem: %1$@";
 "no" = "Nie";
 "no_audio_tracks" = "Brak ścieżek dźwiękowych.";
@@ -160,12 +166,16 @@
 "no_guide" = "Jeszcze brak programu.";
 "no_guide_for" = "Brak programu dla %1$@.";
 "no_matches" = "Brak wyników.";
+"no_next_episode" = "Brak następnego odcinka";
 "no_previous" = "Brak poprzedniego kanału.";
+"no_previous_episode" = "Brak poprzedniego odcinka";
 "no_recent" = "Nic jeszcze nie oglądano.";
 "no_recording_running" = "Nic nie jest nagrywane.";
+"no_reminders" = "Brak przypomnień";
 "no_sources" = "Brak źródeł. Dodaj je w Ustawieniach.";
 "no_subtitles" = "Brak napisów.";
 "not_settings_file" = "To nie jest plik ustawień";
+"nothing_to_continue" = "Brak do kontynuowania";
 "now_programme" = "Teraz: %1$@";
 "now_watching" = "Co jest odtwarzane";
 "now_watching_desc" = "Podaje kanał i program odtwarzane teraz w aplikacji.";
@@ -189,6 +199,7 @@
 "play_failed" = "Błąd: %1$@";
 "play_last" = "Odtwórz jako ostatni";
 "play_next" = "Odtwórz jako następny";
+"play_now" = "Odtwórz teraz";
 "play_on_demand" = "Odtwórz film lub serial";
 "play_on_demand_desc" = "Odtwarza film według nazwy lub otwiera serial, aby wybrać odcinek.";
 "play_recording" = "Odtwórz nagranie";
@@ -210,6 +221,7 @@
 "preparing_video_cast" = "Przygotowywanie wideo na tym urządzeniu…";
 "previous_channel" = "Poprzedni kanał";
 "previous_channel_desc" = "Wraca do kanału oglądanego wcześniej.";
+"previous_episode" = "Poprzedni odcinek";
 "programme" = "Program";
 "programme_details" = "Szczegóły";
 "programme_details_desc" = "Odczytuje z przewodnika, o czym jest program.";
@@ -250,13 +262,21 @@
 "refresh_guide_desc" = "Ponownie pobiera przewodnik ze źródeł.";
 "refresh_playlists" = "Odśwież źródła";
 "refreshing" = "Odświeżanie…";
+"remind_me" = "Przypomnij";
 "remind_programme" = "Przypomnienie o programie";
 "remind_programme_desc" = "Wysyła powiadomienie, gdy zaczyna się program.";
 "reminder_cancelled" = "Anulowano przypomnienie o %1$@.";
+"reminder_failed" = "Nie można ustawić przypomnienia dla %1$@";
 "reminder_set" = "Ustawiono przypomnienie dla %1$@ o %2$@.";
+"reminder_text" = "%1$@, początek %2$@";
+"reminders" = "Przypomnienia";
 "remove_favorite" = "Usuń z ulubionych";
 "removed_favorite" = "Usunięto %1$@.";
 "repeat" = "Powtórz";
+"report_issue" = "Zgłoś problem na GitHubie";
+"report_issue_details" = "Opis";
+"report_issue_summary" = "Tytuł";
+"reset_timing" = "Resetuj";
 "results_limited" = "Wyświetlono pierwszych 500 wyników. Wpisz więcej, aby je zawęzić.";
 "retry" = "Ponów";
 "row_actions_hint" = "Dostępne są dodatkowe czynności.";
@@ -347,8 +367,14 @@
 "stream_lost" = "Utracono strumień";
 "stream_url_is" = "URL: %1$@";
 "subtitle_file" = "Plik napisów";
+"subtitle_file_failed" = "Brak napisów w tym pliku";
+"subtitle_file_loaded" = "Wczytano plik napisów, wierszy: %1$ld";
 "subtitle_generated" = "%1$@, wygenerowane";
 "subtitle_speech_needs_text" = "Czytanie wymaga pliku SRT lub WebVTT.";
+"subtitle_timing" = "Synchronizacja napisów";
+"subtitle_timing_hint" = "Opóźnienie w milisekundach";
+"subtitle_timing_invalid" = "To nie jest liczba";
+"subtitle_timing_set" = "Synchronizacja napisów %1$ld ms";
 "subtitle_translated" = "%1$@, przetłumaczone";
 "subtitles" = "Napisy";
 "subtitles_enabled" = "Włącz napisy";
@@ -383,7 +409,3 @@
 "whats_on_now_desc" = "Odczytuje, co jest teraz w telewizji, najpierw ulubione.";
 "xtream_at" = "Xtream, %1$@";
 "yes" = "Tak";
-"about" = "About";
-"report_issue" = "Zgłoś problem na GitHubie";
-"report_issue_summary" = "Tytuł";
-"report_issue_details" = "Opis";

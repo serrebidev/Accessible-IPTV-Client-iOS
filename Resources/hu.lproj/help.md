@@ -26,6 +26,8 @@ Műveletek rotor: lejátszás másik alkalmazásban, kedvenc, részletek, műsor
 
 A Most műsoron mindent felsorol, ami éppen megy. Egy csatorna műsorújsága lejátssza a visszajátszással jelölt korábbi műsorokat, és ütemezi a jövőbelieket. A Keresés a műsorújságban a következő műsorokat találja meg.
 
+A még el nem kezdődött műsor műveletei között van az Emlékeztessen: 5 perccel a kezdés előtt értesítés érkezik. A Továbbiak, Emlékeztetők felsorolja őket; válasszon egyet a törléséhez.
+
 # Lejátszó
 
 iPhone-on és iPaden a Kis méret gomb után a lejátszás a lapfülek feletti minilejátszóban folytatódik. A címre vagy videóra koppintva újra megnyitható. A szüneteltetés és a lejátszás leállítása külön vezérlő. A nagy lejátszóban hang, felirat, rögzítés, lejátszási cél, AirPlay és teljes képernyő érhető el. Billentyűk: A hangsáv, S felirat, F teljes képernyő, Escape kis méret. VoiceOverrel a kétujjas dupla koppintás indít és szüneteltet.
@@ -41,6 +43,10 @@ Ha változik a műsor, a lejátszó bemondja, mi megy most. A Beállítások, Be
 A megszakadt élő adás magától újrakapcsolódik. Lezárt képernyőnél a hang tovább szól. Beállítások, Lejátszási napló másolása: az indítás óta történt pufferelési és újrakapcsolódási adatokat másolja egy hibajelentéshez.
 
 iPhone-on és iPaden az AirPlay az Apple lejátszójával küldi a kompatibilis videót. A többi IPTV-videót az eszköz H.264 és AAC formátumba alakítja; külön kiszolgáló nem kell. A lejátszási cél ugyanezt használja a Chromecasthoz. Átalakítás közben tartsa nyitva az alkalmazást, a vevővel azonos Wi-Fi-hálózaton. Az átalakítás fogyasztja az akkumulátort, védett adásnál vagy lassú eszközön sikertelen lehet. A csak hangot fogadó eszközökön nincs kép. Apple TV-n és Vision Prón helyi lejátszás érhető el; videóküldést nem ígérünk. Válassza a Lejátszási célt, majd egy eszközt. Az AirPlay- és Cast-eszközök feliratozva vannak. A videóátalakítás szükség esetén automatikusan indul. A videó küldése előtt válassza ki a hangot és a feliratot.
+
+Az epizódnak Előző epizód és Következő epizód gombja van. Ha a Beállításokban be van kapcsolva a Következő epizód automatikus lejátszása, egy epizód vége után 10 másodperccel indul a következő; a Lejátszás most azonnal elindítja, a Mégse leállítja.
+
+A Feliratok, Feliratfájl SRT vagy WebVTT fájlt tölt be. A Felirat időzítése pozitív ezredmásodperccel későbbre, negatívval korábbra teszi a feliratokat (csak betöltött fájlnál). A Visszaállítás 0-ra állítja.
 
 # Rögzítések
 

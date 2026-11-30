@@ -1,3 +1,4 @@
+"about" = "About";
 "account_balance" = "Баланс";
 "account_connections" = "Используется подключений";
 "account_created" = "Создан";
@@ -37,6 +38,7 @@
 "audio_track" = "Звук";
 "audio_track_desc" = "Перечисляет звуковые дорожки или переключает на указанную.";
 "audio_track_set" = "Звук: %1$@";
+"auto_next_episode" = "Автоматически воспроизводить следующую серию";
 "backup_heading" = "Резервная копия";
 "browse" = "Обзор";
 "buffer_seconds" = "Буфер (секунды)";
@@ -77,6 +79,7 @@
 "close" = "Закрыть";
 "compatibility_playback" = "Совместимый режим воспроизведения";
 "connecting" = "Подключение…";
+"continue_watching" = "Продолжить просмотр";
 "copy_playback_log" = "Копировать журнал воспроизведения";
 "delete" = "Удалить";
 "delete_recording" = "Удалить запись";
@@ -99,6 +102,7 @@
 "favorite_name" = "★ %1$@";
 "favorites" = "Избранное";
 "favorites_only_desc" = "Только избранные каналы.";
+"field_backup_servers" = "Резервные серверы, один на строку";
 "field_epg" = "URL программы (необязательно)";
 "field_mac" = "MAC-адрес";
 "field_name" = "Название";
@@ -152,6 +156,8 @@
 "movies" = "Фильмы";
 "n_of_m" = "%1$@ из %2$@";
 "name_search_desc" = "Название или его часть.";
+"next_episode" = "Следующая серия";
+"next_episode_countdown" = "%1$@ начнётся через %2$ld с.";
 "next_programme" = "Далее: %1$@";
 "no" = "Нет";
 "no_audio_tracks" = "Нет звуковых дорожек.";
@@ -160,12 +166,16 @@
 "no_guide" = "Программы пока нет.";
 "no_guide_for" = "Нет программы для %1$@.";
 "no_matches" = "Ничего не найдено.";
+"no_next_episode" = "Нет следующей серии";
 "no_previous" = "Предыдущего канала нет.";
+"no_previous_episode" = "Нет предыдущей серии";
 "no_recent" = "Вы ещё ничего не смотрели.";
 "no_recording_running" = "Сейчас ничего не записывается.";
+"no_reminders" = "Нет напоминаний";
 "no_sources" = "Источников пока нет. Добавьте его в настройках.";
 "no_subtitles" = "Субтитров нет.";
 "not_settings_file" = "Это не файл настроек";
+"nothing_to_continue" = "Нечего продолжать";
 "now_programme" = "Сейчас: %1$@";
 "now_watching" = "Что сейчас идёт";
 "now_watching_desc" = "Сообщает, какой канал и передача сейчас идут в приложении.";
@@ -189,6 +199,7 @@
 "play_failed" = "Ошибка: %1$@";
 "play_last" = "Последним";
 "play_next" = "Следующим";
+"play_now" = "Воспроизвести сейчас";
 "play_on_demand" = "Включить фильм или сериал";
 "play_on_demand_desc" = "Включает фильм по названию или открывает сериал для выбора серии.";
 "play_recording" = "Воспроизвести запись";
@@ -210,6 +221,7 @@
 "preparing_video_cast" = "Подготовка видео на этом устройстве…";
 "previous_channel" = "Предыдущий канал";
 "previous_channel_desc" = "Возвращает к предыдущему каналу.";
+"previous_episode" = "Предыдущая серия";
 "programme" = "Программа";
 "programme_details" = "Подробно";
 "programme_details_desc" = "Читает из телегида, о чём передача.";
@@ -250,13 +262,21 @@
 "refresh_guide_desc" = "Заново загружает телегид из источников.";
 "refresh_playlists" = "Обновить источники";
 "refreshing" = "Обновление…";
+"remind_me" = "Напомнить";
 "remind_programme" = "Напоминание о программе";
 "remind_programme_desc" = "Отправляет уведомление, когда начинается программа.";
 "reminder_cancelled" = "Напоминание о %1$@ отменено.";
+"reminder_failed" = "Нельзя установить напоминание для %1$@";
 "reminder_set" = "Напоминание установлено для %1$@ на %2$@.";
+"reminder_text" = "%1$@, начало в %2$@";
+"reminders" = "Напоминания";
 "remove_favorite" = "Убрать из избранного";
 "removed_favorite" = "%1$@ убран.";
 "repeat" = "Повтор";
+"report_issue" = "Сообщить о проблеме на GitHub";
+"report_issue_details" = "Описание";
+"report_issue_summary" = "Заголовок";
+"reset_timing" = "Сбросить";
 "results_limited" = "Показаны первые 500 результатов. Введите ещё, чтобы сузить поиск.";
 "retry" = "Повторить";
 "row_actions_hint" = "Доступны другие действия.";
@@ -347,8 +367,14 @@
 "stream_lost" = "Поток потерян";
 "stream_url_is" = "URL: %1$@";
 "subtitle_file" = "Файл субтитров";
+"subtitle_file_failed" = "В этом файле нет субтитров";
+"subtitle_file_loaded" = "Файл субтитров загружен, строк: %1$ld";
 "subtitle_generated" = "%1$@, сгенерированные";
 "subtitle_speech_needs_text" = "Для озвучивания нужен файл SRT или WebVTT.";
+"subtitle_timing" = "Синхронизация субтитров";
+"subtitle_timing_hint" = "Задержка в миллисекундах";
+"subtitle_timing_invalid" = "Это не число";
+"subtitle_timing_set" = "Синхронизация субтитров %1$ld мс";
 "subtitle_translated" = "%1$@, переведённые";
 "subtitles" = "Субтитры";
 "subtitles_enabled" = "Включить субтитры";
@@ -383,7 +409,3 @@
 "whats_on_now_desc" = "Читает, что сейчас идёт по ТВ, сначала избранное.";
 "xtream_at" = "Xtream, %1$@";
 "yes" = "Да";
-"about" = "About";
-"report_issue" = "Сообщить о проблеме на GitHub";
-"report_issue_summary" = "Заголовок";
-"report_issue_details" = "Описание";

@@ -26,6 +26,8 @@ Eylemler rotoru: başka uygulamada oynat, favori, ayrıntılar, rehber, kaydet v
 
 Şimdi yayında, yayındaki her şeyi listeler. Bir kanalın rehberi geri izleme işaretli geçmiş programları oynatır ve gelecektekileri planlar. Rehberde ara yaklaşan programları bulur.
 
+Henüz başlamamış bir programın işlemlerinde Hatırlat vardır: başlamadan 5 dakika önce bildirim gelir. Diğer, Hatırlatıcılar bunları listeler; iptal etmek için birini seçin.
+
 # Oynatıcı
 
 iPhone ve iPad’de Küçült, oynatmayı sekmelerin üzerindeki mini oynatıcıda sürdürür. Genişletmek için başlığa veya videoya dokunun. Duraklat ve Oynatmayı durdur ayrı denetimlerdir. Büyük oynatıcıda Ses, Altyazılar, Kaydet, Oynatma hedefi, AirPlay ve Tam ekran bulunur. Tuşlar: ses için A, altyazı için S, tam ekran için F, küçültmek için Escape. VoiceOver ile iki parmakla çift dokunma oynatır ve duraklatır.
@@ -41,6 +43,10 @@ Program değişince oynatıcı şimdi neyin yayında olduğunu söyler. Ayarlar,
 Kopan canlı yayın kendiliğinden yeniden bağlanır. Ekran kilitliyken ses çalmaya devam eder. Ayarlar, Oynatma günlüğünü kopyala, açılıştan beri arabelleğe alma ve yeniden bağlanma ayrıntılarını bir sorun bildirimi için kopyalar.
 
 iPhone ve iPad’de AirPlay, uyumlu videoyu Apple oynatıcısıyla gönderir. Diğer IPTV videoları bu cihazda H.264 ve AAC’ye dönüştürülür; ayrı sunucu gerekmez. Oynatma hedefi, Chromecast için aynı dönüşümü kullanır. Dönüştürürken uygulamayı açık tutun ve alıcıyla aynı Wi-Fi ağına bağlanın. Dönüşüm pil tüketir; korumalı akışlarda veya yavaş cihazlarda başarısız olabilir. Yalnızca ses alıcıları sadece ses çalar. Apple TV ve Vision Pro yerel oynatmayı destekler; video gönderimi garanti edilmez. Oynatma hedefini, sonra bir cihaz seçin. AirPlay ve Cast cihazları etiketlidir. Video dönüşümü gerektiğinde otomatik başlar. Videoyu göndermeden önce sesi ve altyazıları seçin.
+
+Bir bölümde Önceki bölüm ve Sonraki bölüm düğmeleri vardır. Ayarlar’da Sonraki bölümü otomatik oynat açıksa, bir bölüm bittikten 10 saniye sonra sonraki başlar; Şimdi oynat hemen başlatır, İptal durdurur.
+
+Altyazılar, Altyazı dosyası bir SRT veya WebVTT dosyası yükler. Altyazı zamanlaması altyazıları pozitif bir milisaniye sayısıyla geciktirir, negatif sayıyla öne alır (yalnızca yüklenen dosyalar). Sıfırla 0 yapar.
 
 # Kayıtlar
 

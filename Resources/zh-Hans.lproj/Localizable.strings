@@ -1,3 +1,4 @@
+"about" = "About";
 "account_balance" = "余额";
 "account_connections" = "正在使用的连接";
 "account_created" = "创建时间";
@@ -37,6 +38,7 @@
 "audio_track" = "音轨";
 "audio_track_desc" = "列出音轨或切换到指定音轨。";
 "audio_track_set" = "音轨: %1$@";
+"auto_next_episode" = "自动播放下一集";
 "backup_heading" = "备份";
 "browse" = "浏览";
 "buffer_seconds" = "缓冲(秒)";
@@ -77,6 +79,7 @@
 "close" = "关闭";
 "compatibility_playback" = "正在使用兼容播放";
 "connecting" = "正在连接…";
+"continue_watching" = "继续观看";
 "copy_playback_log" = "复制播放日志";
 "delete" = "删除";
 "delete_recording" = "删除录制内容";
@@ -99,6 +102,7 @@
 "favorite_name" = "★ %1$@";
 "favorites" = "收藏";
 "favorites_only_desc" = "仅限收藏的频道。";
+"field_backup_servers" = "备用服务器，每行一个";
 "field_epg" = "节目单 URL(可选)";
 "field_mac" = "MAC 地址";
 "field_name" = "名称";
@@ -152,6 +156,8 @@
 "movies" = "电影";
 "n_of_m" = "%1$@ / %2$@";
 "name_search_desc" = "名称或其中一部分。";
+"next_episode" = "下一集";
+"next_episode_countdown" = "%1$@ 将在 %2$ld 秒后播放。";
 "next_programme" = "接下来: %1$@";
 "no" = "否";
 "no_audio_tracks" = "没有音轨。";
@@ -160,12 +166,16 @@
 "no_guide" = "还没有节目单。";
 "no_guide_for" = "%1$@ 没有节目单。";
 "no_matches" = "没有结果。";
+"no_next_episode" = "没有下一集";
 "no_previous" = "没有上一个频道。";
+"no_previous_episode" = "没有上一集";
 "no_recent" = "还没有观看记录。";
 "no_recording_running" = "没有正在录制的内容。";
+"no_reminders" = "没有提醒";
 "no_sources" = "还没有播放源。请在设置中添加。";
 "no_subtitles" = "没有字幕。";
 "not_settings_file" = "不是设置文件";
+"nothing_to_continue" = "没有可继续的内容";
 "now_programme" = "正在播出: %1$@";
 "now_watching" = "正在播放";
 "now_watching_desc" = "说出应用中正在播放的频道和节目。";
@@ -189,6 +199,7 @@
 "play_failed" = "失败: %1$@";
 "play_last" = "最后播放";
 "play_next" = "下一个播放";
+"play_now" = "立即播放";
 "play_on_demand" = "播放电影或剧集";
 "play_on_demand_desc" = "按名称播放电影，或打开剧集以选择一集。";
 "play_recording" = "播放录制内容";
@@ -210,6 +221,7 @@
 "preparing_video_cast" = "正在此设备上准备视频…";
 "previous_channel" = "上一个频道";
 "previous_channel_desc" = "返回之前观看的频道。";
+"previous_episode" = "上一集";
 "programme" = "节目";
 "programme_details" = "详情";
 "programme_details_desc" = "从节目指南读取节目简介。";
@@ -250,13 +262,21 @@
 "refresh_guide_desc" = "从来源重新下载节目指南。";
 "refresh_playlists" = "刷新播放源";
 "refreshing" = "正在刷新…";
+"remind_me" = "提醒我";
 "remind_programme" = "节目提醒";
 "remind_programme_desc" = "节目开始时发送通知。";
 "reminder_cancelled" = "已取消 %1$@ 的提醒。";
+"reminder_failed" = "无法为 %1$@ 设置提醒";
 "reminder_set" = "已为 %1$@ 在 %2$@ 设置提醒。";
+"reminder_text" = "%1$@，%2$@ 开始";
+"reminders" = "提醒";
 "remove_favorite" = "取消收藏";
 "removed_favorite" = "已移除 %1$@。";
 "repeat" = "重复播放";
+"report_issue" = "在 GitHub 上报告问题";
+"report_issue_details" = "描述";
+"report_issue_summary" = "标题";
+"reset_timing" = "重置";
 "results_limited" = "显示前 500 条结果。继续输入可缩小范围。";
 "retry" = "重试";
 "row_actions_hint" = "有更多可用操作。";
@@ -347,8 +367,14 @@
 "stream_lost" = "流已丢失";
 "stream_url_is" = "URL: %1$@";
 "subtitle_file" = "字幕文件";
+"subtitle_file_failed" = "该文件中没有字幕";
+"subtitle_file_loaded" = "已加载字幕文件，%1$ld 行";
 "subtitle_generated" = "%1$@，已生成";
 "subtitle_speech_needs_text" = "朗读需要 SRT 或 WebVTT 文件。";
+"subtitle_timing" = "字幕同步";
+"subtitle_timing_hint" = "延迟（毫秒）";
+"subtitle_timing_invalid" = "不是数字";
+"subtitle_timing_set" = "字幕同步 %1$ld 毫秒";
 "subtitle_translated" = "%1$@，已翻译";
 "subtitles" = "字幕";
 "subtitles_enabled" = "启用字幕";
@@ -383,7 +409,3 @@
 "whats_on_now_desc" = "读取正在播出的电视节目，收藏的频道优先。";
 "xtream_at" = "Xtream,%1$@";
 "yes" = "是";
-"about" = "About";
-"report_issue" = "在 GitHub 上报告问题";
-"report_issue_summary" = "标题";
-"report_issue_details" = "描述";

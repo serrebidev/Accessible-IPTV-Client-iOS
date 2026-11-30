@@ -1,3 +1,4 @@
+"about" = "About";
 "account_balance" = "Egyenleg";
 "account_connections" = "Használt kapcsolatok";
 "account_created" = "Létrehozva";
@@ -37,6 +38,7 @@
 "audio_track" = "Hang";
 "audio_track_desc" = "Felsorolja a hangsávokat, vagy a megnevezettre vált.";
 "audio_track_set" = "Hang: %1$@";
+"auto_next_episode" = "Következő epizód automatikus lejátszása";
 "backup_heading" = "Biztonsági mentés";
 "browse" = "Böngészés";
 "buffer_seconds" = "Puffer (másodperc)";
@@ -77,6 +79,7 @@
 "close" = "Bezárás";
 "compatibility_playback" = "Kompatibilis lejátszás";
 "connecting" = "Kapcsolódás…";
+"continue_watching" = "Folytatás";
 "copy_playback_log" = "Lejátszási napló másolása";
 "delete" = "Törlés";
 "delete_recording" = "Rögzítés törlése";
@@ -99,6 +102,7 @@
 "favorite_name" = "★ %1$@";
 "favorites" = "Kedvencek";
 "favorites_only_desc" = "Csak a kedvenc csatornák.";
+"field_backup_servers" = "Tartalék szerverek, soronként egy";
 "field_epg" = "Műsorújság URL (nem kötelező)";
 "field_mac" = "MAC-cím";
 "field_name" = "Név";
@@ -152,6 +156,8 @@
 "movies" = "Filmek";
 "n_of_m" = "%1$@ / %2$@";
 "name_search_desc" = "Egy név vagy annak része.";
+"next_episode" = "Következő epizód";
+"next_episode_countdown" = "%1$@ %2$ld másodperc múlva indul.";
 "next_programme" = "Következik: %1$@";
 "no" = "Nem";
 "no_audio_tracks" = "Nincs hangsáv.";
@@ -160,12 +166,16 @@
 "no_guide" = "Még nincs műsorújság.";
 "no_guide_for" = "Nincs műsorújság ehhez: %1$@.";
 "no_matches" = "Nincs találat.";
+"no_next_episode" = "Nincs következő epizód";
 "no_previous" = "Nincs előző csatorna.";
+"no_previous_episode" = "Nincs előző epizód";
 "no_recent" = "Még nem nézett semmit.";
 "no_recording_running" = "Nincs folyamatban rögzítés.";
+"no_reminders" = "Nincsenek emlékeztetők";
 "no_sources" = "Még nincs forrás. Adjon hozzá egyet a beállításokban.";
 "no_subtitles" = "Nincs felirat.";
 "not_settings_file" = "Nem beállításfájl";
+"nothing_to_continue" = "Nincs folytatható";
 "now_programme" = "Most: %1$@";
 "now_watching" = "Mi megy most";
 "now_watching_desc" = "Megmondja, melyik csatorna és műsor megy most az alkalmazásban.";
@@ -189,6 +199,7 @@
 "play_failed" = "Hiba: %1$@";
 "play_last" = "Lejátszás utolsóként";
 "play_next" = "Lejátszás következőként";
+"play_now" = "Lejátszás most";
 "play_on_demand" = "Film vagy sorozat lejátszása";
 "play_on_demand_desc" = "Név alapján lejátszik egy filmet, vagy megnyit egy sorozatot az epizód kiválasztásához.";
 "play_recording" = "Rögzítés lejátszása";
@@ -210,6 +221,7 @@
 "preparing_video_cast" = "Videó előkészítése ezen az eszközön…";
 "previous_channel" = "Előző csatorna";
 "previous_channel_desc" = "Visszavált az ezt megelőzően nézett csatornára.";
+"previous_episode" = "Előző epizód";
 "programme" = "Műsor";
 "programme_details" = "Részletek";
 "programme_details_desc" = "A műsorújságból felolvassa, miről szól egy műsor.";
@@ -250,13 +262,21 @@
 "refresh_guide_desc" = "Újra letölti a műsorújságot a forrásokból.";
 "refresh_playlists" = "Források frissítése";
 "refreshing" = "Frissítés…";
+"remind_me" = "Emlékeztessen";
 "remind_programme" = "Műsor emlékeztető";
 "remind_programme_desc" = "Értesítést küld, amikor egy műsor kezdődik.";
 "reminder_cancelled" = "%1$@ emlékeztetője törölve.";
+"reminder_failed" = "Nem állítható be emlékeztető ehhez: %1$@";
 "reminder_set" = "Emlékeztető beállítva: %1$@, ekkor: %2$@.";
+"reminder_text" = "%1$@, kezdés: %2$@";
+"reminders" = "Emlékeztetők";
 "remove_favorite" = "Eltávolítás a kedvencekből";
 "removed_favorite" = "%1$@ eltávolítva.";
 "repeat" = "Ismétlés";
+"report_issue" = "Probléma bejelentése a GitHubon";
+"report_issue_details" = "Leírás";
+"report_issue_summary" = "Cím";
+"reset_timing" = "Visszaállítás";
 "results_limited" = "Az első 500 találat látható. Írjon be többet a szűkítéshez.";
 "retry" = "Újra";
 "row_actions_hint" = "További műveletek érhetők el.";
@@ -347,8 +367,14 @@
 "stream_lost" = "Az adás megszakadt";
 "stream_url_is" = "URL: %1$@";
 "subtitle_file" = "Feliratfájl";
+"subtitle_file_failed" = "Ebben a fájlban nincs felirat";
+"subtitle_file_loaded" = "Feliratfájl betöltve, %1$ld sor";
 "subtitle_generated" = "%1$@, létrehozott";
 "subtitle_speech_needs_text" = "A felolvasáshoz SRT vagy WebVTT fájl kell.";
+"subtitle_timing" = "Felirat időzítése";
+"subtitle_timing_hint" = "Késleltetés ezredmásodpercben";
+"subtitle_timing_invalid" = "Nem szám";
+"subtitle_timing_set" = "Felirat időzítése: %1$ld ms";
 "subtitle_translated" = "%1$@, lefordított";
 "subtitles" = "Feliratok";
 "subtitles_enabled" = "Feliratok engedélyezése";
@@ -383,7 +409,3 @@
 "whats_on_now_desc" = "Felolvassa, mi megy most a tévében, először a kedvencek.";
 "xtream_at" = "Xtream, %1$@";
 "yes" = "Igen";
-"about" = "About";
-"report_issue" = "Probléma bejelentése a GitHubon";
-"report_issue_summary" = "Cím";
-"report_issue_details" = "Leírás";
