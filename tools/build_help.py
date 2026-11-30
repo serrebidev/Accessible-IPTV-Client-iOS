@@ -22,7 +22,7 @@ LANGS = {"": "en", "ar": "ar", "de": "de", "es": "es", "fr": "fr", "hi": "hi", "
 # Paragraphs past a section's rule (DROP_REST) are Android-only and left out.
 KEEP, DROP = "keep", "drop"
 SECTIONS = [
-    ["s1"],
+    ["s1", KEEP],
     ["s3", "s4", "s5", "s6"],
     ["s8"],
     [KEEP, "s11"],
@@ -369,7 +369,12 @@ def main():
             sys.exit(f"{src}: {len(sections)} sections, expected {len(SECTIONS)}; update SECTIONS")
         t = IOS[lang]
         out = []
-        for (head, paras), rule in zip(sections, SECTIONS):
+        for si, ((head, paras), rule) in enumerate(zip(sections, SECTIONS)):
+            if si == 0:
+                # Only the English Android help carries the Xtream backup-servers
+                # paragraph in Start; dropping it makes the section line up in
+                # every language (the refresh paragraph after it is kept).
+                paras = [p for p in paras if not p.startswith("Xtream logins can list backup servers")]
             out.append(head)
             if rule is None:
                 out += paras

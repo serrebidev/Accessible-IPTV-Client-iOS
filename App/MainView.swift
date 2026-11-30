@@ -168,7 +168,12 @@ struct MainView: View {
 		.task {
 			guard !started else { return }
 			started = true
-			load(force: false)
+			// Playlists refresh on start (the desktop does the same), then every three
+			// hours while the app runs.
+			let firstStart = !library.playlistSessionStarted
+			library.playlistSessionStarted = true
+			load(force: firstStart, all: firstStart)
+			startAutoRefresh()
 			// Once a day, quietly: only speaks up when there is something to install.
 			if nowMs() - prefs.lastUpdateCheck > 86_400_000 { checkUpdates(quiet: true) }
 		}
@@ -565,6 +570,7 @@ struct MainView: View {
 			// starts nearer the first byte, not at a DNS lookup and a handshake.
 			Net.warmUp(library.list(Library.live).map { $0.url })
 			SwitchTiming.before(nowMs() - t0)
+			if force && errors.isEmpty { prefs.lastPlaylistRefresh = nowMs() }
 			model.setStatus(errors.isEmpty ? countText(library.list(section).count) : L("load_errors", errors.joined(separator: "; ")))
 			// Guide older than a day, or built for a different channel list: fetch it now.
 			if section == Library.live && library.guideStale() { importGuide() }
@@ -640,6 +646,18 @@ struct MainView: View {
 		shown = min(shown, list.count)
 		listVersion += 1
 		heading = q.isEmpty ? L("list_heading", groupLabel(group), list.count) : P("result_count", list.count)
+	}
+
+	/// Every three hours while the app runs: refresh the playlists again, quietly.
+	private func startAutoRefresh() {
+		Task {
+			while !Task.isCancelled {
+				let delay = PlaylistRefresh.delayMs(lastMs: prefs.lastPlaylistRefresh, nowMs: nowMs())
+				try? await Task.sleep(nanoseconds: UInt64(max(delay, 1_000)) * 1_000_000)
+				guard !Task.isCancelled else { return }
+				if !prefs.sources.isEmpty { load(force: true, all: true) }
+			}
+		}
 	}
 
 	/// Background guide loads are silent; only a failure, or a refresh the user asked for, is spoken.

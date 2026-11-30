@@ -57,6 +57,8 @@ public final class Prefs {
 	public var guideFingerprint: Int { get { int("guideFingerprint", 0) } set { d.set(newValue, forKey: "guideFingerprint") } }
 	public var lastUpdateCheck: Int64 { get { long("lastUpdateCheck") } set { d.set(NSNumber(value: newValue), forKey: "lastUpdateCheck") } }
 	public var lastEpgImport: Int64 { get { long("lastEpgImport") } set { d.set(NSNumber(value: newValue), forKey: "lastEpgImport") } }
+	/// When the last automatic playlist refresh finished; see [PlaylistRefresh].
+	public var lastPlaylistRefresh: Int64 { get { long("lastPlaylistRefresh") } set { d.set(NSNumber(value: newValue), forKey: "lastPlaylistRefresh") } }
 	public var lastGroup: String { get { str("lastGroup") } set { d.set(newValue, forKey: "lastGroup") } }
 
 	/// Minutes a scheduled recording starts early and runs late (desktop: 0 and 2).
@@ -127,7 +129,7 @@ public final class Prefs {
 	private static let schema: [String: String] = [
 		"sources": "s", "favorites": "set", "preferAd": "b", "audioKeywords": "s", "externalPlayer": "b",
 		"showStreamUrl": "b", "bufferSeconds": "f", "maxBufferSeconds": "f", "epgDaysAhead": "i",
-		"guideFingerprint": "i", "lastUpdateCheck": "l", "lastEpgImport": "l", "lastGroup": "s",
+		"guideFingerprint": "i", "lastUpdateCheck": "l", "lastEpgImport": "l", "lastPlaylistRefresh": "l", "lastGroup": "s",
 		"prePad": "i", "postPad": "i", "announceLevel": "i", "subtitlesEnabled": "b", "speakSubtitles": "b", "recent": "s", "channelTracks": "s",
 		"autoNextEpisode": "b", "resumePositions": "s",
 	]

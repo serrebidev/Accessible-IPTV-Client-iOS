@@ -21,6 +21,8 @@ public final class Library {
 
 	public let prefs: Prefs
 	public let epg: Epg
+	/// True once this process has done its on-start playlist refresh.
+	public var playlistSessionStarted = false
 	private let dir: URL
 	private let lock = NSLock()
 	private var lists: [String: [Channel]] = [:]
