@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.8.5
+
+- Programme reminders: Remind me on a programme that has not started notifies 5 minutes before it. More, Reminders lists and cancels them, including reminders set with Siri.
+- Continue watching: films and episodes remember where you stopped, and More, Continue watching resumes them. Positions move with settings exports to and from the Android app.
+- Episodes: Previous episode and Next episode buttons, and Play the next episode automatically in Settings (10-second countdown, Play now or Cancel).
+- Subtitles: Subtitle timing moves subtitles later or earlier, up to ten minutes.
+- Player: Back 10 seconds, Forward 10 seconds and Time on programmes that can seek.
+- Guide: Add to Calendar shares a calendar file for any upcoming programme.
+
 ## 0.8.4
 
 - Settings, About takes a title and a description, then Report an issue on GitHub opens GitHub's new issue page with both filled in and your app version and device added. Sign in on GitHub and press Create.
