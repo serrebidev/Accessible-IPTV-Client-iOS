@@ -36,6 +36,8 @@
 "announce_none" = "Brak";
 "announcements" = "Komunikaty";
 "app_name" = "Accessible IPTV";
+"assign_guide" = "Przypisz przewodnik programowy";
+"assigned_guide_is" = "Przewodnik: %1$@";
 "audio_heading" = "Dźwięk";
 "audio_track" = "Dźwięk";
 "audio_track_desc" = "Wymienia ścieżki dźwiękowe lub przełącza na podaną.";
@@ -129,6 +131,8 @@
 "go_to_number" = "Przejdź do numeru kanału";
 "groups" = "Grupy";
 "guide_and_catchup" = "Program i archiwum";
+"guide_assigned" = "Ustawiono przewodnik: %1$@";
+"guide_auto" = "Przywrócono automatyczne dopasowanie.";
 "guide_days" = "Dni programu do przodu (1–14)";
 "guide_failed" = "Błąd programu: %1$@";
 "guide_for" = "Program: %1$@";
@@ -227,6 +231,7 @@
 "playing" = "Odtwarzanie";
 "playlist_removed" = "Lista usunięta";
 "playlists_and_guides" = "Źródła";
+"playlists_refreshed" = "Listy zaktualizowane.";
 "post_padding" = "Minuty po";
 "pre_padding" = "Minuty przed";
 "prefer_ad" = "Preferuj audiodeskrypcję";
@@ -304,6 +309,7 @@
 "scheduled_for" = "%1$@–%2$@";
 "search" = "Szukaj";
 "search_guide" = "Szukaj w programie";
+"search_guide_channels" = "Szukaj kanałów przewodnika";
 "search_guide_desc" = "Szuka programów w przewodniku TV.";
 "search_index_failed" = "Nie można zaktualizować Spotlight. Otwórz aplikację, aby spróbować ponownie.";
 "search_index_ready" = "Wyszukiwanie gotowe: %1$ld kanałów.";
@@ -411,6 +417,7 @@
 "up_to_date" = "Aktualna wersja.";
 "update_available" = "Dostępna wersja %1$@";
 "update_failed" = "Błąd aktualizacji: %1$@";
+"use_automatic_matching" = "Użyj automatycznego dopasowania";
 "use_external_player" = "Użyj innej aplikacji odtwarzacza";
 "video_cast_failed" = "Nie udało się przekonwertować wideo na tym urządzeniu. Dostępne jest odtwarzanie lokalne.";
 "video_cast_help" = "Na iPhonie i iPadzie AirPlay wysyła zgodne wideo przez odtwarzacz Apple. Pozostałe wideo IPTV jest konwertowane do H.264 i AAC na tym urządzeniu, bez osobnego serwera. Miejsce odtwarzania używa tej samej konwersji dla Chromecasta. Podczas konwersji pozostaw aplikację otwartą w tej samej sieci Wi-Fi co odbiornik. Konwersja zużywa baterię i może nie działać ze strumieniami chronionymi lub na zbyt wolnym urządzeniu. Odbiorniki audio odtwarzają tylko dźwięk. Apple TV i Vision Pro obsługują odtwarzanie lokalne; wysyłanie wideo nie jest gwarantowane.";

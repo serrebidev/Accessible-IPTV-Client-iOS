@@ -52,6 +52,13 @@ public final class Library {
 		self.prefs = prefs
 		try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
 		epg = try Epg(path: dir.appendingPathComponent("epg.db").path)
+		epg.overrides = { [prefs] in prefs.epgOverrides }
+	}
+
+	/// Assigns a guide channel to a live channel (blank = automatic matching), saved per source.
+	public func assignGuide(_ ch: Channel, _ guideId: String) {
+		prefs.setEpgOverride(ch, guideId)
+		epg.invalidateMatches()
 	}
 
 	/// Live channels: what the guide, recordings and catch-up work with.
@@ -285,13 +292,15 @@ public final class Library {
 	/// channels since the last import has channels with no guide at all. The fingerprint is
 	/// the set of match keys (FNV-1a, stable across launches); any change means re-import now.
 	func guideFingerprint() -> Int {
+		let overrides = prefs.epgOverrides
+		let base: Int
 		lock.lock(); let cached = fingerprintCache; lock.unlock()
-		if let cached { return cached }
-		// After an import the list has not been hashed yet (the guide was stale when it loaded):
-		// keep what we computed so the next staleness check, on the main thread, does not redo it.
-		let fp = Self.fingerprint(channels)
-		lock.lock(); fingerprintCache = fp; lock.unlock()
-		return fp
+		if let cached { base = cached } else { base = Self.fingerprint(channels); lock.lock(); fingerprintCache = base; lock.unlock() }
+		guard !overrides.isEmpty else { return base }
+		// An assignment changes which guide channels the import must keep.
+		var h: UInt32 = 2_166_136_261
+		for kv in overrides.sorted(by: { $0.key < $1.key }) { for b in (kv.key + "=" + kv.value.lowercased()).utf8 + [10] { h = (h ^ UInt32(b)) &* 16_777_619 } }
+		return base ^ Int(Int32(bitPattern: h))
 	}
 
 	/// The match keys of [list]; the same hash the load stores, for the paths that have no cache.

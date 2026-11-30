@@ -2,6 +2,8 @@
 
 Ayarlar’ı, sonra Kaynaklar’ı açın. Bir Xtream girişi, M3U adresi, M3U dosyası veya Stalker portalı (adres ve MAC) ekleyin. Xtream ve Stalker kendi rehberini getirir. Rehberini belirten bir M3U da onu getirir; yoksa rehber adresini ekleyin. Sunucu olarak yapıştırılan tam Xtream panel bağlantısı girişi doldurur.
 
+Listeler uygulama başladığında ve çalışırken her üç saatte bir yenilenir.
+
 # Ana ekran
 
 Arama en üstte. Bölümdeki tüm gruplarda arar; tam eşleşen adlar önce gelir. Yanındaki Ses, konuşarak doldurur. Temizle boşaltır.
@@ -29,6 +31,8 @@ Eylemler rotoru: başka uygulamada oynat, favori, ayrıntılar, rehber, kaydet v
 Henüz başlamamış bir programın işlemlerinde Hatırlat vardır: başlamadan 5 dakika önce bildirim gelir. Diğer, Hatırlatıcılar bunları listeler; iptal etmek için birini seçin.
 
 Bir programın işlemleri arasında Takvime ekle vardır: başlık, kanal ve saatleri içeren bir takvim dosyası paylaşır. Eklemek için Takvim’i seçin.
+
+Bir canlı kanalın işlemlerindeki Program rehberini ata, o kanal için rehber kanalını seçmenizi sağlar. Ad veya rehber kimliğiyle arayıp birini seçin ya da seçimi kaldırmak için Otomatik eşleştirmeyi kullan’ı seçin. Seçim o liste için kaydedilir ve program etiketlerine, rehber görünümlerine, aramalara ve zamanlanmış kayıtlara uygulanır. Seçilen rehber yenilemeden sonra kaybolursa, başka birini seçene veya otomatik eşleştirmeyi geri yükleyene kadar kanalın programı olmaz.
 
 # Oynatıcı
 

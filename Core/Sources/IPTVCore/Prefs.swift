@@ -116,6 +116,21 @@ public final class Prefs {
 
 	public func addRecent(_ key: String) { recent = Array(([key] + recent.filter { $0 != key }).prefix(20)) }
 
+	/// Manual guide assignments: [GuideAssign.key] -> guide channel id. Desktop key: epg_channel_overrides.
+	public var epgOverrides: [String: String] {
+		get { ((try? JSONDecoder().decode([String: String].self, from: Data(str("epgChannelOverrides", "{}").utf8))) ?? [:]).filter { $0.key.count == 64 && !$0.value.isEmpty && $0.value.count <= 1024 } }
+		set { d.set(String(decoding: (try? JSONEncoder().encode(newValue)) ?? Data("{}".utf8), as: UTF8.self), forKey: "epgChannelOverrides") }
+	}
+
+	/// Assigns [guideId] to [ch]; a blank guide id removes the assignment (automatic matching).
+	public func setEpgOverride(_ ch: Channel, _ guideId: String) {
+		let k = GuideAssign.key(ch)
+		guard !k.isEmpty else { return }
+		var o = epgOverrides
+		if guideId.trimmingCharacters(in: .whitespaces).isEmpty { o.removeValue(forKey: k) } else { o[k] = guideId.trimmingCharacters(in: .whitespaces) }
+		epgOverrides = o
+	}
+
 	private var tracks: [String: String] {
 		get { (try? JSONDecoder().decode([String: String].self, from: Data(str("channelTracks", "{}").utf8))) ?? [:] }
 		set { d.set(String(decoding: (try? JSONEncoder().encode(newValue)) ?? Data("{}".utf8), as: UTF8.self), forKey: "channelTracks") }
@@ -131,7 +146,7 @@ public final class Prefs {
 		"showStreamUrl": "b", "bufferSeconds": "f", "maxBufferSeconds": "f", "epgDaysAhead": "i",
 		"guideFingerprint": "i", "lastUpdateCheck": "l", "lastEpgImport": "l", "lastPlaylistRefresh": "l", "lastGroup": "s",
 		"prePad": "i", "postPad": "i", "announceLevel": "i", "subtitlesEnabled": "b", "speakSubtitles": "b", "recent": "s", "channelTracks": "s",
-		"autoNextEpisode": "b", "resumePositions": "s",
+		"autoNextEpisode": "b", "resumePositions": "s", "epgChannelOverrides": "s",
 	]
 	public static let exportApp = "AccessibleIPTV-iOS"
 	private static let importable: Set<String> = [exportApp, "AccessibleIPTV-Android"]

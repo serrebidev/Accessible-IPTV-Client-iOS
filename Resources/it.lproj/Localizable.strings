@@ -36,6 +36,8 @@
 "announce_none" = "Nessuno";
 "announcements" = "Annunci";
 "app_name" = "Accessible IPTV";
+"assign_guide" = "Assegna guida ai programmi";
+"assigned_guide_is" = "Guida: %1$@";
 "audio_heading" = "Audio";
 "audio_track" = "Audio";
 "audio_track_desc" = "Elenca le tracce audio o passa a quella indicata.";
@@ -129,6 +131,8 @@
 "go_to_number" = "Vai al numero di canale";
 "groups" = "Gruppi";
 "guide_and_catchup" = "Guida e replay";
+"guide_assigned" = "Guida impostata: %1$@";
+"guide_auto" = "Corrispondenza automatica ripristinata.";
 "guide_days" = "Giorni di guida (da 1 a 14)";
 "guide_failed" = "Errore guida: %1$@";
 "guide_for" = "Guida: %1$@";
@@ -227,6 +231,7 @@
 "playing" = "In riproduzione";
 "playlist_removed" = "Lista rimossa";
 "playlists_and_guides" = "Sorgenti";
+"playlists_refreshed" = "Playlist aggiornate.";
 "post_padding" = "Minuti dopo";
 "pre_padding" = "Minuti prima";
 "prefer_ad" = "Preferisci l’audiodescrizione";
@@ -304,6 +309,7 @@
 "scheduled_for" = "%1$@ - %2$@";
 "search" = "Cerca";
 "search_guide" = "Cerca nella guida";
+"search_guide_channels" = "Cerca canali della guida";
 "search_guide_desc" = "Cerca programmi nella guida TV.";
 "search_index_failed" = "Impossibile aggiornare Spotlight. Apri l’app per riprovare.";
 "search_index_ready" = "Ricerca pronta: %1$ld canali.";
@@ -411,6 +417,7 @@
 "up_to_date" = "Aggiornato.";
 "update_available" = "Versione %1$@ disponibile";
 "update_failed" = "Aggiornamento non riuscito: %1$@";
+"use_automatic_matching" = "Usa la corrispondenza automatica";
 "use_external_player" = "Usa un’altra app di riproduzione";
 "video_cast_failed" = "Impossibile convertire il video su questo dispositivo. La riproduzione locale è disponibile.";
 "video_cast_help" = "Su iPhone e iPad, AirPlay invia i video compatibili tramite il lettore Apple. Gli altri video IPTV vengono convertiti in H.264 e AAC su questo dispositivo, senza server separati. Destinazione di riproduzione usa la stessa conversione per Chromecast. Mantieni l’app aperta sulla stessa rete Wi-Fi del ricevitore durante la conversione. Consuma batteria e può fallire con flussi protetti o dispositivi troppo lenti. I ricevitori audio riproducono solo il suono. Apple TV e Vision Pro supportano la riproduzione locale; l’invio video non è garantito.";

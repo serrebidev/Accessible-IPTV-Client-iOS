@@ -2,6 +2,8 @@
 
 Nyissa meg a Beállításokat, majd a Forrásokat. Adjon hozzá Xtream belépést, M3U URL-t, M3U fájlt vagy Stalker portált (cím és MAC). Az Xtream és a Stalker saját műsorújságot hoz. Az M3U, amely megnevezi a műsorújságját, szintén hozza; egyébként adja meg a műsorújság URL-jét. A kiszolgáló mezőbe illesztett teljes Xtream panelhivatkozás kitölti a belépést.
 
+A lejátszási listák az alkalmazás indításakor és futása közben háromóránként frissülnek.
+
 # Főképernyő
 
 A Keresés felül van. A szakasz összes csoportjában keres; a pontos nevek elöl vannak. A mellette lévő Hang beszéddel tölti ki. A Törlés kiüríti.
@@ -29,6 +31,8 @@ A Most műsoron mindent felsorol, ami éppen megy. Egy csatorna műsorújsága l
 A még el nem kezdődött műsor műveletei között van az Emlékeztessen: 5 perccel a kezdés előtt értesítés érkezik. A Továbbiak, Emlékeztetők felsorolja őket; válasszon egyet a törléséhez.
 
 A műsor műveletei között van a Hozzáadás a naptárhoz: megoszt egy naptárfájlt a címmel, a csatornával és az időpontokkal. A hozzáadáshoz válassza a Naptárt.
+
+A Műsorújság hozzárendelése egy élő csatorna műveleteiben lehetővé teszi a csatorna műsorújság-csatornájának kiválasztását. Keressen név vagy műsorújság-azonosító alapján, és válasszon egyet, vagy válassza az Automatikus egyeztetés használata lehetőséget a választás eltávolításához. A választás az adott lejátszási listához mentődik, és a műsorcímkékre, a műsorújság nézeteire, a keresésekre és az ütemezett rögzítésekre vonatkozik. Ha a választott műsorújság frissítés után eltűnik, a csatornának nem lesz műsora, amíg másikat nem választ, vagy vissza nem állítja az automatikus egyeztetést.
 
 # Lejátszó
 

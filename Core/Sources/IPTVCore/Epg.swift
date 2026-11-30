@@ -35,7 +35,9 @@ public final class Epg {
 		try exec(writer, "CREATE TABLE IF NOT EXISTS prog (ch TEXT NOT NULL, start INTEGER NOT NULL, stop INTEGER NOT NULL, title TEXT, descr TEXT)")
 		try exec(writer, "CREATE INDEX IF NOT EXISTS prog_ch ON prog (ch, start)")
 		try exec(writer, "CREATE INDEX IF NOT EXISTS prog_time ON prog (start, stop)")
-		try exec(writer, "CREATE TABLE IF NOT EXISTS gch (id TEXT PRIMARY KEY, namekey TEXT)")
+		try exec(writer, "CREATE TABLE IF NOT EXISTS gch (id TEXT PRIMARY KEY, namekey TEXT, display TEXT)")
+		// Databases from before the display column existed gain it; the error is expected then not.
+		_ = try? exec(writer, "ALTER TABLE gch ADD COLUMN display TEXT")
 		reader = try Epg.open(path)
 	}
 
@@ -86,6 +88,15 @@ public final class Epg {
 	private static func text(_ s: OpaquePointer, _ i: Int32) -> String { sqlite3_column_text(s, i).map { String(cString: $0) } ?? "" }
 
 	/// Reloads the channel lookup tables; call after an import or on start.
+	/// Manual guide assignments, wired to Prefs by [Library]; empty in tests that do not set it.
+	public var overrides: () -> [String: String] = { [:] }
+
+	/// Forgets every remembered match and now/next answer: an assignment just changed.
+	public func invalidateMatches() {
+		indexLock.lock(); idCache = [:]; indexLock.unlock()
+		nowLock.lock(); nowCache.removeAll(); nowLock.unlock()
+	}
+
 	public func loadIndex() {
 		var ids: [String: String] = [:]
 		var names: [String: String] = [:]
@@ -109,8 +120,11 @@ public final class Epg {
 		indexLock.lock(); defer { indexLock.unlock() }
 		if let hit = idCache[ch.key] { return hit }
 		var id: String?
-		if !ch.tvgId.isEmpty { id = byId[ch.tvgId.lowercased()] }
-		if id == nil { id = byName[Xmltv.nameKey(ch.name)] }
+		// A manual assignment wins over automatic matching, and only that guide counts:
+		// if it is not in the imported guide, the channel has no programmes.
+		if let assigned = GuideAssign.assigned(overrides(), ch) { id = byId[assigned.lowercased()] }
+		else if !ch.tvgId.isEmpty { id = byId[ch.tvgId.lowercased()] }
+		if id == nil && GuideAssign.assigned(overrides(), ch) == nil { id = byName[Xmltv.nameKey(ch.name)] }
 		// Bounded like the now/next cache; a slice goes, not the whole match table.
 		if idCache.count >= 16_384 { for k in idCache.keys.prefix(4_096) { idCache.removeValue(forKey: k) } }
 		idCache[ch.key] = .some(id)
@@ -118,6 +132,13 @@ public final class Epg {
 	}
 
 	public var hasGuide: Bool { indexLock.lock(); defer { indexLock.unlock() }; return !byId.isEmpty }
+
+	/// Every imported guide channel as (id, display name), sorted by name then id, for the assignment picker.
+	public func guideChannels() -> [(id: String, name: String)] {
+		query("SELECT id, display FROM gch", []) { (Epg.text($0, 0), Epg.text($0, 1)) }
+			.map { (id: $0.0, name: $0.1.isEmpty ? $0.0 : $0.1) }
+			.sorted { ($0.name.lowercased(), $0.id.lowercased()) < ($1.name.lowercased(), $1.id.lowercased()) }
+	}
 
 	public struct NowNext {
 		public let now: Programme?
@@ -219,17 +240,19 @@ public final class Epg {
 		}
 		if busy { throw DBError(errorDescription: "Guide import already running") }
 		defer { importLock.withLock { importing = false } }
-		let wantIds = Set(channels.compactMap { $0.tvgId.isEmpty ? nil : $0.tvgId.lowercased() })
+		var wantIds = Set(channels.compactMap { $0.tvgId.isEmpty ? nil : $0.tvgId.lowercased() })
 		let wantNames = Set(channels.map { Xmltv.nameKey($0.name) })
+		// Assigned guide channels are kept too, even when nothing matches them automatically.
+		wantIds.formUnion(channels.compactMap { GuideAssign.assigned(overrides(), $0)?.lowercased() })
 		let db = writer
 		try exec(db, "PRAGMA cache_size=-4000")
 		try exec(db, "DROP TABLE IF EXISTS prog_new")
 		try exec(db, "DROP TABLE IF EXISTS gch_new")
 		try exec(db, "CREATE TABLE prog_new (ch TEXT NOT NULL, start INTEGER NOT NULL, stop INTEGER NOT NULL, title TEXT, descr TEXT)")
-		try exec(db, "CREATE TABLE gch_new (id TEXT PRIMARY KEY, namekey TEXT)")
+		try exec(db, "CREATE TABLE gch_new (id TEXT PRIMARY KEY, namekey TEXT, display TEXT)")
 		var insProg: OpaquePointer?, insCh: OpaquePointer?
 		sqlite3_prepare_v2(db, "INSERT INTO prog_new (ch, start, stop, title, descr) VALUES (?,?,?,?,?)", -1, &insProg, nil)
-		sqlite3_prepare_v2(db, "INSERT OR IGNORE INTO gch_new (id, namekey) VALUES (?,?)", -1, &insCh, nil)
+		sqlite3_prepare_v2(db, "INSERT OR IGNORE INTO gch_new (id, namekey, display) VALUES (?,?,?)", -1, &insCh, nil)
 		defer { sqlite3_finalize(insProg); sqlite3_finalize(insCh) }
 		// A channel id two guides both carry is taken from the first only; otherwise every
 		// programme appears twice and "Now" and "Next" read the same show.
@@ -245,8 +268,9 @@ public final class Epg {
 					if ev == .start && p.name == "channel" {
 						let id = p.attrs["id"] ?? ""
 						var names: [String] = []
+						var displays: [String] = []
 						while try !endOf(p, "channel") {
-							if p.event == .start && p.name == "display-name" { names.append(Xmltv.nameKey(try p.nextText())) }
+							if p.event == .start && p.name == "display-name" { let d = try p.nextText(); displays.append(d); names.append(Xmltv.nameKey(d)) }
 						}
 						let match = wantIds.contains(id.lowercased()) || names.contains(where: wantNames.contains)
 						if !id.isEmpty && match && !taken.contains(id) {
@@ -254,6 +278,7 @@ public final class Epg {
 							sqlite3_reset(insCh)
 							sqlite3_bind_text(insCh, 1, id, -1, Epg.transient)
 							sqlite3_bind_text(insCh, 2, names.first(where: wantNames.contains) ?? names.first ?? "", -1, Epg.transient)
+							sqlite3_bind_text(insCh, 3, displays.first ?? "", -1, Epg.transient)
 							sqlite3_step(insCh)
 						}
 					} else if ev == .start && p.name == "programme" {

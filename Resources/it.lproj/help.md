@@ -2,6 +2,8 @@
 
 Apri Impostazioni, poi Sorgenti. Aggiungi un accesso Xtream, un URL M3U, un file M3U o un portale Stalker (indirizzo e MAC). Xtream e Stalker portano la loro guida. Una M3U che indica la sua guida la porta con sé; altrimenti aggiungi il suo URL della guida. Un link completo del pannello Xtream incollato come server compila l’accesso.
 
+Le playlist si aggiornano all’avvio dell’app e ogni tre ore mentre è in esecuzione.
+
 # Schermata principale
 
 Cerca è in alto. Cerca in tutti i gruppi della sezione; i nomi esatti vengono prima. Voce, accanto, la compila parlando. Cancella la svuota.
@@ -29,6 +31,8 @@ In onda elenca tutto ciò che va in onda. La guida di un canale riproduce i prog
 Un programma non ancora iniziato ha Ricordamelo tra le azioni: arriva una notifica 5 minuti prima dell'inizio. Altro, Promemoria li elenca; scegline uno per annullarlo.
 
 Tra le azioni di un programma c’è Aggiungi al calendario: condivide un file di calendario con titolo, canale e orari. Scegli Calendario per aggiungerlo.
+
+Assegna guida ai programmi, nelle azioni di un canale in diretta, ti permette di scegliere il canale della guida per quel canale. Cerca per nome o ID della guida e scegline uno, oppure scegli Usa la corrispondenza automatica per rimuovere la scelta. La scelta viene salvata per quella playlist e si applica alle etichette dei programmi, alle viste della guida, alle ricerche e alle registrazioni programmate. Se la guida scelta scompare dopo un aggiornamento, il canale non avrà programmi finché non ne sceglierai un’altra o non ripristinerai la corrispondenza automatica.
 
 # Lettore
 

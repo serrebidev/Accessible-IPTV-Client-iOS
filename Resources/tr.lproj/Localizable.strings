@@ -36,6 +36,8 @@
 "announce_none" = "Hiçbiri";
 "announcements" = "Duyurular";
 "app_name" = "Accessible IPTV";
+"assign_guide" = "Program rehberini ata";
+"assigned_guide_is" = "Rehber: %1$@";
 "audio_heading" = "Ses";
 "audio_track" = "Ses";
 "audio_track_desc" = "Ses parçalarını listeler veya belirtilene geçer.";
@@ -129,6 +131,8 @@
 "go_to_number" = "Kanal numarasına git";
 "groups" = "Gruplar";
 "guide_and_catchup" = "Rehber ve geri izleme";
+"guide_assigned" = "Rehber ayarlandı: %1$@";
+"guide_auto" = "Otomatik eşleştirme geri yüklendi.";
 "guide_days" = "İleri rehber günü (1–14)";
 "guide_failed" = "Rehber hatası: %1$@";
 "guide_for" = "Rehber: %1$@";
@@ -227,6 +231,7 @@
 "playing" = "Oynatılıyor";
 "playlist_removed" = "Liste kaldırıldı";
 "playlists_and_guides" = "Kaynaklar";
+"playlists_refreshed" = "Listeler yenilendi.";
 "post_padding" = "Sonra dakika";
 "pre_padding" = "Önce dakika";
 "prefer_ad" = "Sesli betimlemeyi tercih et";
@@ -304,6 +309,7 @@
 "scheduled_for" = "%1$@ - %2$@";
 "search" = "Ara";
 "search_guide" = "Rehberde ara";
+"search_guide_channels" = "Rehber kanallarında ara";
 "search_guide_desc" = "TV rehberinde program arar.";
 "search_index_failed" = "Spotlight araması güncellenemedi. Yeniden denemek için uygulamayı açın.";
 "search_index_ready" = "Arama hazır: %1$ld kanal.";
@@ -411,6 +417,7 @@
 "up_to_date" = "Güncel.";
 "update_available" = "%1$@ sürümü var";
 "update_failed" = "Güncelleme başarısız: %1$@";
+"use_automatic_matching" = "Otomatik eşleştirmeyi kullan";
 "use_external_player" = "Başka bir oynatıcı uygulaması kullan";
 "video_cast_failed" = "Video bu cihazda dönüştürülemedi. Yerel oynatma kullanılabilir.";
 "video_cast_help" = "iPhone ve iPad’de AirPlay, uyumlu videoyu Apple oynatıcısıyla gönderir. Diğer IPTV videoları bu cihazda H.264 ve AAC’ye dönüştürülür; ayrı sunucu gerekmez. Oynatma hedefi, Chromecast için aynı dönüşümü kullanır. Dönüştürürken uygulamayı açık tutun ve alıcıyla aynı Wi-Fi ağına bağlanın. Dönüşüm pil tüketir; korumalı akışlarda veya yavaş cihazlarda başarısız olabilir. Yalnızca ses alıcıları sadece ses çalar. Apple TV ve Vision Pro yerel oynatmayı destekler; video gönderimi garanti edilmez.";

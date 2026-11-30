@@ -36,6 +36,8 @@
 "announce_none" = "Keine";
 "announcements" = "Ansagen";
 "app_name" = "Accessible IPTV";
+"assign_guide" = "Programmführer zuweisen";
+"assigned_guide_is" = "Programmführer: %1$@";
 "audio_heading" = "Ton";
 "audio_track" = "Ton";
 "audio_track_desc" = "Nennt die Tonspuren oder wechselt zur genannten.";
@@ -129,6 +131,8 @@
 "go_to_number" = "Zu Sendernummer";
 "groups" = "Gruppen";
 "guide_and_catchup" = "Programm und Mediathek";
+"guide_assigned" = "Programmführer gesetzt: %1$@";
+"guide_auto" = "Automatische Zuordnung wiederhergestellt.";
 "guide_days" = "Programmtage im Voraus (1 bis 14)";
 "guide_failed" = "Programmfehler: %1$@";
 "guide_for" = "Programm: %1$@";
@@ -227,6 +231,7 @@
 "playing" = "Läuft";
 "playlist_removed" = "Liste entfernt";
 "playlists_and_guides" = "Quellen";
+"playlists_refreshed" = "Playlists aktualisiert.";
 "post_padding" = "Minuten nachher";
 "pre_padding" = "Minuten vorher";
 "prefer_ad" = "Audiodeskription bevorzugen";
@@ -304,6 +309,7 @@
 "scheduled_for" = "%1$@ bis %2$@";
 "search" = "Suchen";
 "search_guide" = "Programmsuche";
+"search_guide_channels" = "Guidesender suchen";
 "search_guide_desc" = "Sucht Sendungen im Programmführer.";
 "search_index_failed" = "Spotlight-Suche konnte nicht aktualisiert werden. Öffne die App, um es erneut zu versuchen.";
 "search_index_ready" = "Suche bereit: %1$ld Sender.";
@@ -411,6 +417,7 @@
 "up_to_date" = "Aktuell.";
 "update_available" = "Version %1$@ verfügbar";
 "update_failed" = "Update fehlgeschlagen: %1$@";
+"use_automatic_matching" = "Automatische Zuordnung verwenden";
 "use_external_player" = "Andere Player-App verwenden";
 "video_cast_failed" = "Video konnte auf diesem Gerät nicht umgewandelt werden. Lokale Wiedergabe ist verfügbar.";
 "video_cast_help" = "Auf iPhone und iPad sendet AirPlay kompatibles Video über Apples Player. Andere IPTV-Videos werden auf diesem Gerät in H.264 und AAC umgewandelt; ein separater Server ist nicht nötig. Wiedergabeziel nutzt dieselbe Umwandlung für Chromecast. Lass die App dabei geöffnet und bleibe im selben WLAN wie der Empfänger. Die Umwandlung benötigt Akku und kann bei geschützten Streams oder zu geringer Geräteleistung scheitern. Reine Audioempfänger geben nur Ton aus. Apple TV und Vision Pro unterstützen lokale Wiedergabe; Videosenden wird dort nicht zugesichert.";

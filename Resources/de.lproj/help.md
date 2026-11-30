@@ -2,6 +2,8 @@
 
 Öffne Einstellungen, dann Quellen. Füge einen Xtream-Zugang, eine M3U-URL, eine M3U-Datei oder ein Stalker-Portal (Adresse und MAC) hinzu. Xtream und Stalker bringen ihr Programm mit. Eine M3U, die ihr Programm nennt, bringt es ebenfalls mit; sonst füge ihre Programm-URL hinzu. Ein kompletter Xtream-Panel-Link im Feld Server füllt den Zugang aus.
 
+Playlists werden beim Start der App und alle drei Stunden aktualisiert, solange sie läuft.
+
 # Hauptbildschirm
 
 Suchen ist oben. Es durchsucht alle Gruppen des Bereichs; exakte Namen zuerst. Sprache daneben füllt es per Spracheingabe. Löschen leert es.
@@ -29,6 +31,8 @@ Jetzt listet alles, was gerade läuft. Das Programm eines Senders spielt vergang
 Eine Sendung, die noch nicht begonnen hat, hat Erinnern in ihren Aktionen: 5 Minuten vor Beginn kommt eine Benachrichtigung. Mehr, Erinnerungen listet sie auf; wähle eine aus, um sie zu löschen.
 
 Zu den Aktionen einer Sendung gehört Zum Kalender hinzufügen: Es teilt eine Kalenderdatei mit Titel, Sender und Zeiten. Wähle Kalender, um sie hinzuzufügen.
+
+Programmführer zuweisen in den Aktionen eines Live-Senders lässt dich den Guidesender für diesen Sender wählen. Suche nach Name oder Guide-ID und wähle einen, oder wähle Automatische Zuordnung verwenden, um die Wahl zu entfernen. Die Wahl wird für diese Playlist gespeichert und gilt für Programmbeschriftungen, Guide-Ansichten, Suchen und geplante Aufnahmen. Verschwindet der gewählte Guide nach einer Aktualisierung, hat der Sender keine Programme, bis du einen anderen wählst oder die automatische Zuordnung wiederherstellst.
 
 # Player
 

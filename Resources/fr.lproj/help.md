@@ -2,6 +2,8 @@
 
 Ouvrez Réglages, puis Sources. Ajoutez un identifiant Xtream, une URL M3U, un fichier M3U ou un portail Stalker (adresse et MAC). Xtream et Stalker apportent leur propre guide. Une M3U qui nomme son guide l’apporte aussi ; sinon, ajoutez son URL de guide. Un lien de panneau Xtream complet collé comme serveur remplit l’identifiant.
 
+Les listes s’actualisent au démarrage de l’app et toutes les trois heures tant qu’elle tourne.
+
 # Écran principal
 
 Rechercher est en haut. La recherche couvre tous les groupes de la section ; les noms exacts viennent en premier. Voix, à côté, la remplit par la parole. Effacer la vide.
@@ -29,6 +31,8 @@ En ce moment liste tout ce qui est diffusé. Le guide d’une chaîne lit les pr
 Un programme qui n'a pas commencé propose Me rappeler dans ses actions : une notification arrive 5 minutes avant le début. Plus, Rappels les liste ; choisissez-en un pour l'annuler.
 
 Les actions d’un programme comprennent Ajouter au calendrier : un fichier de calendrier avec le titre, la chaîne et les horaires est partagé. Choisissez Calendrier pour l’ajouter.
+
+Attribuer le guide des programmes, dans les actions d’une chaîne en direct, vous permet de choisir la chaîne du guide pour cette chaîne. Recherchez par nom ou par ID du guide et choisissez-en une, ou choisissez Utiliser la correspondance automatique pour retirer le choix. Le choix est enregistré pour cette liste et s’applique aux libellés des programmes, aux vues du guide, aux recherches et aux enregistrements programmés. Si le guide choisi disparaît après une actualisation, la chaîne n’a aucun programme tant que vous n’en choisissez pas un autre ou ne restaurez pas la correspondance automatique.
 
 # Lecteur
 

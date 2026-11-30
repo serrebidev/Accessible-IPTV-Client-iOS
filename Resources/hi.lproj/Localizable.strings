@@ -36,6 +36,8 @@
 "announce_none" = "कोई नहीं";
 "announcements" = "घोषणाएँ";
 "app_name" = "Accessible IPTV";
+"assign_guide" = "कार्यक्रम गाइड सौंपें";
+"assigned_guide_is" = "गाइड: %1$@";
 "audio_heading" = "ऑडियो";
 "audio_track" = "ऑडियो";
 "audio_track_desc" = "चल रही सामग्री के ऑडियो ट्रैक बताता है या बताए गए पर जाता है।";
@@ -129,6 +131,8 @@
 "go_to_number" = "चैनल नंबर पर जाएँ";
 "groups" = "समूह";
 "guide_and_catchup" = "गाइड और कैच-अप";
+"guide_assigned" = "गाइड सेट: %1$@";
+"guide_auto" = "स्वचालित मिलान बहाल किया गया।";
 "guide_days" = "आगे के गाइड दिन (1 से 14)";
 "guide_failed" = "गाइड विफल: %1$@";
 "guide_for" = "गाइड: %1$@";
@@ -227,6 +231,7 @@
 "playing" = "चल रहा है";
 "playlist_removed" = "प्लेलिस्ट हटाई गई";
 "playlists_and_guides" = "स्रोत";
+"playlists_refreshed" = "प्लेलिस्ट ताज़ा हो गईं।";
 "post_padding" = "बाद में मिनट";
 "pre_padding" = "पहले मिनट";
 "prefer_ad" = "ऑडियो विवरण को प्राथमिकता दें";
@@ -304,6 +309,7 @@
 "scheduled_for" = "%1$@ से %2$@";
 "search" = "खोजें";
 "search_guide" = "गाइड में खोजें";
+"search_guide_channels" = "गाइड चैनल खोजें";
 "search_guide_desc" = "टीवी गाइड में कार्यक्रम खोजता है।";
 "search_index_failed" = "Spotlight खोज अपडेट नहीं हुई। दोबारा कोशिश करने के लिए ऐप खोलें।";
 "search_index_ready" = "खोज तैयार: %1$ld चैनल।";
@@ -411,6 +417,7 @@
 "up_to_date" = "नवीनतम है।";
 "update_available" = "संस्करण %1$@ उपलब्ध";
 "update_failed" = "अपडेट विफल: %1$@";
+"use_automatic_matching" = "स्वचालित मिलान इस्तेमाल करें";
 "use_external_player" = "दूसरा प्लेयर ऐप इस्तेमाल करें";
 "video_cast_failed" = "इस डिवाइस पर वीडियो बदला नहीं जा सका। स्थानीय प्लेबैक उपलब्ध है।";
 "video_cast_help" = "iPhone और iPad पर AirPlay संगत वीडियो Apple के प्लेयर से भेजता है। दूसरे IPTV वीडियो इसी डिवाइस पर H.264 और AAC में बदले जाते हैं; अलग सर्वर नहीं चाहिए। प्लेबैक गंतव्य Chromecast के लिए यही रूपांतरण करता है। रूपांतरण के समय ऐप खुला रखें और रिसीवर वाले Wi-Fi पर रहें। इसमें बैटरी लगती है और सुरक्षित स्ट्रीम या धीमे डिवाइस पर यह विफल हो सकता है। केवल ऑडियो वाले रिसीवर सिर्फ आवाज़ चलाते हैं। Apple TV और Vision Pro पर स्थानीय प्लेबैक है; वीडियो भेजने की गारंटी नहीं है।";

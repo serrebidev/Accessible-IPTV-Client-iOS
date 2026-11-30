@@ -81,6 +81,7 @@ enum Route: Hashable {
 	case sources, onNow, guideSearch, guideChannels, recordings, settings, help
 	case category(String)
 	case channelGuide(String)
+	case assignGuide(String)
 	case episodes(String)
 }
 

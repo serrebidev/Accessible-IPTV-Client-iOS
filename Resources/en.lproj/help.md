@@ -2,6 +2,8 @@
 
 Open Settings, then Sources. Add an Xtream login, an M3U URL, an M3U file, or a Stalker portal (address and MAC). Xtream and Stalker bring their own guide. An M3U that names its guide brings it too; otherwise add its guide URL. A whole Xtream panel link pasted as the server fills in the login.
 
+Playlists refresh when the app starts and every three hours while it runs.
+
 # Main screen
 
 Search is at the top. It searches every group in the section; exact names come first. Voice, next to it, fills it by speech. Clear empties it.
@@ -29,6 +31,8 @@ On now lists everything airing. A channel's guide plays past programmes marked c
 A programme that has not started has Remind me in its actions: a notification comes 5 minutes before it starts. More, Reminders lists them; pick one to cancel it.
 
 A programme’s actions include Add to Calendar: it shares a calendar file with the title, channel and times. Choose Calendar to add it.
+
+Assign Programme Guide, in a live channel’s actions, lets you choose the guide channel for that channel. Search by name or guide ID and pick one, or choose Use Automatic Matching to remove the choice. The choice is saved for that playlist and applies to programme labels, guide views, searches and scheduled recordings. If the chosen guide disappears after a refresh, the channel has no programmes until you pick another or restore automatic matching.
 
 # Player
 

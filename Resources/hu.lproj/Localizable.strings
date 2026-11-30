@@ -36,6 +36,8 @@
 "announce_none" = "Nincs";
 "announcements" = "Bejelentések";
 "app_name" = "Accessible IPTV";
+"assign_guide" = "Műsorújság hozzárendelése";
+"assigned_guide_is" = "Műsorújság: %1$@";
 "audio_heading" = "Hang";
 "audio_track" = "Hang";
 "audio_track_desc" = "Felsorolja a hangsávokat, vagy a megnevezettre vált.";
@@ -129,6 +131,8 @@
 "go_to_number" = "Ugrás csatornaszámra";
 "groups" = "Csoportok";
 "guide_and_catchup" = "Műsorújság és visszajátszás";
+"guide_assigned" = "Műsorújság beállítva: %1$@";
+"guide_auto" = "Automatikus egyeztetés visszaállítva.";
 "guide_days" = "Műsorújság napjai előre (1–14)";
 "guide_failed" = "Műsorújság hiba: %1$@";
 "guide_for" = "Műsorújság: %1$@";
@@ -227,6 +231,7 @@
 "playing" = "Lejátszás folyamatban";
 "playlist_removed" = "Lejátszási lista eltávolítva";
 "playlists_and_guides" = "Források";
+"playlists_refreshed" = "Lejátszási listák frissítve.";
 "post_padding" = "Perc utána";
 "pre_padding" = "Perc előtte";
 "prefer_ad" = "Hangalámondás előnyben";
@@ -304,6 +309,7 @@
 "scheduled_for" = "%1$@ – %2$@";
 "search" = "Keresés";
 "search_guide" = "Keresés a műsorújságban";
+"search_guide_channels" = "Műsorújság-csatornák keresése";
 "search_guide_desc" = "Programot keres a műsorújságban.";
 "search_index_failed" = "A Spotlight-keresés nem frissíthető. Nyissa meg az alkalmazást az újrapróbáláshoz.";
 "search_index_ready" = "A keresés kész: %1$ld csatorna.";
@@ -411,6 +417,7 @@
 "up_to_date" = "Naprakész.";
 "update_available" = "Elérhető: %1$@ verzió";
 "update_failed" = "Sikertelen frissítés: %1$@";
+"use_automatic_matching" = "Automatikus egyeztetés használata";
 "use_external_player" = "Másik lejátszó alkalmazás használata";
 "video_cast_failed" = "A videó nem alakítható át ezen az eszközön. Helyi lejátszás elérhető.";
 "video_cast_help" = "iPhone-on és iPaden az AirPlay az Apple lejátszójával küldi a kompatibilis videót. A többi IPTV-videót az eszköz H.264 és AAC formátumba alakítja; külön kiszolgáló nem kell. A lejátszási cél ugyanezt használja a Chromecasthoz. Átalakítás közben tartsa nyitva az alkalmazást, a vevővel azonos Wi-Fi-hálózaton. Az átalakítás fogyasztja az akkumulátort, védett adásnál vagy lassú eszközön sikertelen lehet. A csak hangot fogadó eszközökön nincs kép. Apple TV-n és Vision Prón helyi lejátszás érhető el; videóküldést nem ígérünk.";

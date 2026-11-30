@@ -36,6 +36,8 @@
 "announce_none" = "لا شيء";
 "announcements" = "الإعلانات الصوتية";
 "app_name" = "Accessible IPTV";
+"assign_guide" = "تعيين دليل البرامج";
+"assigned_guide_is" = "الدليل: %1$@";
 "audio_heading" = "الصوت";
 "audio_track" = "الصوت";
 "audio_track_desc" = "يسرد مسارات الصوت لما يُعرض أو ينتقل إلى المسار المذكور.";
@@ -129,6 +131,8 @@
 "go_to_number" = "الانتقال إلى رقم قناة";
 "groups" = "المجموعات";
 "guide_and_catchup" = "الدليل والمشاهدة اللاحقة";
+"guide_assigned" = "تم تعيين الدليل: %1$@";
+"guide_auto" = "تمت استعادة المطابقة التلقائية.";
 "guide_days" = "أيام الدليل القادمة (1 إلى 14)";
 "guide_failed" = "فشل الدليل: %1$@";
 "guide_for" = "الدليل: %1$@";
@@ -227,6 +231,7 @@
 "playing" = "قيد التشغيل";
 "playlist_removed" = "أُزيلت القائمة";
 "playlists_and_guides" = "المصادر";
+"playlists_refreshed" = "تم تحديث قوائم التشغيل.";
 "post_padding" = "دقائق بعد";
 "pre_padding" = "دقائق قبل";
 "prefer_ad" = "تفضيل الوصف الصوتي";
@@ -304,6 +309,7 @@
 "scheduled_for" = "%1$@ إلى %2$@";
 "search" = "بحث";
 "search_guide" = "البحث في الدليل";
+"search_guide_channels" = "بحث في قنوات الدليل";
 "search_guide_desc" = "يبحث عن عناوين البرامج في دليل التلفزيون.";
 "search_index_failed" = "تعذّر تحديث بحث Spotlight. افتح التطبيق للمحاولة مجددًا.";
 "search_index_ready" = "البحث جاهز: %1$ld قناة.";
@@ -411,6 +417,7 @@
 "up_to_date" = "محدث.";
 "update_available" = "الإصدار %1$@ متاح";
 "update_failed" = "فشل التحديث: %1$@";
+"use_automatic_matching" = "استخدام المطابقة التلقائية";
 "use_external_player" = "استخدام تطبيق مشغل آخر";
 "video_cast_failed" = "تعذّر تحويل الفيديو على هذا الجهاز. التشغيل المحلي متاح.";
 "video_cast_help" = "على iPhone وiPad يرسل AirPlay الفيديو المتوافق عبر مشغل Apple. يُحوّل فيديو IPTV الآخر إلى H.264 وAAC على هذا الجهاز دون خادم منفصل. تستخدم وجهة التشغيل التحويل نفسه مع Chromecast. أبقِ التطبيق مفتوحًا وعلى شبكة Wi-Fi نفسها مع جهاز الاستقبال أثناء التحويل. يستهلك التحويل البطارية وقد يفشل مع البث المحمي أو إذا كان الجهاز بطيئًا. أجهزة استقبال الصوت تشغّل الصوت فقط. يدعم Apple TV وVision Pro التشغيل المحلي؛ لا نَعِد بإرسال الفيديو منهما.";

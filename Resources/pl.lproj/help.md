@@ -2,6 +2,8 @@
 
 Otwórz Ustawienia, potem Źródła. Dodaj login Xtream, adres M3U, plik M3U lub portal Stalker (adres i MAC). Xtream i Stalker mają własny program. M3U, które podaje swój program, też go ma; w innym wypadku dodaj adres programu. Cały link panelu Xtream wklejony jako serwer uzupełnia login.
 
+Listy odświeżają się przy starcie aplikacji i co trzy godziny, gdy działa.
+
 # Ekran główny
 
 Szukaj jest na górze. Przeszukuje wszystkie grupy w sekcji; dokładne nazwy są pierwsze. Głos obok wypełnia je mową. Wyczyść je opróżnia.
@@ -29,6 +31,8 @@ Teraz pokazuje wszystko, co jest nadawane. Program kanału odtwarza minione audy
 Program, który jeszcze się nie zaczął, ma w akcjach Przypomnij: powiadomienie przychodzi 5 minut przed początkiem. Więcej, Przypomnienia pokazuje listę; wybierz jedno, aby je anulować.
 
 Wśród akcji programu jest Dodaj do kalendarza: udostępnia plik kalendarza z tytułem, kanałem i godzinami. Wybierz Kalendarz, aby go dodać.
+
+Przypisz przewodnik programowy w czynnościach kanału na żywo pozwala wybrać kanał przewodnika dla tego kanału. Szukaj po nazwie lub ID przewodnika i wybierz jeden, albo wybierz Użyj automatycznego dopasowania, aby usunąć wybór. Wybór jest zapisywany dla tej listy i dotyczy etykiet programów, widoków przewodnika, wyszukiwań i zaplanowanych nagrań. Jeśli wybrany przewodnik zniknie po odświeżeniu, kanał nie będzie miał programów, dopóki nie wybierzesz innego lub nie przywrócisz automatycznego dopasowania.
 
 # Odtwarzacz
 

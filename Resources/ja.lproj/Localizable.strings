@@ -36,6 +36,8 @@
 "announce_none" = "なし";
 "announcements" = "読み上げ";
 "app_name" = "Accessible IPTV";
+"assign_guide" = "番組ガイドを割り当て";
+"assigned_guide_is" = "ガイド：%1$@";
 "audio_heading" = "音声";
 "audio_track" = "音声";
 "audio_track_desc" = "音声トラックを一覧にするか、指定のものに切り替えます。";
@@ -129,6 +131,8 @@
 "go_to_number" = "チャンネル番号へ移動";
 "groups" = "グループ";
 "guide_and_catchup" = "番組表と見逃し";
+"guide_assigned" = "ガイドを設定: %1$@";
+"guide_auto" = "自動一致に戻しました。";
 "guide_days" = "番組表の先の日数 (1〜14)";
 "guide_failed" = "番組表の失敗: %1$@";
 "guide_for" = "番組表: %1$@";
@@ -227,6 +231,7 @@
 "playing" = "再生中";
 "playlist_removed" = "プレイリストが削除されました";
 "playlists_and_guides" = "ソース";
+"playlists_refreshed" = "プレイリストを更新しました。";
 "post_padding" = "後の分数";
 "pre_padding" = "前の分数";
 "prefer_ad" = "音声解説を優先";
@@ -304,6 +309,7 @@
 "scheduled_for" = "%1$@ から %2$@";
 "search" = "検索";
 "search_guide" = "番組表を検索";
+"search_guide_channels" = "ガイドチャンネルを検索";
 "search_guide_desc" = "テレビ番組表で番組を検索します。";
 "search_index_failed" = "Spotlight検索を更新できませんでした。アプリを開いて再試行してください。";
 "search_index_ready" = "検索の準備ができました。%1$ldチャンネル。";
@@ -411,6 +417,7 @@
 "up_to_date" = "最新です。";
 "update_available" = "バージョン %1$@ があります";
 "update_failed" = "アップデート失敗: %1$@";
+"use_automatic_matching" = "自動一致を使う";
 "use_external_player" = "他のプレーヤーアプリを使う";
 "video_cast_failed" = "このデバイスでは映像を変換できませんでした。デバイス上で再生できます。";
 "video_cast_help" = "iPhoneとiPadでは、AirPlayはAppleのプレーヤーで対応映像を送信します。他のIPTV映像は、このデバイスでH.264とAACに変換します。別のサーバーは不要です。再生先はChromecastにも同じ変換を使います。変換中はアプリを開いたまま、受信機と同じWi-Fiに接続してください。電池を消費し、保護された配信や処理能力不足では失敗する場合があります。音声専用の受信機では音声のみ再生します。Apple TVとVision Proはデバイス上の再生に対応し、映像送信は保証しません。";

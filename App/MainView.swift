@@ -123,6 +123,7 @@ struct MainView: View {
 		case .settings: SettingsView()
 		case .help: HelpView()
 		case .channelGuide(let key): ProgrammesView(mode: .channel(key))
+		case .assignGuide(let key): AssignGuideView(channelKey: key)
 		case .episodes(let key): EpisodesView(key: key)
 		}
 	}
@@ -482,6 +483,7 @@ struct MainView: View {
 		})
 		out.append(RowAction(L("programme_details")) { model.showInfo(ch.name, detailsText(ch.key)) })
 		if ch.isLive {
+			out.append(RowAction(L("assign_guide")) { model.path.append(.assignGuide(ch.key)) })
 			out.append(RowAction(L(ch.hasCatchup ? "guide_and_catchup" : "channel_guide")) { model.path.append(.channelGuide(ch.key)) })
 			if model.recorder.isRecording(ch.key) {
 				out.append(RowAction(L("stop_recording_channel")) {

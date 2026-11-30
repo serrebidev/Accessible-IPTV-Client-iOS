@@ -36,6 +36,8 @@
 "announce_none" = "None";
 "announcements" = "Announcements";
 "app_name" = "Accessible IPTV";
+"assign_guide" = "Assign Programme Guide";
+"assigned_guide_is" = "Guide: %1$@";
 "audio_heading" = "Audio";
 "audio_track" = "Audio";
 "audio_track_desc" = "Lists the audio tracks of what is playing, or switches to the named one.";
@@ -129,6 +131,8 @@
 "go_to_number" = "Go to channel number";
 "groups" = "Groups";
 "guide_and_catchup" = "Guide and catch-up";
+"guide_assigned" = "Guide set: %1$@";
+"guide_auto" = "Automatic matching restored.";
 "guide_days" = "Guide days ahead (1 to 14)";
 "guide_failed" = "Guide failed: %1$@";
 "guide_for" = "Guide: %1$@";
@@ -227,6 +231,7 @@
 "playing" = "Playing";
 "playlist_removed" = "Playlist removed";
 "playlists_and_guides" = "Sources";
+"playlists_refreshed" = "Playlists refreshed.";
 "post_padding" = "Minutes after";
 "pre_padding" = "Minutes before";
 "prefer_ad" = "Prefer audio description";
@@ -304,6 +309,7 @@
 "scheduled_for" = "%1$@ to %2$@";
 "search" = "Search";
 "search_guide" = "Guide search";
+"search_guide_channels" = "Search guide channels";
 "search_guide_desc" = "Searches the TV guide for programme titles.";
 "search_index_failed" = "Couldn’t update Spotlight search. Open the app to try again.";
 "search_index_ready" = "Search ready: %1$ld channels.";
@@ -411,6 +417,7 @@
 "up_to_date" = "Up to date.";
 "update_available" = "Version %1$@ available";
 "update_failed" = "Update failed: %1$@";
+"use_automatic_matching" = "Use Automatic Matching";
 "use_external_player" = "Use another player app";
 "video_cast_failed" = "Couldn’t convert video on this device. Local playback is available.";
 "video_cast_help" = "On iPhone and iPad, AirPlay sends compatible video through Apple’s player. Other IPTV video is converted to H.264 and AAC on this device; no separate server is needed. Playback destination uses the same conversion for Chromecast. Keep the app open on the same Wi-Fi as the receiver while converting. Conversion uses battery and may fail for protected streams or when the device cannot keep up. Audio-only receivers play sound only. Apple TV and Vision Pro use local playback; video sending is not promised there.";

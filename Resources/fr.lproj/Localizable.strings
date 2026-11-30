@@ -36,6 +36,8 @@
 "announce_none" = "Aucune";
 "announcements" = "Annonces";
 "app_name" = "Accessible IPTV";
+"assign_guide" = "Attribuer le guide des programmes";
+"assigned_guide_is" = "Guide : %1$@";
 "audio_heading" = "Audio";
 "audio_track" = "Audio";
 "audio_track_desc" = "Liste les pistes audio ou passe à celle indiquée.";
@@ -129,6 +131,8 @@
 "go_to_number" = "Aller au numéro de chaîne";
 "groups" = "Groupes";
 "guide_and_catchup" = "Guide et replay";
+"guide_assigned" = "Guide défini : %1$@";
+"guide_auto" = "Correspondance automatique restaurée.";
 "guide_days" = "Jours de guide (1 à 14)";
 "guide_failed" = "Échec du guide : %1$@";
 "guide_for" = "Guide : %1$@";
@@ -227,6 +231,7 @@
 "playing" = "Lecture en cours";
 "playlist_removed" = "Liste supprimée";
 "playlists_and_guides" = "Sources";
+"playlists_refreshed" = "Listes actualisées.";
 "post_padding" = "Minutes après";
 "pre_padding" = "Minutes avant";
 "prefer_ad" = "Préférer l’audiodescription";
@@ -304,6 +309,7 @@
 "scheduled_for" = "%1$@ à %2$@";
 "search" = "Rechercher";
 "search_guide" = "Recherche dans le guide";
+"search_guide_channels" = "Rechercher des chaînes du guide";
 "search_guide_desc" = "Cherche des programmes dans le guide TV.";
 "search_index_failed" = "Impossible de mettre à jour Spotlight. Ouvrez l’app pour réessayer.";
 "search_index_ready" = "Recherche prête : %1$ld chaînes.";
@@ -411,6 +417,7 @@
 "up_to_date" = "À jour.";
 "update_available" = "Version %1$@ disponible";
 "update_failed" = "Échec de la mise à jour : %1$@";
+"use_automatic_matching" = "Utiliser la correspondance automatique";
 "use_external_player" = "Utiliser une autre app de lecture";
 "video_cast_failed" = "Impossible de convertir la vidéo sur cet appareil. La lecture locale reste disponible.";
 "video_cast_help" = "Sur iPhone et iPad, AirPlay envoie les vidéos compatibles avec le lecteur Apple. Les autres vidéos IPTV sont converties en H.264 et AAC sur cet appareil, sans serveur séparé. Destination de lecture utilise la même conversion pour Chromecast. Gardez l’app ouverte sur le même Wi-Fi que le récepteur pendant la conversion. Elle consomme de la batterie et peut échouer avec un flux protégé ou un appareil trop lent. Les récepteurs audio ne lisent que le son. Apple TV et Vision Pro permettent la lecture locale ; l’envoi vidéo n’y est pas garanti.";

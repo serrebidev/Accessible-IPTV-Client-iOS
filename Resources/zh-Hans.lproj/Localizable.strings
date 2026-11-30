@@ -36,6 +36,8 @@
 "announce_none" = "无";
 "announcements" = "播报";
 "app_name" = "Accessible IPTV";
+"assign_guide" = "分配节目指南";
+"assigned_guide_is" = "指南：%1$@";
 "audio_heading" = "音频";
 "audio_track" = "音轨";
 "audio_track_desc" = "列出音轨或切换到指定音轨。";
@@ -129,6 +131,8 @@
 "go_to_number" = "转到频道号";
 "groups" = "分组";
 "guide_and_catchup" = "节目单和回看";
+"guide_assigned" = "指南已设：%1$@";
+"guide_auto" = "已恢复自动匹配。";
 "guide_days" = "节目单提前天数(1 至 14)";
 "guide_failed" = "节目单失败: %1$@";
 "guide_for" = "节目单: %1$@";
@@ -227,6 +231,7 @@
 "playing" = "正在播放";
 "playlist_removed" = "播放列表已删除";
 "playlists_and_guides" = "播放源";
+"playlists_refreshed" = "播放列表已刷新。";
 "post_padding" = "延后分钟";
 "pre_padding" = "提前分钟";
 "prefer_ad" = "优先使用口述影像";
@@ -304,6 +309,7 @@
 "scheduled_for" = "%1$@ 至 %2$@";
 "search" = "搜索";
 "search_guide" = "搜索节目单";
+"search_guide_channels" = "搜索指南频道";
 "search_guide_desc" = "在节目指南中搜索节目。";
 "search_index_failed" = "无法更新 Spotlight 搜索。请打开应用重试。";
 "search_index_ready" = "搜索已就绪：%1$ld 个频道。";
@@ -411,6 +417,7 @@
 "up_to_date" = "已是最新。";
 "update_available" = "有新版本 %1$@";
 "update_failed" = "更新失败: %1$@";
+"use_automatic_matching" = "使用自动匹配";
 "use_external_player" = "使用其他播放器应用";
 "video_cast_failed" = "无法在此设备上转换视频。仍可在本机播放。";
 "video_cast_help" = "在 iPhone 和 iPad 上，AirPlay 通过 Apple 播放器发送兼容视频。其他 IPTV 视频在本设备上转换为 H.264 和 AAC，无需单独的服务器。播放目标使用相同的转换方式发送到 Chromecast。转换时请保持应用打开，并与接收器连接同一 Wi-Fi。转换会消耗电量，受保护的流或性能不足的设备可能无法完成。纯音频接收器仅播放声音。Apple TV 和 Vision Pro 支持本机播放，不保证视频发送功能。";

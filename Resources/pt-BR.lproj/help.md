@@ -2,6 +2,8 @@
 
 Abra Ajustes e depois Fontes. Adicione um login Xtream, uma URL M3U, um arquivo M3U ou um portal Stalker (endereço e MAC). Xtream e Stalker trazem o próprio guia. Uma M3U que informa o guia dele também o traz; caso contrário, adicione a URL do guia. Um link de painel Xtream inteiro colado como servidor preenche o login.
 
+As listas são atualizadas quando o app abre e a cada três horas enquanto ele está aberto.
+
 # Tela principal
 
 A Busca fica no topo. Busca em todos os grupos da seção; nomes exatos vêm primeiro. Voz, ao lado, preenche falando. Limpar apaga.
@@ -29,6 +31,8 @@ No ar lista tudo o que está passando. O guia de um canal reproduz programas pas
 Um programa que ainda não começou tem Lembrar-me nas ações: uma notificação chega 5 minutos antes do início. Mais, Lembretes lista os lembretes; escolha um para cancelá-lo.
 
 As ações de um programa incluem Adicionar ao calendário: compartilha um arquivo de calendário com o título, o canal e os horários. Escolha Calendário para adicioná-lo.
+
+Atribuir guia de programas, nas ações de um canal ao vivo, permite escolher o canal do guia para esse canal. Pesquise por nome ou ID do guia e escolha um, ou escolha Usar correspondência automática para remover a escolha. A escolha é salva para aquela lista e se aplica aos rótulos dos programas, às visualizações do guia, às pesquisas e às gravações agendadas. Se o guia escolhido desaparecer após uma atualização, o canal ficará sem programas até você escolher outro ou restaurar a correspondência automática.
 
 # Player
 
