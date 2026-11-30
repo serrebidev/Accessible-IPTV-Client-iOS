@@ -218,8 +218,9 @@ struct MainView: View {
 					ProgrammeReminders.cancel(reminders[i].id)
 					model.setStatus(L("reminder_cancelled", reminders[i].text))
 				}
+				headingFocused = true
 			}
-			Button(L("keep"), role: .cancel) {}
+			Button(L("keep"), role: .cancel) { headingFocused = true }
 		} message: {
 			Text(cancellingReminder.flatMap { reminders.indices.contains($0) ? reminders[$0].text : nil } ?? "")
 		}

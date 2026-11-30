@@ -283,14 +283,15 @@ struct PlayerScreen: View {
 			Button(L("ok")) {
 				if let ms = Int64(timingText.trimmingCharacters(in: .whitespaces)) { c.setSubtitleDelay(ms) }
 				else { c.say(L("subtitle_timing_invalid"), 1) }
+				voFocus = .pause
 			}
-			Button(L("reset_timing")) { c.setSubtitleDelay(0) }
-			Button(L("cancel"), role: .cancel) {}
+			Button(L("reset_timing")) { c.setSubtitleDelay(0); voFocus = .pause }
+			Button(L("cancel"), role: .cancel) { voFocus = .pause }
 		}
 		.alert(L("next_episode"), isPresented: Binding(get: { model.nextEpisodeOffer != nil }, set: { if !$0 { model.cancelNextEpisode() } }),
 			presenting: model.nextEpisodeOffer) { next in
-			Button(L("play_now")) { model.cancelNextEpisode(); model.open(next) }
-			Button(L("cancel"), role: .cancel) { model.cancelNextEpisode() }
+			Button(L("play_now")) { model.cancelNextEpisode(); model.open(next); voFocus = .pause }
+			Button(L("cancel"), role: .cancel) { model.cancelNextEpisode(); voFocus = .pause }
 		} message: { next in
 			Text(L("next_episode_countdown", next.name, Episodes.countdownSeconds))
 		}
