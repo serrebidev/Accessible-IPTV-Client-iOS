@@ -106,7 +106,7 @@ final class GuideAssignEpgTests: XCTestCase {
 		XCTAssertEqual(epg.guideChannels().map(\.id), ["bbc1.uk", "itv.uk"])
 		XCTAssertEqual(epg.guideChannels().map(\.name), ["BBC One", "ITV"])
 		assign(bbc, "")
-		XCTAssertTrue(prefs.epgOverrides.isEmpty())
+		XCTAssertTrue(prefs.epgOverrides.isEmpty)
 		XCTAssertEqual(epg.nowNext(bbc, now: now).now?.title, "Auto")
 	}
 
