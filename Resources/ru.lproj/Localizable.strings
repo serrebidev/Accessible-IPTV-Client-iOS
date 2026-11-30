@@ -17,6 +17,8 @@
 "add_m3u_file" = "Добавить файл M3U";
 "add_sources" = "Добавить источники";
 "add_stalker" = "Добавить Stalker";
+"add_to_calendar" = "Добавить в календарь";
+"add_to_calendar_failed" = "Не удалось создать файл календаря.";
 "add_xtream" = "Добавить Xtream";
 "added_favorite" = "%1$@ добавлен.";
 "airplay_audio_stopped" = "Звук AirPlay отключён";
@@ -33,6 +35,7 @@
 "audio_heading" = "Звук";
 "audio_track" = "Звук";
 "audio_track_set" = "Звук: %1$@";
+"back_10_seconds" = "Назад на 10 секунд";
 "backup_heading" = "Резервная копия";
 "browse" = "Обзор";
 "buffer_seconds" = "Буфер (секунды)";
@@ -92,6 +95,7 @@
 "field_url" = "URL плейлиста";
 "field_username" = "Логин";
 "filter" = "Фильтр";
+"forward_10_seconds" = "Вперёд на 10 секунд";
 "full_screen" = "Во весь экран";
 "go_to_number" = "Перейти к номеру канала";
 "groups" = "Группы";
@@ -156,6 +160,9 @@
 "playback_heading" = "Воспроизведение";
 "playback_log_copied" = "Журнал воспроизведения скопирован.";
 "playback_log_empty" = "Журнал воспроизведения пока пуст.";
+"playback_time" = "Прошло: %1$@, всего: %2$@, осталось: %3$@";
+"playback_time_button" = "Время";
+"playback_time_no_total" = "Прошло: %1$@";
 "playback_unavailable" = "Ничего не воспроизводится. Сначала выберите канал.";
 "player_title" = "%1$@";
 "playing" = "Воспроизведение";

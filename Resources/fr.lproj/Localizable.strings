@@ -17,6 +17,8 @@
 "add_m3u_file" = "Ajouter un fichier M3U";
 "add_sources" = "Ajouter des sources";
 "add_stalker" = "Ajouter Stalker";
+"add_to_calendar" = "Ajouter au calendrier";
+"add_to_calendar_failed" = "Impossible de créer le fichier de calendrier.";
 "add_xtream" = "Ajouter Xtream";
 "added_favorite" = "%1$@ ajouté.";
 "airplay_audio_stopped" = "Audio AirPlay déconnecté";
@@ -33,6 +35,7 @@
 "audio_heading" = "Audio";
 "audio_track" = "Audio";
 "audio_track_set" = "Audio : %1$@";
+"back_10_seconds" = "Reculer de 10 secondes";
 "backup_heading" = "Sauvegarde";
 "browse" = "Parcourir";
 "buffer_seconds" = "Tampon (secondes)";
@@ -92,6 +95,7 @@
 "field_url" = "URL de la liste";
 "field_username" = "Nom d’utilisateur";
 "filter" = "Filtrer";
+"forward_10_seconds" = "Avancer de 10 secondes";
 "full_screen" = "Plein écran";
 "go_to_number" = "Aller au numéro de chaîne";
 "groups" = "Groupes";
@@ -156,6 +160,9 @@
 "playback_heading" = "Lecture";
 "playback_log_copied" = "Journal de lecture copié.";
 "playback_log_empty" = "Aucun journal de lecture pour l’instant.";
+"playback_time" = "Écoulé : %1$@, total : %2$@, restant : %3$@";
+"playback_time_button" = "Temps";
+"playback_time_no_total" = "Écoulé : %1$@";
 "playback_unavailable" = "Aucune lecture en cours. Choisissez d’abord une chaîne.";
 "player_title" = "%1$@";
 "playing" = "Lecture en cours";

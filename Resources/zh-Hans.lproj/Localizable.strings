@@ -17,6 +17,8 @@
 "add_m3u_file" = "添加 M3U 文件";
 "add_sources" = "添加播放源";
 "add_stalker" = "添加 Stalker";
+"add_to_calendar" = "添加到日历";
+"add_to_calendar_failed" = "无法创建日历文件。";
 "add_xtream" = "添加 Xtream";
 "added_favorite" = "已添加 %1$@。";
 "airplay_audio_stopped" = "AirPlay 音频已断开";
@@ -33,6 +35,7 @@
 "audio_heading" = "音频";
 "audio_track" = "音轨";
 "audio_track_set" = "音轨: %1$@";
+"back_10_seconds" = "后退10秒";
 "backup_heading" = "备份";
 "browse" = "浏览";
 "buffer_seconds" = "缓冲(秒)";
@@ -92,6 +95,7 @@
 "field_url" = "播放列表 URL";
 "field_username" = "用户名";
 "filter" = "筛选";
+"forward_10_seconds" = "前进10秒";
 "full_screen" = "全屏";
 "go_to_number" = "转到频道号";
 "groups" = "分组";
@@ -156,6 +160,9 @@
 "playback_heading" = "播放";
 "playback_log_copied" = "已复制播放日志。";
 "playback_log_empty" = "暂无播放日志。";
+"playback_time" = "已播放：%1$@，总时长：%2$@，剩余：%3$@";
+"playback_time_button" = "时间";
+"playback_time_no_total" = "已播放：%1$@";
 "playback_unavailable" = "当前没有播放内容。请先选择频道。";
 "player_title" = "%1$@";
 "playing" = "正在播放";

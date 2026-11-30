@@ -1535,6 +1535,44 @@ final class PlayerController: NSObject, ObservableObject {
 		else { try? player.seek(to: .milliseconds(Int64(target * 1000))) }
 	}
 
+	/// On-screen Back / Forward: a relative seek on the same path performSharedSeek uses.
+	func skip(by seconds: Double) {
+		guard sharedPlaybackSeekable, seconds.isFinite, seconds != 0 else { return }
+		performSharedSeek(seconds: sharedPlaybackTime + seconds)
+	}
+
+	/// Total length in seconds when the engine or the catch-up window knows it, else 0.
+	var sharedPlaybackDuration: Double {
+		if let start = request.archiveStart, let stop = request.archiveStop, stop > start {
+			return Double(stop - start) / 1000
+		}
+		if usesNative {
+			let d = nativePlayer.currentItem?.duration.seconds ?? 0
+			return d.isFinite ? max(0, d) : 0
+		}
+		return 0
+	}
+
+	/// The Time button: speaks elapsed, total and remaining through say().
+	func announcePlaybackTime() {
+		let elapsed = sharedPlaybackTime
+		let total = sharedPlaybackDuration
+		if total > 0 {
+			say(L("playback_time", Self.spokenDuration(elapsed), Self.spokenDuration(total),
+				Self.spokenDuration(max(0, total - elapsed))), 1)
+		} else {
+			say(L("playback_time_no_total", Self.spokenDuration(elapsed)), 1)
+		}
+	}
+
+	/// A spoken length in the user's locale, e.g. "1 hour, 2 minutes, 3 seconds".
+	private static func spokenDuration(_ seconds: Double) -> String {
+		let f = DateComponentsFormatter()
+		f.unitsStyle = .full
+		f.allowedUnits = [.hour, .minute, .second]
+		return f.string(from: max(0, seconds)) ?? "0"
+	}
+
 	func recoverSharedPlayback() {
 		guard !closing, sharePlayback != nil else { return }
 		intent.play()

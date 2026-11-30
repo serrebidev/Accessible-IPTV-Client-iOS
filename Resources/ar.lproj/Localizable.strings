@@ -17,6 +17,8 @@
 "add_m3u_file" = "إضافة ملف M3U";
 "add_sources" = "إضافة مصادر";
 "add_stalker" = "إضافة Stalker";
+"add_to_calendar" = "إضافة إلى التقويم";
+"add_to_calendar_failed" = "تعذّر إنشاء ملف التقويم.";
 "add_xtream" = "إضافة Xtream";
 "added_favorite" = "تمت إضافة %1$@.";
 "airplay_audio_stopped" = "تم فصل صوت AirPlay";
@@ -33,6 +35,7 @@
 "audio_heading" = "الصوت";
 "audio_track" = "الصوت";
 "audio_track_set" = "الصوت: %1$@";
+"back_10_seconds" = "رجوع 10 ثوانٍ";
 "backup_heading" = "النسخ الاحتياطي";
 "browse" = "تصفح";
 "buffer_seconds" = "التخزين المؤقت (ثوانٍ)";
@@ -92,6 +95,7 @@
 "field_url" = "رابط القائمة";
 "field_username" = "اسم المستخدم";
 "filter" = "تصفية";
+"forward_10_seconds" = "تقديم 10 ثوانٍ";
 "full_screen" = "ملء الشاشة";
 "go_to_number" = "الانتقال إلى رقم قناة";
 "groups" = "المجموعات";
@@ -156,6 +160,9 @@
 "playback_heading" = "التشغيل";
 "playback_log_copied" = "تم نسخ سجل التشغيل.";
 "playback_log_empty" = "لا يوجد سجل تشغيل بعد.";
+"playback_time" = "المنقضي %1$@، الإجمالي %2$@، المتبقي %3$@";
+"playback_time_button" = "الوقت";
+"playback_time_no_total" = "المنقضي %1$@";
 "playback_unavailable" = "لا يوجد تشغيل. اختر قناة أولًا.";
 "player_title" = "%1$@";
 "playing" = "قيد التشغيل";

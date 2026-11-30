@@ -17,6 +17,8 @@
 "add_m3u_file" = "Add M3U file";
 "add_sources" = "Add sources";
 "add_stalker" = "Add Stalker";
+"add_to_calendar" = "Add to Calendar";
+"add_to_calendar_failed" = "Couldn’t create a calendar file.";
 "add_xtream" = "Add Xtream";
 "added_favorite" = "Added %1$@.";
 "airplay_audio_stopped" = "AirPlay audio disconnected";
@@ -33,6 +35,7 @@
 "audio_heading" = "Audio";
 "audio_track" = "Audio";
 "audio_track_set" = "Audio: %1$@";
+"back_10_seconds" = "Back 10 seconds";
 "backup_heading" = "Backup";
 "browse" = "Browse";
 "buffer_seconds" = "Buffer (seconds)";
@@ -92,6 +95,7 @@
 "field_url" = "Playlist URL";
 "field_username" = "Username";
 "filter" = "Filter";
+"forward_10_seconds" = "Forward 10 seconds";
 "full_screen" = "Full screen";
 "go_to_number" = "Go to channel number";
 "groups" = "Groups";
@@ -156,6 +160,9 @@
 "playback_heading" = "Playback";
 "playback_log_copied" = "Playback log copied.";
 "playback_log_empty" = "No playback log yet.";
+"playback_time" = "Elapsed %1$@, total %2$@, %3$@ remaining";
+"playback_time_button" = "Time";
+"playback_time_no_total" = "Elapsed %1$@";
 "playback_unavailable" = "Nothing is playing. Choose a channel first.";
 "player_title" = "%1$@";
 "playing" = "Playing";

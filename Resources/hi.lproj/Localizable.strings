@@ -17,6 +17,8 @@
 "add_m3u_file" = "M3U फ़ाइल जोड़ें";
 "add_sources" = "स्रोत जोड़ें";
 "add_stalker" = "Stalker जोड़ें";
+"add_to_calendar" = "कैलेंडर में जोड़ें";
+"add_to_calendar_failed" = "कैलेंडर फ़ाइल नहीं बनाई जा सकी।";
 "add_xtream" = "Xtream जोड़ें";
 "added_favorite" = "%1$@ जोड़ा गया।";
 "airplay_audio_stopped" = "AirPlay ऑडियो डिस्कनेक्ट हुआ";
@@ -33,6 +35,7 @@
 "audio_heading" = "ऑडियो";
 "audio_track" = "ऑडियो";
 "audio_track_set" = "ऑडियो: %1$@";
+"back_10_seconds" = "10 सेकंड पीछे";
 "backup_heading" = "बैकअप";
 "browse" = "ब्राउज़ करें";
 "buffer_seconds" = "बफ़र (सेकंड)";
@@ -92,6 +95,7 @@
 "field_url" = "प्लेलिस्ट URL";
 "field_username" = "उपयोगकर्ता नाम";
 "filter" = "फ़िल्टर";
+"forward_10_seconds" = "10 सेकंड आगे";
 "full_screen" = "पूर्ण स्क्रीन";
 "go_to_number" = "चैनल नंबर पर जाएँ";
 "groups" = "समूह";
@@ -156,6 +160,9 @@
 "playback_heading" = "प्लेबैक";
 "playback_log_copied" = "प्लेबैक लॉग कॉपी हो गया।";
 "playback_log_empty" = "अभी कोई प्लेबैक लॉग नहीं है।";
+"playback_time" = "बीता समय: %1$@, कुल: %2$@, शेष: %3$@";
+"playback_time_button" = "समय";
+"playback_time_no_total" = "बीता समय: %1$@";
 "playback_unavailable" = "कुछ नहीं चल रहा है। पहले चैनल चुनें।";
 "player_title" = "%1$@";
 "playing" = "चल रहा है";

@@ -318,6 +318,14 @@ struct PlayerScreen: View {
 		LazyVGrid(columns: [GridItem(.adaptive(minimum: 130))], spacing: 12) {
 			Button(L(c.failed ? "retry" : c.isPaused ? "play" : "pause")) { c.togglePause() }
 				.focused($focus, equals: .pause).accessibilityFocused($voFocus, equals: .pause)
+			if c.sharedPlaybackSeekable {
+				Button(L("back_10_seconds")) { c.skip(by: -10) }
+					.accessibilityLabel(L("back_10_seconds"))
+				Button(L("forward_10_seconds")) { c.skip(by: 10) }
+					.accessibilityLabel(L("forward_10_seconds"))
+				Button(L("playback_time_button")) { c.announcePlaybackTime() }
+					.accessibilityLabel(L("playback_time_button"))
+			}
 			Button(L("audio_track")) { chooseAudio() }.key("a")
 			Button(L("subtitles")) { chooseSubtitles() }.key("s")
 			if c.usesNative && c.subtitlesEnabled, #available(iOS 26.4, *) {
@@ -371,6 +379,14 @@ struct PlayerScreen: View {
 				Button(L(c.failed ? "retry" : c.isPlaying ? "pause" : "play")) { c.togglePause() }
 					.focused($focus, equals: .pause)
 					.accessibilityFocused($voFocus, equals: .pause)
+				if c.sharedPlaybackSeekable {
+					Button(L("back_10_seconds")) { c.skip(by: -10) }
+						.accessibilityLabel(L("back_10_seconds"))
+					Button(L("forward_10_seconds")) { c.skip(by: 10) }
+						.accessibilityLabel(L("forward_10_seconds"))
+					Button(L("playback_time_button")) { c.announcePlaybackTime() }
+						.accessibilityLabel(L("playback_time_button"))
+				}
 				Button(L("audio_track")) { chooseAudio() }
 					.key("a")
 				Button(L("subtitles")) { chooseSubtitles() }

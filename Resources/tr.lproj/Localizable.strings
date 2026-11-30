@@ -17,6 +17,8 @@
 "add_m3u_file" = "M3U dosyası ekle";
 "add_sources" = "Kaynak ekle";
 "add_stalker" = "Stalker ekle";
+"add_to_calendar" = "Takvime ekle";
+"add_to_calendar_failed" = "Takvim dosyası oluşturulamadı.";
 "add_xtream" = "Xtream ekle";
 "added_favorite" = "%1$@ eklendi.";
 "airplay_audio_stopped" = "AirPlay sesi bağlantısı kesildi";
@@ -33,6 +35,7 @@
 "audio_heading" = "Ses";
 "audio_track" = "Ses";
 "audio_track_set" = "Ses: %1$@";
+"back_10_seconds" = "10 saniye geri";
 "backup_heading" = "Yedek";
 "browse" = "Göz at";
 "buffer_seconds" = "Arabellek (saniye)";
@@ -92,6 +95,7 @@
 "field_url" = "Liste URL";
 "field_username" = "Kullanıcı adı";
 "filter" = "Filtre";
+"forward_10_seconds" = "10 saniye ileri";
 "full_screen" = "Tam ekran";
 "go_to_number" = "Kanal numarasına git";
 "groups" = "Gruplar";
@@ -156,6 +160,9 @@
 "playback_heading" = "Oynatma";
 "playback_log_copied" = "Oynatma günlüğü kopyalandı.";
 "playback_log_empty" = "Henüz oynatma günlüğü yok.";
+"playback_time" = "Geçen: %1$@, toplam: %2$@, kalan: %3$@";
+"playback_time_button" = "Süre";
+"playback_time_no_total" = "Geçen: %1$@";
 "playback_unavailable" = "Hiçbir şey oynatılmıyor. Önce bir kanal seçin.";
 "player_title" = "%1$@";
 "playing" = "Oynatılıyor";

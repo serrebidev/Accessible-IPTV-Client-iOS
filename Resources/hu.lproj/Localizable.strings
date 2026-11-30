@@ -17,6 +17,8 @@
 "add_m3u_file" = "M3U fájl hozzáadása";
 "add_sources" = "Források hozzáadása";
 "add_stalker" = "Stalker hozzáadása";
+"add_to_calendar" = "Hozzáadás a naptárhoz";
+"add_to_calendar_failed" = "Nem sikerült létrehozni a naptárfájlt.";
 "add_xtream" = "Xtream hozzáadása";
 "added_favorite" = "%1$@ hozzáadva.";
 "airplay_audio_stopped" = "AirPlay-hang leválasztva";
@@ -33,6 +35,7 @@
 "audio_heading" = "Hang";
 "audio_track" = "Hang";
 "audio_track_set" = "Hang: %1$@";
+"back_10_seconds" = "10 másodperc vissza";
 "backup_heading" = "Biztonsági mentés";
 "browse" = "Böngészés";
 "buffer_seconds" = "Puffer (másodperc)";
@@ -92,6 +95,7 @@
 "field_url" = "Lista URL";
 "field_username" = "Felhasználónév";
 "filter" = "Szűrés";
+"forward_10_seconds" = "10 másodperc előre";
 "full_screen" = "Teljes képernyő";
 "go_to_number" = "Ugrás csatornaszámra";
 "groups" = "Csoportok";
@@ -156,6 +160,9 @@
 "playback_heading" = "Lejátszás";
 "playback_log_copied" = "Lejátszási napló másolva.";
 "playback_log_empty" = "Még nincs lejátszási napló.";
+"playback_time" = "Eltelt: %1$@, összesen: %2$@, hátralévő: %3$@";
+"playback_time_button" = "Idő";
+"playback_time_no_total" = "Eltelt: %1$@";
 "playback_unavailable" = "Nincs lejátszás. Előbb válasszon csatornát.";
 "player_title" = "%1$@";
 "playing" = "Lejátszás folyamatban";

@@ -17,6 +17,8 @@
 "add_m3u_file" = "Dodaj plik M3U";
 "add_sources" = "Dodaj źródła";
 "add_stalker" = "Dodaj Stalker";
+"add_to_calendar" = "Dodaj do kalendarza";
+"add_to_calendar_failed" = "Nie udało się utworzyć pliku kalendarza.";
 "add_xtream" = "Dodaj Xtream";
 "added_favorite" = "Dodano %1$@.";
 "airplay_audio_stopped" = "Rozłączono dźwięk AirPlay";
@@ -33,6 +35,7 @@
 "audio_heading" = "Dźwięk";
 "audio_track" = "Dźwięk";
 "audio_track_set" = "Dźwięk: %1$@";
+"back_10_seconds" = "Cofnij o 10 sekund";
 "backup_heading" = "Kopia zapasowa";
 "browse" = "Przeglądaj";
 "buffer_seconds" = "Bufor (sekundy)";
@@ -92,6 +95,7 @@
 "field_url" = "URL listy";
 "field_username" = "Nazwa użytkownika";
 "filter" = "Filtruj";
+"forward_10_seconds" = "Przewiń o 10 sekund do przodu";
 "full_screen" = "Pełny ekran";
 "go_to_number" = "Przejdź do numeru kanału";
 "groups" = "Grupy";
@@ -156,6 +160,9 @@
 "playback_heading" = "Odtwarzanie";
 "playback_log_copied" = "Skopiowano dziennik odtwarzania.";
 "playback_log_empty" = "Brak dziennika odtwarzania.";
+"playback_time" = "Minęło: %1$@, łącznie: %2$@, pozostało: %3$@";
+"playback_time_button" = "Czas";
+"playback_time_no_total" = "Minęło: %1$@";
 "playback_unavailable" = "Nic nie jest odtwarzane. Najpierw wybierz kanał.";
 "player_title" = "%1$@";
 "playing" = "Odtwarzanie";
