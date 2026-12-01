@@ -300,7 +300,12 @@ struct ProgrammesView: View {
 		if !p.description.trimmingCharacters(in: .whitespaces).isEmpty {
 			actions.append(RowAction(L("programme_details")) { details(p) })
 		}
-		if p.stop > now { actions.append(RowAction(L("schedule_recording")) { schedule(p, ch) }) }
+		if p.stop > now {
+			actions.append(RowAction(L("schedule_recording")) { schedule(p, ch) })
+			actions.append(RowAction(L("record_daily")) { scheduleRecurring(p, ch, .daily) })
+			actions.append(RowAction(L("record_weekly")) { scheduleRecurring(p, ch, .weekly) })
+			actions.append(RowAction(L("record_series")) { scheduleRecurring(p, ch, .series) })
+		}
 		#if os(iOS)
 		if p.start > now {
 			actions.append(RowAction(L("remind_me")) {
@@ -356,6 +361,12 @@ struct ProgrammesView: View {
 		Task {
 			if let url = await library.catchupUrl(ch, start: p.start, stop: p.stop) { then(url) } else { say(L("no_catchup")) }
 		}
+	}
+
+	private func scheduleRecurring(_ p: Programme, _ ch: Channel, _ kind: RecurringRules.Kind) {
+		let done = model.recorder.scheduleRecurring(ch, seed: p, kind: kind)
+		if done > 0 { say(L("recordings_scheduled_count", done)) }
+		else { say(L("no_more_airings", p.title)) }
 	}
 
 	private func schedule(_ p: Programme, _ ch: Channel) {

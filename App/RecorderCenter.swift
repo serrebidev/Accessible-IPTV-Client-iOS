@@ -104,6 +104,26 @@ final class RecorderCenter: ObservableObject {
 		return true
 	}
 
+	/**
+	 * Record Daily / Weekly / Series: expand the rule over this channel's guide, drop airings
+	 * already scheduled, recording or recorded, and schedule the rest (limits still apply).
+	 * Returns how many recordings were scheduled.
+	 */
+	func scheduleRecurring(_ ch: Channel, seed: Programme, kind: RecurringRules.Kind) -> Int {
+		guard let lib = library else { return 0 }
+		let now = nowMs()
+		let candidates = lib.epg.schedule(ch, from: min(seed.start, now), to: now + Int64(lib.prefs.epgDaysAhead) * 86_400_000 + 86_400_000)
+		let airings = RecurringRules.unseen(
+			RecurringRules.expand(kind, seed: seed, candidates: candidates),
+			scheduled: scheduled,
+			recordingChannels: Set(active.values.map { $0.channelKey }),
+			recorded: Recording.recorded(),
+			now: now)
+		var done = 0
+		for a in airings where schedule(ch, title: a.title, start: a.start, end: a.stop) { done += 1 }
+		return done
+	}
+
 	func cancel(_ id: Int) {
 		scheduled.removeAll { $0.id == id }
 		persist()
