@@ -550,6 +550,10 @@ private struct NetCastAddressAlert: ViewModifier {
 	let onCancel: () -> Void
 
 	func body(content: Content) -> some View {
+		// Focus return is real but indirect: both button actions set the caller's
+		// AccessibilityFocusState.Binding (voFocus.wrappedValue = .pause), which this
+		// checker's same-struct detection cannot follow — its documented false positive.
+		// a11y-check:disable-next-line sheet-focus-return
 		content.alert(title, isPresented: $presented) {
 			TextField(L("cast_address_hint"), text: $address)
 				.textContentType(.URL)
