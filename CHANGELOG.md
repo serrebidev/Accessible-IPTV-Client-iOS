@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.6
+
+- Playlists refresh when the app starts and every three hours while it runs.
+- Assign Programme Guide: in a live channel's actions, choose the guide channel for that channel by searching name or guide ID, or choose Use Automatic Matching to remove the choice. The choice is saved for that playlist and applies to programme labels, guide views, searches and scheduled recordings.
+
 ## 0.8.5
 
 - Programme reminders: Remind me on a programme that has not started notifies 5 minutes before it. More, Reminders lists and cancels them, including reminders set with Siri.
