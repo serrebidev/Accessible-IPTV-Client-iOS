@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.8
+
+- Saved programme searches: save up to 30 title or description searches in the Guide tab. They run again after every guide import over the next 14 days, new matches notify, and a result can schedule a recording or set a reminder.
+- Recording library tools: saved recordings can be renamed (display title only), searched, and sorted by date, title or size, moved to a trash list and restored, or deleted permanently. A playback queue plays saved recordings one after another.
+- Named favourite lists: up to 50 ordered lists of 2000 channels, separate from plain favourites. Channels that vanish from a source stay listed as unavailable and can be relinked. A list exports and imports without stream addresses or credentials, in the desktop format.
+
 ## 0.8.7
 
 - Recording connection limits per account: set a limit in Sources (0 is no limit, up to 64). The app checks it when you schedule a recording and again when a recording starts.
