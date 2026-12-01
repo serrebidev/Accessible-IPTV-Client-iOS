@@ -297,6 +297,9 @@ struct PlayerScreen: View {
 		#if os(iOS)
 		.alert(L("cast_by_address", L("cast_type_\(manualKind?.rawValue ?? "dlna")")), isPresented: Binding(get: { manualKind != nil }, set: { if !$0 { manualKind = nil } })) {
 			TextField(L("cast_address_hint"), text: $addressText)
+				.textContentType(.URL)
+				.autocapitalization(.never)
+				.disableAutocorrection(true)
 				.accessibilityLabel(L("cast_address_hint"))
 			Button(L("cast")) {
 				if let kind = manualKind, c.addNetDevice(kind: kind, address: addressText),
