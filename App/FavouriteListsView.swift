@@ -46,7 +46,7 @@ struct FavouriteListsView: View {
 		.navigationTitle(L("favourite_lists"))
 		.onAppear { if lists.isEmpty { say(L("no_favourite_lists")) } }
 		.alert(naming?.existing == nil ? L("add_list") : L("rename_list"), isPresented: Binding(get: { naming != nil }, set: { if !$0 { naming = nil } })) {
-			TextField(L("list_name_hint"), text: $nameText)
+			TextField(L("list_name_hint"), text: $nameText, prompt: Text(L("list_name_hint")))
 			Button(L("ok")) { saveName(); headingFocus = true }
 			Button(L("cancel"), role: .cancel) { naming = nil; headingFocus = true }
 		}
