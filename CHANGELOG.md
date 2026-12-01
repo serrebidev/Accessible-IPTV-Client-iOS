@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.9
+
+- Network casting: Playback destination also lists Kodi and Sonos found on your network (Bonjour), and DLNA, Sonos, Roku and Kodi can be added by address. The renderer plays the provider stream itself; Pause works on the device, and choosing This device stops casting and playback returns. DLNA and Roku discovery by network search (SSDP) is not available to iOS apps without a special Apple multicast entitlement, so they are added by address; Roku plays HLS and MP4 only, not MPEG-TS.
+
 ## 0.8.8
 
 - Saved programme searches: save up to 30 title or description searches in the Guide tab. They run again after every guide import over the next 14 days, new matches notify, and a result can schedule a recording or set a reminder.
