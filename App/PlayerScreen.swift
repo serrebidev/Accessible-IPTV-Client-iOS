@@ -557,7 +557,7 @@ private struct NetCastAddressAlert: ViewModifier {
 		content.alert(title, isPresented: $presented) {
 			TextField(L("cast_address_hint"), text: $address)
 				.textContentType(.URL)
-				.autocapitalization(.never)
+				.textInputAutocapitalization(.never)
 				.disableAutocorrection(true)
 				.accessibilityLabel(L("cast_address_hint"))
 			Button(L("cast")) { onCast(); voFocus.wrappedValue = .pause }
