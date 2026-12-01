@@ -1,7 +1,7 @@
 import XCTest
 @testable import IPTVCore
 
-final class FavouriteListsTests2: XCTestCase {
+final class FavouriteListsTests: XCTestCase {
 	private func ch(_ id: String, _ name: String, _ tvg: String = "") -> Channel {
 		Channel(sourceId: "src1", itemId: id, name: name, group: "Group", url: "http://example.invalid/\(id)", tvgId: tvg, logo: "", attrs: [:], kind: Channel.kindLive)
 	}
