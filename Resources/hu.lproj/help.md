@@ -26,6 +26,8 @@ Műveletek rotor: lejátszás másik alkalmazásban, kedvenc, részletek, műsor
 
 # Műsorújság
 
+A Műsorújság időpont szerint a főképernyőn azt sorolja fel, mi megy az Ön által megadott dátumon és időpontban, minden csatornán vagy csak a kedvenceken. Egy műsorsor ott rögzítést ütemezhet vagy emlékeztetőt állíthat be, ahogy a Most megy listában.
+
 A Most műsoron mindent felsorol, ami éppen megy. Egy csatorna műsorújsága lejátssza a visszajátszással jelölt korábbi műsorokat, és ütemezi a jövőbelieket. A Keresés a műsorújságban a következő műsorokat találja meg.
 
 A még el nem kezdődött műsor műveletei között van az Emlékeztessen: 5 perccel a kezdés előtt értesítés érkezik. A Továbbiak, Emlékeztetők felsorolja őket; válasszon egyet a törléséhez.
@@ -55,6 +57,10 @@ Az epizódnak Előző epizód és Következő epizód gombja van. Ha a Beállít
 A Feliratok, Feliratfájl SRT vagy WebVTT fájlt tölt be. A Felirat időzítése pozitív ezredmásodperccel későbbre, negatívval korábbra teszi a feliratokat (csak betöltött fájlnál). A Visszaállítás 0-ra állítja.
 
 # Rögzítések
+
+Egy műsor műveletei között szerepel a Rögzítés naponta, a Rögzítés hetente és a Sorozat rögzítése is. A naponta ugyanazt a műsort rögzíti ugyanabban az időpontban a következő napokon, a hetente ugyanazon a hétköznapon, a sorozat pedig minden jövőbeli adást ugyanazzal a címmel azon a csatornán a műsorújságban. A már ütemezett, éppen rögzítés alatt álló vagy korábban rögzített adás nem kerül újra ütemezésre.
+
+Minden lejátszási listához tartozik egy rögzítési korlát a Lejátszási listákban: az adott fiók egyszerre futó rögzítéseinek maximuma, 0 és 64 között. A 0 azt jelenti, nincs korlát. Az alkalmazás ütemezéskor és a rögzítés indulásakor is ellenőrzi a korlátot.
 
 Mentés helye a Fájlok alkalmazásban: Saját iPhone (vagy iPad), Accessible IPTV, Recordings. A folyamatban lévő rögzítések elöl vannak; aktiváljon egyet a leállításához.
 

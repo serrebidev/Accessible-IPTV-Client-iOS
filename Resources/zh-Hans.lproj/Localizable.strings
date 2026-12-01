@@ -88,6 +88,7 @@
 "connecting" = "正在连接…";
 "continue_watching" = "继续观看";
 "copy_playback_log" = "复制播放日志";
+"date_hint" = "日期 (YYYY-MM-DD)";
 "delete" = "删除";
 "delete_recording" = "删除录制内容";
 "delete_recording_desc" = "询问后从此设备删除已保存的录制内容。";
@@ -109,6 +110,7 @@
 "favorite_name" = "★ %1$@";
 "favorites" = "收藏";
 "favorites_only_desc" = "仅限收藏的频道。";
+"favourites_only" = "仅收藏";
 "field_backup_servers" = "备用服务器，每行一个";
 "field_epg" = "节目单 URL(可选)";
 "field_mac" = "MAC 地址";
@@ -133,6 +135,7 @@
 "guide_and_catchup" = "节目单和回看";
 "guide_assigned" = "指南已设：%1$@";
 "guide_auto" = "已恢复自动匹配。";
+"guide_by_time" = "按时间查看指南";
 "guide_days" = "节目单提前天数(1 至 14)";
 "guide_failed" = "节目单失败: %1$@";
 "guide_for" = "节目单: %1$@";
@@ -145,9 +148,11 @@
 "importing_guide" = "正在加载节目单…";
 "install" = "安装";
 "installing_update" = "请确认安装。";
+"invalid_date_time" = "日期按 YYYY-MM-DD、时间按 HH:MM 输入。";
 "keep" = "保留";
 "language" = "语言";
 "later" = "稍后";
+"limit_hint" = "0 到 64。0 表示无上限。";
 "list_categories_desc" = "列出直播频道的分组。";
 "list_favorites_desc" = "列出收藏的频道及其正在播出的节目。";
 "list_heading" = "%1$@, %2$ld";
@@ -180,7 +185,9 @@
 "no_external_player" = "没有安装其他播放器。";
 "no_guide" = "还没有节目单。";
 "no_guide_for" = "%1$@ 没有节目单。";
+"no_limit" = "无上限";
 "no_matches" = "没有结果。";
+"no_more_airings" = "没有更多可安排的 %1$@ 播出。";
 "no_next_episode" = "没有下一集";
 "no_previous" = "没有上一个频道。";
 "no_previous_episode" = "没有上一集";
@@ -257,16 +264,23 @@
 "record" = "录制";
 "record_channel" = "录制频道";
 "record_channel_desc" = "立即开始录制直播频道，可指定分钟数或一直录到停止。";
+"record_daily" = "每天录制";
 "record_minutes_desc" = "录制分钟数。留空则一直录制到停止。";
 "record_now" = "录制";
 "record_open_app" = "打开应用以录制 %1$@。";
 "record_programme" = "录制节目";
 "record_programme_desc" = "预约录制指南中的节目。";
+"record_series" = "录制剧集";
 "record_title_desc" = "录制内容的名称。";
+"record_weekly" = "每周录制";
 "recording_cancelled" = "已取消。";
 "recording_channel" = "正在录制 %1$@";
 "recording_deleted" = "已删除 %1$@。";
 "recording_failed" = "录制失败: %1$@";
+"recording_limit" = "录制上限";
+"recording_limit_for" = "%1$@ 的录制上限";
+"recording_limit_reached" = "已达到录制上限。";
+"recording_limit_set" = "%1$@ 的录制上限：%2$@。";
 "recording_missing" = "该录制内容已不在此设备上。";
 "recording_now" = "正在录制";
 "recording_parameter_desc" = "要使用的录制内容。";
@@ -277,6 +291,7 @@
 "recording_until" = "录制至 %1$@";
 "recordings" = "录制";
 "recordings_heading" = "录制中 %1$ld,已预约 %2$ld,已保存 %3$ld";
+"recordings_scheduled_count" = "已安排 %1$ld 个录制。";
 "recordings_stopped" = "已停止。";
 "refresh_channels_desc" = "从来源重新下载频道列表。";
 "refresh_guide_desc" = "从来源重新下载节目指南。";
@@ -352,6 +367,7 @@
 "shareplay_start" = "开始 SharePlay";
 "shareplay_start_desc" = "通过同播共享开始一起观看频道。";
 "shareplay_unavailable" = "SharePlay 需要有名称的直播频道、电影、带集数的剧集或回看节目。不支持本地录像、文件和发送到其他设备。";
+"show_programmes" = "显示节目";
 "show_stream_url" = "显示流 URL";
 "shuffle" = "随机播放";
 "single_connection_busy" = "同时只能使用一个 IPTV 流。请先停止播放、录制或下载。";
@@ -404,6 +420,7 @@
 "subtitles_set" = "字幕: %1$@";
 "system_subtitles" = "系统字幕";
 "time" = "时间";
+"time_hint" = "时间 (HH:MM)";
 "time_position" = "%1$@ / %2$@，还剩 %3$@";
 "time_unknown" = "尚无时间。";
 "to_time" = "结束";

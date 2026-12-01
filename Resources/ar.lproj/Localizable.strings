@@ -88,6 +88,7 @@
 "connecting" = "جارٍ الاتصال…";
 "continue_watching" = "متابعة المشاهدة";
 "copy_playback_log" = "نسخ سجل التشغيل";
+"date_hint" = "التاريخ (YYYY-MM-DD)";
 "delete" = "حذف";
 "delete_recording" = "حذف تسجيل";
 "delete_recording_desc" = "يحذف تسجيلًا محفوظًا من هذا الجهاز بعد السؤال.";
@@ -109,6 +110,7 @@
 "favorite_name" = "★ %1$@";
 "favorites" = "المفضلة";
 "favorites_only_desc" = "القنوات المفضلة فقط.";
+"favourites_only" = "المفضلة فقط";
 "field_backup_servers" = "الخوادم الاحتياطية، واحد في كل سطر";
 "field_epg" = "رابط الدليل (اختياري)";
 "field_mac" = "عنوان MAC";
@@ -133,6 +135,7 @@
 "guide_and_catchup" = "الدليل والمشاهدة اللاحقة";
 "guide_assigned" = "تم تعيين الدليل: %1$@";
 "guide_auto" = "تمت استعادة المطابقة التلقائية.";
+"guide_by_time" = "الدليل حسب الوقت";
 "guide_days" = "أيام الدليل القادمة (1 إلى 14)";
 "guide_failed" = "فشل الدليل: %1$@";
 "guide_for" = "الدليل: %1$@";
@@ -145,9 +148,11 @@
 "importing_guide" = "جارٍ تحميل الدليل…";
 "install" = "تثبيت";
 "installing_update" = "أكّد التثبيت.";
+"invalid_date_time" = "أدخل التاريخ بصيغة YYYY-MM-DD والوقت بصيغة HH:MM.";
 "keep" = "إبقاء";
 "language" = "اللغة";
 "later" = "لاحقًا";
+"limit_hint" = "من 0 إلى 64. 0 يعني بلا حد.";
 "list_categories_desc" = "يسرد مجموعات قنوات البث المباشر.";
 "list_favorites_desc" = "يسرد القنوات المفضلة وما يُعرض على كل منها الآن.";
 "list_heading" = "%1$@, %2$ld";
@@ -180,7 +185,9 @@
 "no_external_player" = "لا يوجد مشغل آخر مثبت.";
 "no_guide" = "لا يوجد دليل بعد.";
 "no_guide_for" = "لا دليل لـ %1$@.";
+"no_limit" = "بلا حد";
 "no_matches" = "لا نتائج.";
+"no_more_airings" = "لا مزيد من مواعيد عرض %1$@ للجدولة.";
 "no_next_episode" = "لا توجد حلقة تالية";
 "no_previous" = "لا قناة سابقة.";
 "no_previous_episode" = "لا توجد حلقة سابقة";
@@ -257,16 +264,23 @@
 "record" = "تسجيل";
 "record_channel" = "تسجيل قناة";
 "record_channel_desc" = "يبدأ تسجيل قناة مباشرة الآن لعدد من الدقائق أو حتى الإيقاف.";
+"record_daily" = "التسجيل يوميًا";
 "record_minutes_desc" = "مدة التسجيل بالدقائق. اتركها فارغة للتسجيل حتى الإيقاف.";
 "record_now" = "تسجيل";
 "record_open_app" = "افتح التطبيق لتسجيل %1$@.";
 "record_programme" = "تسجيل برنامج";
 "record_programme_desc" = "يجدول تسجيل برنامج من الدليل.";
+"record_series" = "تسجيل المسلسل";
 "record_title_desc" = "اسم للتسجيل.";
+"record_weekly" = "التسجيل أسبوعيًا";
 "recording_cancelled" = "تم الإلغاء.";
 "recording_channel" = "جارٍ تسجيل %1$@";
 "recording_deleted" = "تم حذف %1$@.";
 "recording_failed" = "فشل التسجيل: %1$@";
+"recording_limit" = "حد التسجيل";
+"recording_limit_for" = "حد التسجيل لـ %1$@";
+"recording_limit_reached" = "تم بلوغ حد التسجيل.";
+"recording_limit_set" = "حد التسجيل لـ %1$@: %2$@.";
 "recording_missing" = "لم يعد هذا التسجيل على هذا الجهاز.";
 "recording_now" = "قيد التسجيل الآن";
 "recording_parameter_desc" = "التسجيل المطلوب.";
@@ -277,6 +291,7 @@
 "recording_until" = "قيد التسجيل حتى %1$@";
 "recordings" = "التسجيلات";
 "recordings_heading" = "قيد التسجيل %1$ld، مجدولة %2$ld، محفوظة %3$ld";
+"recordings_scheduled_count" = "تمت جدولة %1$ld تسجيلات.";
 "recordings_stopped" = "تم الإيقاف.";
 "refresh_channels_desc" = "ينزّل قوائم القنوات مجددًا من المصادر.";
 "refresh_guide_desc" = "ينزّل دليل التلفزيون مجددًا من المصادر.";
@@ -352,6 +367,7 @@
 "shareplay_start" = "بدء SharePlay";
 "shareplay_start_desc" = "يبدأ مشاهدة قناة معًا عبر SharePlay.";
 "shareplay_unavailable" = "يتطلب SharePlay قناة مباشرة لها اسمًا أو فيلمًا أو حلقة مسلسل مرقمة أو برنامجًا من الأرشيف. التسجيلات المحلية والملفات والبث إلى أجهزة أخرى غير متاحة.";
+"show_programmes" = "عرض البرامج";
 "show_stream_url" = "إظهار رابط البث";
 "shuffle" = "خلط عشوائي";
 "single_connection_busy" = "بث IPTV واحد في كل مرة. أوقف التشغيل أو التسجيل أو التنزيل أولًا.";
@@ -404,6 +420,7 @@
 "subtitles_set" = "الترجمة: %1$@";
 "system_subtitles" = "ترجمة النظام";
 "time" = "الوقت";
+"time_hint" = "الوقت (HH:MM)";
 "time_position" = "%1$@ من %2$@، يتبقى %3$@";
 "time_unknown" = "لا يوجد وقت بعد.";
 "to_time" = "حتى";

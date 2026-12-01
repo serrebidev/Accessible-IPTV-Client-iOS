@@ -26,6 +26,8 @@ Eylemler rotoru: başka uygulamada oynat, favori, ayrıntılar, rehber, kaydet v
 
 # Rehber
 
+Ana ekrandaki Zamana göre rehber, yazdığınız tarih ve saatte neyin yayında olduğunu tüm kanallarda veya yalnızca favorilerde listeler. Bir program satırı, Şimdi yayında olduğu gibi kayıt zamanlayabilir veya hatırlatıcı ayarlayabilir.
+
 Şimdi yayında, yayındaki her şeyi listeler. Bir kanalın rehberi geri izleme işaretli geçmiş programları oynatır ve gelecektekileri planlar. Rehberde ara yaklaşan programları bulur.
 
 Henüz başlamamış bir programın işlemlerinde Hatırlat vardır: başlamadan 5 dakika önce bildirim gelir. Diğer, Hatırlatıcılar bunları listeler; iptal etmek için birini seçin.
@@ -55,6 +57,10 @@ Bir bölümde Önceki bölüm ve Sonraki bölüm düğmeleri vardır. Ayarlar’
 Altyazılar, Altyazı dosyası bir SRT veya WebVTT dosyası yükler. Altyazı zamanlaması altyazıları pozitif bir milisaniye sayısıyla geciktirir, negatif sayıyla öne alır (yalnızca yüklenen dosyalar). Sıfırla 0 yapar.
 
 # Kayıtlar
+
+Bir programın eylemleri Her gün kaydet, Her hafta kaydet ve Diziyi kaydet seçeneklerini de sunar. Her gün, aynı programı sonraki günlerde aynı saatte; her hafta aynı hafta gününde; dizi ise rehberde o kanalda aynı başlıklı her gelecek yayını kaydeder. Zaten zamanlanmış, şu anda kaydedilen veya daha önce kaydedilmiş bir yayın yeniden zamanlanmaz.
+
+Her çalma listesinin Çalma Listeleri içinde bir kayıt sınırı vardır: o hesabın aynı anda en fazla kaydı, 0 ile 64 arası. 0, sınır yok demektir. Uygulama sınırı kayıt zamanlarken ve kayıt başlarken yeniden kontrol eder.
 
 Dosyalar uygulamasında kaydedilir: iPhone’umda (veya iPad’imde), Accessible IPTV, Recordings. Süren kayıtlar en üstte listelenir; durdurmak için birini etkinleştirin.
 

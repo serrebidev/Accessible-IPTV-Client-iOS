@@ -26,6 +26,8 @@ Rotore Azioni: riproduci in un’altra app, preferito, dettagli, guida, registra
 
 # Guida
 
+Guida per orario, nella schermata principale, elenca cosa va in onda alla data e ora che digiti, su tutti i canali o solo sui preferiti. Da una riga puoi programmare una registrazione o un promemoria, come in In onda ora.
+
 In onda elenca tutto ciò che va in onda. La guida di un canale riproduce i programmi passati segnati come replay e programma quelli futuri. Cerca nella guida trova i prossimi programmi.
 
 Un programma non ancora iniziato ha Ricordamelo tra le azioni: arriva una notifica 5 minuti prima dell'inizio. Altro, Promemoria li elenca; scegline uno per annullarlo.
@@ -55,6 +57,10 @@ Un episodio ha i pulsanti Episodio precedente ed Episodio successivo. Con Riprod
 Sottotitoli, File di sottotitoli carica un file SRT o WebVTT. Sincronizzazione sottotitoli li ritarda con un numero positivo di millisecondi, o li anticipa con uno negativo (solo file caricati). Ripristina imposta 0.
 
 # Registrazioni
+
+Le azioni di un programma offrono anche Registra ogni giorno, Registra ogni settimana e Registra la serie. Ogni giorno registra lo stesso programma alla stessa ora nei giorni successivi, ogni settimana lo stesso giorno della settimana, e la serie ogni replica futura con lo stesso titolo su quel canale nella guida. Una replica già programmata, in registrazione o già registrata non viene programmata di nuovo.
+
+Ogni playlist ha un limite di registrazione in Playlist: il massimo di registrazioni di quell’account contemporaneamente, da 0 a 64. 0 = nessun limite. L’app controlla il limite quando programmi una registrazione e di nuovo quando parte.
 
 Salvate nell’app File: Sul mio iPhone (o iPad), Accessible IPTV, Recordings. Le registrazioni in corso sono elencate per prime; attivane una per fermarla.
 

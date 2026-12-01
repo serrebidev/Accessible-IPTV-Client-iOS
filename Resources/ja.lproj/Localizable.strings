@@ -88,6 +88,7 @@
 "connecting" = "接続中…";
 "continue_watching" = "続きを見る";
 "copy_playback_log" = "再生ログをコピー";
+"date_hint" = "日付 (YYYY-MM-DD)";
 "delete" = "削除";
 "delete_recording" = "録画を削除";
 "delete_recording_desc" = "確認の後、保存した録画をこのデバイスから削除します。";
@@ -109,6 +110,7 @@
 "favorite_name" = "★ %1$@";
 "favorites" = "お気に入り";
 "favorites_only_desc" = "お気に入りのチャンネルのみ。";
+"favourites_only" = "お気に入りのみ";
 "field_backup_servers" = "バックアップサーバー、1行に1つ";
 "field_epg" = "番組表 URL (任意)";
 "field_mac" = "MAC アドレス";
@@ -133,6 +135,7 @@
 "guide_and_catchup" = "番組表と見逃し";
 "guide_assigned" = "ガイドを設定: %1$@";
 "guide_auto" = "自動一致に戻しました。";
+"guide_by_time" = "時刻でガイド";
 "guide_days" = "番組表の先の日数 (1〜14)";
 "guide_failed" = "番組表の失敗: %1$@";
 "guide_for" = "番組表: %1$@";
@@ -145,9 +148,11 @@
 "importing_guide" = "番組表を読み込み中…";
 "install" = "インストール";
 "installing_update" = "インストールを確認してください。";
+"invalid_date_time" = "日付は YYYY-MM-DD、時刻は HH:MM で入力してください。";
 "keep" = "残す";
 "language" = "言語";
 "later" = "後で";
+"limit_hint" = "0 から 64。0 は上限なしです。";
 "list_categories_desc" = "ライブチャンネルのグループを一覧にします。";
 "list_favorites_desc" = "お気に入りのチャンネルと今の番組を一覧にします。";
 "list_heading" = "%1$@, %2$ld";
@@ -180,7 +185,9 @@
 "no_external_player" = "他のプレーヤーがありません。";
 "no_guide" = "番組表はまだありません。";
 "no_guide_for" = "%1$@ の番組表はありません。";
+"no_limit" = "上限なし";
 "no_matches" = "結果なし。";
+"no_more_airings" = "%1$@ の今後の放送はありません。";
 "no_next_episode" = "次のエピソードはありません";
 "no_previous" = "前のチャンネルはありません。";
 "no_previous_episode" = "前のエピソードはありません";
@@ -257,16 +264,23 @@
 "record" = "録画";
 "record_channel" = "チャンネルを録画";
 "record_channel_desc" = "ライブチャンネルの録画を今すぐ開始します。分数指定または停止まで。";
+"record_daily" = "毎日録画";
 "record_minutes_desc" = "録画する分数。省略すると停止するまで録画します。";
 "record_now" = "録画";
 "record_open_app" = "%1$@ を録画するにはアプリを開いてください。";
 "record_programme" = "番組を録画";
 "record_programme_desc" = "番組表の番組の録画を予約します。";
+"record_series" = "シリーズ録画";
 "record_title_desc" = "録画の名前。";
+"record_weekly" = "毎週録画";
 "recording_cancelled" = "取り消しました。";
 "recording_channel" = "%1$@ を録画中";
 "recording_deleted" = "%1$@ を削除しました。";
 "recording_failed" = "録画失敗: %1$@";
+"recording_limit" = "録画の上限";
+"recording_limit_for" = "%1$@ の録画の上限";
+"recording_limit_reached" = "録画の上限に達しました。";
+"recording_limit_set" = "%1$@ の録画の上限: %2$@。";
 "recording_missing" = "その録画はこのデバイスにもうありません。";
 "recording_now" = "録画中";
 "recording_parameter_desc" = "使用する録画。";
@@ -277,6 +291,7 @@
 "recording_until" = "%1$@ まで録画中";
 "recordings" = "録画";
 "recordings_heading" = "録画中 %1$ld、予約 %2$ld、保存済み %3$ld";
+"recordings_scheduled_count" = "%1$ld 件の録画を予約しました。";
 "recordings_stopped" = "停止しました。";
 "refresh_channels_desc" = "ソースからチャンネル一覧を再取得します。";
 "refresh_guide_desc" = "ソースから番組表を再取得します。";
@@ -352,6 +367,7 @@
 "shareplay_start" = "SharePlayを開始";
 "shareplay_start_desc" = "SharePlayでチャンネルの同時視聴を始めます。";
 "shareplay_unavailable" = "SharePlayには名前付きのライブチャンネル、映画、番号付きのシリーズエピソード、または見逃し番組が必要です。ローカル録画、ファイル、他のデバイスへの送信は利用できません。";
+"show_programmes" = "番組を表示";
 "show_stream_url" = "ストリーム URL を表示";
 "shuffle" = "シャッフル";
 "single_connection_busy" = "IPTVストリームは同時に1つだけです。先に再生、録画またはダウンロードを停止してください。";
@@ -404,6 +420,7 @@
 "subtitles_set" = "字幕: %1$@";
 "system_subtitles" = "システム字幕";
 "time" = "時間";
+"time_hint" = "時刻 (HH:MM)";
 "time_position" = "%2$@ 中 %1$@、残り %3$@";
 "time_unknown" = "時間はまだありません。";
 "to_time" = "終了";

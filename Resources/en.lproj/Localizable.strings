@@ -88,6 +88,7 @@
 "connecting" = "Connecting…";
 "continue_watching" = "Continue watching";
 "copy_playback_log" = "Copy playback log";
+"date_hint" = "Date (YYYY-MM-DD)";
 "delete" = "Delete";
 "delete_recording" = "Delete recording";
 "delete_recording_desc" = "Deletes a saved recording from this device, after asking.";
@@ -109,6 +110,7 @@
 "favorite_name" = "★ %1$@";
 "favorites" = "Favourites";
 "favorites_only_desc" = "Only favourite channels.";
+"favourites_only" = "Favourites only";
 "field_backup_servers" = "Backup servers, one per line";
 "field_epg" = "Guide URL (optional)";
 "field_mac" = "MAC address";
@@ -133,6 +135,7 @@
 "guide_and_catchup" = "Guide and catch-up";
 "guide_assigned" = "Guide set: %1$@";
 "guide_auto" = "Automatic matching restored.";
+"guide_by_time" = "Guide by time";
 "guide_days" = "Guide days ahead (1 to 14)";
 "guide_failed" = "Guide failed: %1$@";
 "guide_for" = "Guide: %1$@";
@@ -145,9 +148,11 @@
 "importing_guide" = "Loading guide…";
 "install" = "Install";
 "installing_update" = "Confirm the install.";
+"invalid_date_time" = "Enter a date as YYYY-MM-DD and a time as HH:MM.";
 "keep" = "Keep";
 "language" = "Language";
 "later" = "Later";
+"limit_hint" = "0 to 64. 0 is no limit.";
 "list_categories_desc" = "Lists the groups the live channels are sorted into.";
 "list_favorites_desc" = "Lists favourite channels and what is on each now.";
 "list_heading" = "%1$@, %2$ld";
@@ -180,7 +185,9 @@
 "no_external_player" = "No other player installed.";
 "no_guide" = "No guide yet.";
 "no_guide_for" = "No guide for %1$@.";
+"no_limit" = "No limit";
 "no_matches" = "No results.";
+"no_more_airings" = "No more airings of %1$@ to schedule.";
 "no_next_episode" = "No next episode";
 "no_previous" = "No previous channel.";
 "no_previous_episode" = "No previous episode";
@@ -257,16 +264,23 @@
 "record" = "Record";
 "record_channel" = "Record channel";
 "record_channel_desc" = "Starts recording a live channel now, for a number of minutes or until stopped.";
+"record_daily" = "Record daily";
 "record_minutes_desc" = "How long to record, in minutes. Leave out to record until stopped.";
 "record_now" = "Record";
 "record_open_app" = "Open the app to record %1$@.";
 "record_programme" = "Record programme";
 "record_programme_desc" = "Schedules a recording of a programme from the guide.";
+"record_series" = "Record series";
 "record_title_desc" = "A name for the recording.";
+"record_weekly" = "Record weekly";
 "recording_cancelled" = "Cancelled.";
 "recording_channel" = "Recording %1$@";
 "recording_deleted" = "Deleted %1$@.";
 "recording_failed" = "Recording failed: %1$@";
+"recording_limit" = "Recording limit";
+"recording_limit_for" = "Recording limit for %1$@";
+"recording_limit_reached" = "Recording limit reached.";
+"recording_limit_set" = "Recording limit for %1$@: %2$@.";
 "recording_missing" = "That recording is no longer on this device.";
 "recording_now" = "Recording now";
 "recording_parameter_desc" = "The recording to use.";
@@ -277,6 +291,7 @@
 "recording_until" = "Recording until %1$@";
 "recordings" = "Recordings";
 "recordings_heading" = "%1$ld in progress, %2$ld scheduled, %3$ld saved";
+"recordings_scheduled_count" = "%1$ld recordings scheduled.";
 "recordings_stopped" = "Stopped.";
 "refresh_channels_desc" = "Downloads the channel lists again from the sources.";
 "refresh_guide_desc" = "Downloads the TV guide again from the sources.";
@@ -352,6 +367,7 @@
 "shareplay_start" = "Start SharePlay";
 "shareplay_start_desc" = "Starts watching a channel together with SharePlay.";
 "shareplay_unavailable" = "SharePlay needs a named live channel, movie, numbered series episode or catch-up programme. Local recordings, files and sending to another device are unavailable.";
+"show_programmes" = "Show programmes";
 "show_stream_url" = "Show stream URL";
 "shuffle" = "Shuffle";
 "single_connection_busy" = "One IPTV stream at a time. Stop playback, recording or downloading first.";
@@ -404,6 +420,7 @@
 "subtitles_set" = "Subtitles: %1$@";
 "system_subtitles" = "System subtitles";
 "time" = "Time";
+"time_hint" = "Time (HH:MM)";
 "time_position" = "%1$@ of %2$@, %3$@ left";
 "time_unknown" = "No time yet.";
 "to_time" = "Until";

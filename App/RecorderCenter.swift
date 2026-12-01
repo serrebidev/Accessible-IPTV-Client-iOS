@@ -71,10 +71,27 @@ final class RecorderCenter: ObservableObject {
 		updateKeepAlive()
 	}
 
-	/// Schedules [start, end] widened by the padding in Settings.
-	func schedule(_ ch: Channel, title: String, start: Int64, end: Int64) {
+	/// Recordings of one account (source) running now, for the connection limit.
+	func runningFor(_ sourceId: String) -> Int {
+		active.values.count { !$0.channelKey.isEmpty && RecordingLimits.sourceOf($0.channelKey) == sourceId }
+	}
+
+	/**
+	 * Schedules [start, end] widened by the padding in Settings. False when the account's
+	 * recording connection limit would be passed at any point of the window, counting
+	 * scheduled and running recordings of the same account.
+	 */
+	@discardableResult
+	func schedule(_ ch: Channel, title: String, start: Int64, end: Int64) -> Bool {
 		let s = Recording.padded(id: Int(nowMs() % Int64(Int32.max)), channel: ch, title: title, start: start, end: end,
 			preMinutes: prefs.prePadMinutes, postMinutes: prefs.postPadMinutes)
+		if scheduled.contains(where: { $0.channelKey == s.channelKey && $0.start == s.start && $0.end == s.end }) { return true }
+		let limit = prefs.recordingLimit(ch.sourceId)
+		if limit > 0 {
+			let windows: [(Int64, Int64)] = scheduled.filter { RecordingLimits.sourceOf($0.channelKey) == ch.sourceId }.map { ($0.start, $0.end) } +
+				active.values.filter { !$0.channelKey.isEmpty && RecordingLimits.sourceOf($0.channelKey) == ch.sourceId }.map { ($0.started, $0.end > 0 ? $0.end : Int64.max) }
+			if !RecordingLimits.allowed(limit, windows, start: s.start, end: s.end) { return false }
+		}
 		scheduled.append(s)
 		#if os(iOS)
 		Donations.recordScheduled(Programme(channelKey: ch.key, start: start, stop: end, title: title, channelName: ch.name), ch)
@@ -84,6 +101,7 @@ final class RecorderCenter: ObservableObject {
 		// If the app is not running at the start time, this says so instead of silently not recording.
 		Notify.at(s.start, id: "sched-\(s.id)", L("record_open_app", s.title.isEmpty ? s.name : s.title))
 		tick()
+		return true
 	}
 
 	func cancel(_ id: Int) {
@@ -110,15 +128,23 @@ final class RecorderCenter: ObservableObject {
 				Notify.now(L("recording_failed", s.name))
 				return
 			}
-			start(ch, title: s.title, endMs: s.end)
+			if !start(ch, title: s.title, endMs: s.end, progStart: s.start) { Notify.now(L("recording_failed", s.name)) }
 		}
 	}
 
 	// MARK: running
 
-	/// Starts recording now. [endMs] 0 = until stopped.
-	func start(_ ch: Channel, title: String, endMs: Int64 = 0) {
-		run(key: ch.key, channel: ch, url: ch.url, name: ch.name, title: title, end: endMs, expect: 0)
+	/**
+	 * Starts recording now. [endMs] 0 = until stopped. False when the account's recording
+	 * limit is already reached: the limit is checked again at start time, as on Android.
+	 * Recording the channel already recording adds no connection.
+	 */
+	@discardableResult
+	func start(_ ch: Channel, title: String, endMs: Int64 = 0, progStart: Int64 = 0) -> Bool {
+		let limit = prefs.recordingLimit(ch.sourceId)
+		if !isRecording(ch.key) && !RecordingLimits.allowedNow(limit, running: runningFor(ch.sourceId)) { return false }
+		run(key: ch.key, channel: ch, url: ch.url, name: ch.name, title: title, end: endMs, expect: 0, progStart: progStart)
+		return true
 	}
 
 	/// Saves a catch-up programme, movie or episode to a file.
@@ -131,7 +157,7 @@ final class RecorderCenter: ObservableObject {
 
 	func stopAll() { tasks.values.forEach { $0.cancel() } }
 
-	private func run(key: String, channel: Channel?, url: String, name: String, title: String, end: Int64, expect: Int64) {
+	private func run(key: String, channel: Channel?, url: String, name: String, title: String, end: Int64, expect: Int64, progStart: Int64 = 0) {
 		guard tasks[key] == nil else { return }
 		let label = [name, title].filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }.joined(separator: " - ")
 		active[key] = Active(key: key, label: label, channelKey: channel == nil ? "" : key, started: nowMs(), end: end)
@@ -153,7 +179,7 @@ final class RecorderCenter: ObservableObject {
 			}
 			updateKeepAlive()
 			Notify.ask()
-			let msg = await Self.record(lib: lib, channel: channel, url: url, label: label, end: end, expect: expect, live: channel != nil)
+			let msg = await Self.record(lib: lib, channel: channel, url: url, label: label, title: title, end: end, expect: expect, live: channel != nil, progStart: progStart)
 			MediaConnection.shared.release(connectionID)
 			active[key] = nil
 			tasks[key] = nil
@@ -163,7 +189,7 @@ final class RecorderCenter: ObservableObject {
 	}
 
 	/// Writes the stream to a file; returns the line to show when it is over.
-	private nonisolated static func record(lib: Library?, channel: Channel?, url: String, label: String, end: Int64, expect: Int64, live: Bool) async -> String {
+	private nonisolated static func record(lib: Library?, channel: Channel?, url: String, label: String, title: String, end: Int64, expect: Int64, live: Bool, progStart: Int64 = 0) async -> String {
 		var real = url
 		if let ch = channel, ch.needsResolve {
 			guard let r = try? await lib?.resolveUrl(ch) else { return L("recording_failed", label) }
@@ -203,6 +229,11 @@ final class RecorderCenter: ObservableObject {
 			try? await Task.sleep(nanoseconds: 3_000_000_000)
 		}
 		if !ok { try? fm.removeItem(at: file) }
+		// A saved recording is remembered, so a series rule never schedules this airing again.
+		if ok, live, let ch = channel {
+			let startedAt = progStart > 0 ? progStart : nowMs()
+			Recording.noteRecorded(channelKey: ch.key, title: title, start: startedAt, end: end > startedAt ? end : startedAt + 1)
+		}
 		return !ok ? L("recording_failed", label) : early ? L("download_ended_early", label) : L("recording_saved", label)
 	}
 

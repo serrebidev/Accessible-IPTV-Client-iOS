@@ -10,6 +10,8 @@ struct SourcesView: View {
 	@State private var status = ""
 	@State private var editing: Editing?
 	@State private var deleting: Source?
+	@State private var limitSource: Source?
+	@State private var limitText = ""
 	@State private var picking = false
 	/// After a confirmation closes, VoiceOver goes back to the list heading.
 	@AccessibilityFocusState private var headingFocus: Bool
@@ -40,6 +42,7 @@ struct SourcesView: View {
 				Button { editing = Editing(existing: s, type: s.type) } label: { RowLabel(line1: s.name, line2: kind) }
 					.row("\(s.name), \(kind)", actions: [
 						RowAction(L("edit")) { editing = Editing(existing: s, type: s.type) },
+						RowAction(L("recording_limit")) { limitText = String(model.prefs.recordingLimit(s.id)); limitSource = s },
 						RowAction(L("delete")) { deleting = s },
 					])
 			}
@@ -51,6 +54,7 @@ struct SourcesView: View {
 		.sheet(item: $editing) { e in SourceEditor(existing: e.existing, type: e.type) { save($0) } }
 		.alert(L("delete"), isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }), presenting: deleting) { s in
 			Button(L("delete"), role: .destructive) {
+				model.prefs.setRecordingLimit(s.id, 0)
 				model.prefs.sources = model.prefs.sources.filter { $0.id != s.id }
 				model.library.forgetCache(s)
 				model.sourcesChanged = true
@@ -64,6 +68,25 @@ struct SourcesView: View {
 			Button(L("cancel"), role: .cancel) { headingFocus = true }
 		} message: { s in
 			Text(L("delete_source_q", s.name))
+		}
+		// Recording connection limit for one account: a number 0 to 64, 0 = no limit.
+		.alert(L("recording_limit"), isPresented: Binding(get: { limitSource != nil }, set: { if !$0 { limitSource = nil } }), presenting: limitSource) { s in
+			TextField(L("limit_hint"), text: $limitText)
+				#if os(iOS)
+				.keyboardType(.numberPad)
+				#endif
+			Button(L("save")) {
+				headingFocus = true
+				if let v = Int(limitText.trimmingCharacters(in: .whitespaces)), RecordingLimits.valid(v) {
+					model.prefs.setRecordingLimit(s.id, v)
+					say(L("recording_limit_set", s.name, v == 0 ? L("no_limit") : String(v)))
+				} else {
+					say(L("limit_hint"))
+				}
+			}
+			Button(L("cancel"), role: .cancel) { headingFocus = true }
+		} message: { s in
+			Text(L("recording_limit_for", s.name))
 		}
 		#if !os(tvOS)
 		.fileImporter(isPresented: $picking, allowedContentTypes: [.m3uPlaylist, .plainText, .data]) { result in

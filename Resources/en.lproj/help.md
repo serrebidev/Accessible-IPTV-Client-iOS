@@ -26,6 +26,8 @@ Actions rotor: play in another app, favourite, details, guide, record or stop re
 
 # Guide
 
+Guide by time, on the main screen, lists what is on at a date and time you type, across all channels or favourites only. A programme row there can schedule a recording or set a reminder, like On now.
+
 On now lists everything airing. A channel's guide plays past programmes marked catch-up, and schedules future ones. Guide search finds upcoming programmes.
 
 A programme that has not started has Remind me in its actions: a notification comes 5 minutes before it starts. More, Reminders lists them; pick one to cancel it.
@@ -55,6 +57,10 @@ An episode has Previous episode and Next episode buttons. With Play the next epi
 Subtitles, Subtitle file loads an SRT or WebVTT file. Subtitle timing moves subtitles later with a positive number of milliseconds, or earlier with a negative one (loaded files only). Reset sets 0.
 
 # Recordings
+
+A programme’s actions also offer Record Daily, Record Weekly and Record Series. Daily records the same programme at the same time on later days, Weekly on the same weekday, and Series records every future airing of the same title on that channel found in the guide. An airing already scheduled, recording now, or recorded before is not scheduled again.
+
+Each playlist has a recording limit in Playlists: the most recordings of that account at once, from 0 to 64. 0 is no limit. The app checks the limit when you schedule a recording and again when a recording starts.
 
 Saved in the Files app: On My iPhone (or iPad), Accessible IPTV, Recordings. Recordings in progress are listed first; activate one to stop it.
 

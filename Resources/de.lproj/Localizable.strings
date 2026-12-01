@@ -88,6 +88,7 @@
 "connecting" = "Verbinde…";
 "continue_watching" = "Weiter schauen";
 "copy_playback_log" = "Wiedergabeprotokoll kopieren";
+"date_hint" = "Datum (JJJJ-MM-TT)";
 "delete" = "Löschen";
 "delete_recording" = "Aufnahme löschen";
 "delete_recording_desc" = "Löscht nach Rückfrage eine gespeicherte Aufnahme von diesem Gerät.";
@@ -109,6 +110,7 @@
 "favorite_name" = "★ %1$@";
 "favorites" = "Favoriten";
 "favorites_only_desc" = "Nur Favoriten.";
+"favourites_only" = "Nur Favoriten";
 "field_backup_servers" = "Backup-Server, einer pro Zeile";
 "field_epg" = "Programm-URL (optional)";
 "field_mac" = "MAC-Adresse";
@@ -133,6 +135,7 @@
 "guide_and_catchup" = "Programm und Mediathek";
 "guide_assigned" = "Programmführer gesetzt: %1$@";
 "guide_auto" = "Automatische Zuordnung wiederhergestellt.";
+"guide_by_time" = "Programmführer nach Zeit";
 "guide_days" = "Programmtage im Voraus (1 bis 14)";
 "guide_failed" = "Programmfehler: %1$@";
 "guide_for" = "Programm: %1$@";
@@ -145,9 +148,11 @@
 "importing_guide" = "Programm wird geladen…";
 "install" = "Installieren";
 "installing_update" = "Installation bestätigen.";
+"invalid_date_time" = "Datum als JJJJ-MM-TT und Uhrzeit als HH:MM eingeben.";
 "keep" = "Behalten";
 "language" = "Sprache";
 "later" = "Später";
+"limit_hint" = "0 bis 64. 0 ist kein Limit.";
 "list_categories_desc" = "Nennt die Gruppen der Live-Sender.";
 "list_favorites_desc" = "Nennt die Lieblingssender und was gerade auf ihnen läuft.";
 "list_heading" = "%1$@, %2$ld";
@@ -180,7 +185,9 @@
 "no_external_player" = "Kein anderer Player installiert.";
 "no_guide" = "Noch kein Programm.";
 "no_guide_for" = "Kein Programm für %1$@.";
+"no_limit" = "Kein Limit";
 "no_matches" = "Keine Treffer.";
+"no_more_airings" = "Keine weiteren Ausstrahlungen von %1$@ zu planen.";
 "no_next_episode" = "Keine nächste Folge";
 "no_previous" = "Kein vorheriger Sender.";
 "no_previous_episode" = "Keine vorherige Folge";
@@ -257,16 +264,23 @@
 "record" = "Aufnehmen";
 "record_channel" = "Sender aufnehmen";
 "record_channel_desc" = "Nimmt einen Live-Sender sofort auf, für einige Minuten oder bis zum Stopp.";
+"record_daily" = "Täglich aufnehmen";
 "record_minutes_desc" = "Aufnahmedauer in Minuten. Weglassen für Aufnahme bis zum Stopp.";
 "record_now" = "Aufnehmen";
 "record_open_app" = "App öffnen, um %1$@ aufzunehmen.";
 "record_programme" = "Sendung aufnehmen";
 "record_programme_desc" = "Plant die Aufnahme einer Sendung aus dem Programm.";
+"record_series" = "Serie aufnehmen";
 "record_title_desc" = "Ein Name für die Aufnahme.";
+"record_weekly" = "Wöchentlich aufnehmen";
 "recording_cancelled" = "Abgebrochen.";
 "recording_channel" = "Nehme %1$@ auf";
 "recording_deleted" = "%1$@ gelöscht.";
 "recording_failed" = "Aufnahme fehlgeschlagen: %1$@";
+"recording_limit" = "Aufnahmelimit";
+"recording_limit_for" = "Aufnahmelimit für %1$@";
+"recording_limit_reached" = "Aufnahmelimit erreicht.";
+"recording_limit_set" = "Aufnahmelimit für %1$@: %2$@.";
 "recording_missing" = "Diese Aufnahme ist nicht mehr auf dem Gerät.";
 "recording_now" = "Nimmt gerade auf";
 "recording_parameter_desc" = "Die gewünschte Aufnahme.";
@@ -277,6 +291,7 @@
 "recording_until" = "Nimmt auf bis %1$@";
 "recordings" = "Aufnahmen";
 "recordings_heading" = "%1$ld laufend, %2$ld geplant, %3$ld gespeichert";
+"recordings_scheduled_count" = "%1$ld Aufnahmen geplant.";
 "recordings_stopped" = "Gestoppt.";
 "refresh_channels_desc" = "Lädt die Senderlisten neu aus den Quellen.";
 "refresh_guide_desc" = "Lädt das Fernsehprogramm neu aus den Quellen.";
@@ -352,6 +367,7 @@
 "shareplay_start" = "SharePlay starten";
 "shareplay_start_desc" = "Startet gemeinsames Fernsehen mit SharePlay.";
 "shareplay_unavailable" = "SharePlay benötigt einen benannten Live-Sender, Film, eine nummerierte Serienfolge oder eine nachträglich abrufbare Sendung. Lokale Aufnahmen, Dateien und das Senden an ein anderes Gerät sind nicht verfügbar.";
+"show_programmes" = "Programme anzeigen";
 "show_stream_url" = "Stream-URL anzeigen";
 "shuffle" = "Zufällig";
 "single_connection_busy" = "Nur ein IPTV-Stream gleichzeitig. Zuerst Wiedergabe, Aufnahme oder Download stoppen.";
@@ -404,6 +420,7 @@
 "subtitles_set" = "Untertitel: %1$@";
 "system_subtitles" = "Systemuntertitel";
 "time" = "Zeit";
+"time_hint" = "Uhrzeit (HH:MM)";
 "time_position" = "%1$@ von %2$@, noch %3$@";
 "time_unknown" = "Noch keine Zeit.";
 "to_time" = "Bis";

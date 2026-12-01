@@ -26,6 +26,8 @@ Aktionen-Rotor: in anderer App abspielen, Favorit, Details, Programm, aufnehmen 
 
 # Programm
 
+Programmführer nach Zeit auf dem Hauptbildschirm listet, was zu einem eingegebenen Datum und einer Uhrzeit läuft, über alle Kanäle oder nur Favoriten. Eine Programmzeile kann dort wie bei „Jetzt läuft“ eine Aufnahme planen oder eine Erinnerung setzen.
+
 Jetzt listet alles, was gerade läuft. Das Programm eines Senders spielt vergangene Sendungen mit Mediathek ab und plant kommende. Programmsuche findet kommende Sendungen.
 
 Eine Sendung, die noch nicht begonnen hat, hat Erinnern in ihren Aktionen: 5 Minuten vor Beginn kommt eine Benachrichtigung. Mehr, Erinnerungen listet sie auf; wähle eine aus, um sie zu löschen.
@@ -55,6 +57,10 @@ Eine Folge hat die Schaltflächen Vorherige Folge und Nächste Folge. Ist in den
 Untertitel, Untertiteldatei lädt eine SRT- oder WebVTT-Datei. Untertitel-Timing verschiebt Untertitel mit einer positiven Zahl von Millisekunden nach hinten, mit einer negativen nach vorn (nur geladene Dateien). Zurücksetzen setzt 0.
 
 # Aufnahmen
+
+Die Aktionen eines Programms bieten auch Täglich aufnehmen, Wöchentlich aufnehmen und Serie aufnehmen. Täglich nimmt dieselbe Sendung zur selben Zeit an späteren Tagen auf, Wöchentlich am selben Wochentag, und Serie jede künftige Ausstrahlung desselben Titels auf diesem Kanal im Führer. Eine Ausstrahlung, die schon geplant ist, gerade läuft oder schon aufgenommen wurde, wird nicht erneut geplant.
+
+Jede Playlist hat unter Playlists ein Aufnahmelimit: die meisten gleichzeitigen Aufnahmen dieses Kontos, 0 bis 64. 0 ist kein Limit. Die App prüft das Limit beim Planen einer Aufnahme und noch einmal beim Start.
 
 Gespeichert in der Dateien-App: Auf meinem iPhone (oder iPad), Accessible IPTV, Recordings. Laufende Aufnahmen stehen oben; aktivieren stoppt sie.
 

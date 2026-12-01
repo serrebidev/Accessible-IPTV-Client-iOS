@@ -88,6 +88,7 @@
 "connecting" = "जुड़ रहा है…";
 "continue_watching" = "देखना जारी रखें";
 "copy_playback_log" = "प्लेबैक लॉग कॉपी करें";
+"date_hint" = "तारीख (YYYY-MM-DD)";
 "delete" = "हटाएँ";
 "delete_recording" = "रिकॉर्डिंग हटाएं";
 "delete_recording_desc" = "पूछने के बाद इस डिवाइस से सहेजी गई रिकॉर्डिंग हटाता है।";
@@ -109,6 +110,7 @@
 "favorite_name" = "★ %1$@";
 "favorites" = "पसंदीदा";
 "favorites_only_desc" = "केवल पसंदीदा चैनल।";
+"favourites_only" = "केवल पसंदीदा";
 "field_backup_servers" = "बैकअप सर्वर, प्रत्येक पंक्ति में एक";
 "field_epg" = "गाइड URL (वैकल्पिक)";
 "field_mac" = "MAC पता";
@@ -133,6 +135,7 @@
 "guide_and_catchup" = "गाइड और कैच-अप";
 "guide_assigned" = "गाइड सेट: %1$@";
 "guide_auto" = "स्वचालित मिलान बहाल किया गया।";
+"guide_by_time" = "समय के अनुसार गाइड";
 "guide_days" = "आगे के गाइड दिन (1 से 14)";
 "guide_failed" = "गाइड विफल: %1$@";
 "guide_for" = "गाइड: %1$@";
@@ -145,9 +148,11 @@
 "importing_guide" = "गाइड लोड हो रही है…";
 "install" = "इंस्टॉल करें";
 "installing_update" = "इंस्टॉल की पुष्टि करें।";
+"invalid_date_time" = "तारीख YYYY-MM-DD और समय HH:MM के रूप में लिखें.";
 "keep" = "रखें";
 "language" = "भाषा";
 "later" = "बाद में";
+"limit_hint" = "0 से 64. 0 का अर्थ है कोई सीमा नहीं.";
 "list_categories_desc" = "लाइव चैनलों के समूह बताता है।";
 "list_favorites_desc" = "पसंदीदा चैनल और उन पर अभी चल रहे कार्यक्रम बताता है।";
 "list_heading" = "%1$@, %2$ld";
@@ -180,7 +185,9 @@
 "no_external_player" = "कोई दूसरा प्लेयर इंस्टॉल नहीं है।";
 "no_guide" = "अभी गाइड नहीं है।";
 "no_guide_for" = "%1$@ के लिए गाइड नहीं।";
+"no_limit" = "कोई सीमा नहीं";
 "no_matches" = "कोई परिणाम नहीं।";
+"no_more_airings" = "%1$@ का कोई और प्रसारण शेड्यूल करने के लिए नहीं है.";
 "no_next_episode" = "कोई अगला एपिसोड नहीं";
 "no_previous" = "कोई पिछला चैनल नहीं।";
 "no_previous_episode" = "कोई पिछला एपिसोड नहीं";
@@ -257,16 +264,23 @@
 "record" = "रिकॉर्ड";
 "record_channel" = "चैनल रिकॉर्ड करें";
 "record_channel_desc" = "लाइव चैनल अभी रिकॉर्ड करना शुरू करता है, कुछ मिनट या रोकने तक।";
+"record_daily" = "रोज़ रिकॉर्ड करें";
 "record_minutes_desc" = "मिनटों में अवधि। रोकने तक रिकॉर्ड करने के लिए खाली छोड़ें।";
 "record_now" = "रिकॉर्ड करें";
 "record_open_app" = "%1$@ रिकॉर्ड करने के लिए ऐप खोलें।";
 "record_programme" = "कार्यक्रम रिकॉर्ड करें";
 "record_programme_desc" = "गाइड से किसी कार्यक्रम की रिकॉर्डिंग शेड्यूल करता है।";
+"record_series" = "शृंखला रिकॉर्ड करें";
 "record_title_desc" = "रिकॉर्डिंग का नाम।";
+"record_weekly" = "हर सप्ताह रिकॉर्ड करें";
 "recording_cancelled" = "रद्द हुई।";
 "recording_channel" = "रिकॉर्ड हो रहा है: %1$@";
 "recording_deleted" = "%1$@ हटाया गया।";
 "recording_failed" = "रिकॉर्डिंग विफल: %1$@";
+"recording_limit" = "रिकॉर्डिंग सीमा";
+"recording_limit_for" = "%1$@ के लिए रिकॉर्डिंग सीमा";
+"recording_limit_reached" = "रिकॉर्डिंग सीमा पूरी हो गई.";
+"recording_limit_set" = "%1$@ के लिए रिकॉर्डिंग सीमा: %2$@.";
 "recording_missing" = "वह रिकॉर्डिंग अब इस डिवाइस पर नहीं है।";
 "recording_now" = "अभी रिकॉर्ड हो रहा है";
 "recording_parameter_desc" = "उपयोग की जाने वाली रिकॉर्डिंग।";
@@ -277,6 +291,7 @@
 "recording_until" = "%1$@ तक रिकॉर्ड हो रहा है";
 "recordings" = "रिकॉर्डिंग";
 "recordings_heading" = "%1$ld चल रही, %2$ld शेड्यूल, %3$ld सहेजी गईं";
+"recordings_scheduled_count" = "%1$ld रिकॉर्डिंग शेड्यूल हुईं.";
 "recordings_stopped" = "रुक गया।";
 "refresh_channels_desc" = "स्रोतों से चैनल सूचियां फिर डाउनलोड करता है।";
 "refresh_guide_desc" = "स्रोतों से टीवी गाइड फिर डाउनलोड करता है।";
@@ -352,6 +367,7 @@
 "shareplay_start" = "SharePlay शुरू करें";
 "shareplay_start_desc" = "SharePlay से साथ में चैनल देखना शुरू करता है।";
 "shareplay_unavailable" = "SharePlay के लिए नाम वाला लाइव चैनल, फ़िल्म, क्रमांकित सीरीज़ एपिसोड या कैच-अप कार्यक्रम चाहिए। स्थानीय रिकॉर्डिंग, फ़ाइलें और दूसरे डिवाइस पर भेजना उपलब्ध नहीं हैं।";
+"show_programmes" = "कार्यक्रम दिखाएं";
 "show_stream_url" = "स्ट्रीम URL दिखाएँ";
 "shuffle" = "शफ़ल";
 "single_connection_busy" = "एक बार में एक IPTV स्ट्रीम। पहले प्लेबैक, रिकॉर्डिंग या डाउनलोड रोकें।";
@@ -404,6 +420,7 @@
 "subtitles_set" = "उपशीर्षक: %1$@";
 "system_subtitles" = "सिस्टम उपशीर्षक";
 "time" = "समय";
+"time_hint" = "समय (HH:MM)";
 "time_position" = "%1$@ / %2$@, %3$@ बाकी";
 "time_unknown" = "अभी कोई समय नहीं है।";
 "to_time" = "तक";

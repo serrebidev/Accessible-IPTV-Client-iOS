@@ -88,6 +88,7 @@
 "connecting" = "Łączenie…";
 "continue_watching" = "Kontynuuj oglądanie";
 "copy_playback_log" = "Kopiuj dziennik odtwarzania";
+"date_hint" = "Data (RRRR-MM-DD)";
 "delete" = "Usuń";
 "delete_recording" = "Usuń nagranie";
 "delete_recording_desc" = "Po pytaniu usuwa zapisane nagranie z tego urządzenia.";
@@ -109,6 +110,7 @@
 "favorite_name" = "★ %1$@";
 "favorites" = "Ulubione";
 "favorites_only_desc" = "Tylko ulubione kanały.";
+"favourites_only" = "Tylko ulubione";
 "field_backup_servers" = "Serwery zapasowe, jeden na linię";
 "field_epg" = "URL programu (opcjonalny)";
 "field_mac" = "Adres MAC";
@@ -133,6 +135,7 @@
 "guide_and_catchup" = "Program i archiwum";
 "guide_assigned" = "Ustawiono przewodnik: %1$@";
 "guide_auto" = "Przywrócono automatyczne dopasowanie.";
+"guide_by_time" = "Przewodnik po czasie";
 "guide_days" = "Dni programu do przodu (1–14)";
 "guide_failed" = "Błąd programu: %1$@";
 "guide_for" = "Program: %1$@";
@@ -145,9 +148,11 @@
 "importing_guide" = "Wczytywanie programu…";
 "install" = "Zainstaluj";
 "installing_update" = "Potwierdź instalację.";
+"invalid_date_time" = "Wpisz datę jako RRRR-MM-DD i godzinę jako HH:MM.";
 "keep" = "Zostaw";
 "language" = "Język";
 "later" = "Później";
+"limit_hint" = "Od 0 do 64. 0 to brak limitu.";
 "list_categories_desc" = "Wymienia grupy kanałów na żywo.";
 "list_favorites_desc" = "Wymienia ulubione kanały i to, co teraz na nich jest.";
 "list_heading" = "%1$@, %2$ld";
@@ -180,7 +185,9 @@
 "no_external_player" = "Brak innego odtwarzacza.";
 "no_guide" = "Jeszcze brak programu.";
 "no_guide_for" = "Brak programu dla %1$@.";
+"no_limit" = "Bez limitu";
 "no_matches" = "Brak wyników.";
+"no_more_airings" = "Brak kolejnych emisji %1$@ do zaplanowania.";
 "no_next_episode" = "Brak następnego odcinka";
 "no_previous" = "Brak poprzedniego kanału.";
 "no_previous_episode" = "Brak poprzedniego odcinka";
@@ -257,16 +264,23 @@
 "record" = "Nagraj";
 "record_channel" = "Nagraj kanał";
 "record_channel_desc" = "Zaczyna nagrywać kanał teraz, przez podany czas lub do zatrzymania.";
+"record_daily" = "Nagrywaj codziennie";
 "record_minutes_desc" = "Czas nagrywania w minutach. Pomiń, aby nagrywać do zatrzymania.";
 "record_now" = "Nagraj";
 "record_open_app" = "Otwórz aplikację, aby nagrać %1$@.";
 "record_programme" = "Nagraj program";
 "record_programme_desc" = "Planuje nagranie programu z przewodnika.";
+"record_series" = "Nagrywaj serial";
 "record_title_desc" = "Nazwa nagrania.";
+"record_weekly" = "Nagrywaj co tydzień";
 "recording_cancelled" = "Anulowano.";
 "recording_channel" = "Nagrywanie: %1$@";
 "recording_deleted" = "Usunięto %1$@.";
 "recording_failed" = "Błąd nagrywania: %1$@";
+"recording_limit" = "Limit nagrywania";
+"recording_limit_for" = "Limit nagrywania dla %1$@";
+"recording_limit_reached" = "Osiągnięto limit nagrywania.";
+"recording_limit_set" = "Limit nagrywania dla %1$@: %2$@.";
 "recording_missing" = "Tego nagrania nie ma już na urządzeniu.";
 "recording_now" = "Trwa nagrywanie";
 "recording_parameter_desc" = "Nagranie do użycia.";
@@ -277,6 +291,7 @@
 "recording_until" = "Nagrywanie do %1$@";
 "recordings" = "Nagrania";
 "recordings_heading" = "Trwa: %1$ld, zaplanowane: %2$ld, zapisane: %3$ld";
+"recordings_scheduled_count" = "Zaplanowano %1$ld nagrań.";
 "recordings_stopped" = "Zatrzymano.";
 "refresh_channels_desc" = "Ponownie pobiera listy kanałów ze źródeł.";
 "refresh_guide_desc" = "Ponownie pobiera przewodnik ze źródeł.";
@@ -352,6 +367,7 @@
 "shareplay_start" = "Rozpocznij SharePlay";
 "shareplay_start_desc" = "Rozpoczyna wspólne oglądanie kanału przez SharePlay.";
 "shareplay_unavailable" = "SharePlay wymaga nazwanego kanału na żywo, filmu, numerowanego odcinka serialu lub programu z archiwum. Lokalne nagrania, pliki i przesyłanie na inne urządzenia są niedostępne.";
+"show_programmes" = "Pokaż programy";
 "show_stream_url" = "Pokaż URL strumienia";
 "shuffle" = "Losowo";
 "single_connection_busy" = "Tylko jeden strumień IPTV naraz. Najpierw zatrzymaj odtwarzanie, nagrywanie lub pobieranie.";
@@ -404,6 +420,7 @@
 "subtitles_set" = "Napisy: %1$@";
 "system_subtitles" = "Napisy systemowe";
 "time" = "Czas";
+"time_hint" = "Godzina (HH:MM)";
 "time_position" = "%1$@ z %2$@, zostało %3$@";
 "time_unknown" = "Brak czasu.";
 "to_time" = "Do";

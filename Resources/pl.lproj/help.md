@@ -26,6 +26,8 @@ Pokrętło Czynności: odtwórz w innej aplikacji, ulubiony, szczegóły, progra
 
 # Program
 
+Przewodnik po czasie na ekranie głównym listuje, co jest emitowane w podanej dacie i godzinie, na wszystkich kanałach lub tylko ulubionych. Wiersz programu może tam zaplanować nagranie lub ustawić przypomnienie, jak w Teraz leci.
+
 Teraz pokazuje wszystko, co jest nadawane. Program kanału odtwarza minione audycje oznaczone jako archiwum i planuje przyszłe. Szukaj w programie znajduje nadchodzące audycje.
 
 Program, który jeszcze się nie zaczął, ma w akcjach Przypomnij: powiadomienie przychodzi 5 minut przed początkiem. Więcej, Przypomnienia pokazuje listę; wybierz jedno, aby je anulować.
@@ -55,6 +57,10 @@ Odcinek ma przyciski Poprzedni odcinek i Następny odcinek. Gdy w Ustawieniach w
 Napisy, Plik napisów wczytuje plik SRT lub WebVTT. Synchronizacja napisów opóźnia napisy o dodatnią liczbę milisekund albo przyspiesza o ujemną (tylko wczytane pliki). Resetuj ustawia 0.
 
 # Nagrania
+
+Akcje programu oferują też Nagrywaj codziennie, Nagrywaj co tydzień i Nagrywaj serial. Codziennie nagrywa ten sam program o tej samej porze w kolejnych dniach, co tydzień w ten sam dzień tygodnia, a serial każdą przyszłą emisję o tym samym tytule na tym kanale w przewodniku. Emisja już zaplanowana, nagrywana lub nagrana nie jest planowana ponownie.
+
+Każda lista odtwarzania ma limit nagrywania w Listach: najwięcej jednoczesnych nagrań tego konta, od 0 do 64. 0 to brak limitu. Aplikacja sprawdza limit przy planowaniu nagrania i ponownie przy jego starcie.
 
 Zapisane w aplikacji Pliki: Na moim iPhonie (lub iPadzie), Accessible IPTV, Recordings. Trwające nagrania są pierwsze na liście; aktywuj jedno, aby je zatrzymać.
 

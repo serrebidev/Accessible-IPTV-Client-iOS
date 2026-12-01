@@ -88,6 +88,7 @@
 "connecting" = "Kapcsolódás…";
 "continue_watching" = "Folytatás";
 "copy_playback_log" = "Lejátszási napló másolása";
+"date_hint" = "Dátum (ÉÉÉÉ-HH-NN)";
 "delete" = "Törlés";
 "delete_recording" = "Rögzítés törlése";
 "delete_recording_desc" = "Rákérdezés után töröl egy mentett rögzítést az eszközről.";
@@ -109,6 +110,7 @@
 "favorite_name" = "★ %1$@";
 "favorites" = "Kedvencek";
 "favorites_only_desc" = "Csak a kedvenc csatornák.";
+"favourites_only" = "Csak a kedvencek";
 "field_backup_servers" = "Tartalék szerverek, soronként egy";
 "field_epg" = "Műsorújság URL (nem kötelező)";
 "field_mac" = "MAC-cím";
@@ -133,6 +135,7 @@
 "guide_and_catchup" = "Műsorújság és visszajátszás";
 "guide_assigned" = "Műsorújság beállítva: %1$@";
 "guide_auto" = "Automatikus egyeztetés visszaállítva.";
+"guide_by_time" = "Műsorújság időpont szerint";
 "guide_days" = "Műsorújság napjai előre (1–14)";
 "guide_failed" = "Műsorújság hiba: %1$@";
 "guide_for" = "Műsorújság: %1$@";
@@ -145,9 +148,11 @@
 "importing_guide" = "Műsorújság betöltése…";
 "install" = "Telepítés";
 "installing_update" = "Erősítse meg a telepítést.";
+"invalid_date_time" = "A dátumot ÉÉÉÉ-HH-NN, az időpontot ÓÓ:PP formában adja meg.";
 "keep" = "Megtartás";
 "language" = "Nyelv";
 "later" = "Később";
+"limit_hint" = "0 és 64 között. A 0 azt jelenti, nincs korlát.";
 "list_categories_desc" = "Felsorolja az élő csatornák csoportjait.";
 "list_favorites_desc" = "Felsorolja a kedvenc csatornákat és azt, mi megy rajtuk most.";
 "list_heading" = "%1$@, %2$ld";
@@ -180,7 +185,9 @@
 "no_external_player" = "Nincs másik lejátszó telepítve.";
 "no_guide" = "Még nincs műsorújság.";
 "no_guide_for" = "Nincs műsorújság ehhez: %1$@.";
+"no_limit" = "Nincs korlát";
 "no_matches" = "Nincs találat.";
+"no_more_airings" = "Nincs több ütemezhető adás: %1$@.";
 "no_next_episode" = "Nincs következő epizód";
 "no_previous" = "Nincs előző csatorna.";
 "no_previous_episode" = "Nincs előző epizód";
@@ -257,16 +264,23 @@
 "record" = "Rögzítés";
 "record_channel" = "Csatorna rögzítése";
 "record_channel_desc" = "Azonnal elindítja egy élő csatorna rögzítését, adott percig vagy leállításig.";
+"record_daily" = "Rögzítés naponta";
 "record_minutes_desc" = "A rögzítés hossza percben. Hagyja üresen, ha leállításig tart.";
 "record_now" = "Rögzítés";
 "record_open_app" = "Nyissa meg az alkalmazást %1$@ rögzítéséhez.";
 "record_programme" = "Műsor rögzítése";
 "record_programme_desc" = "Ütemezi egy műsor rögzítését a műsorújságból.";
+"record_series" = "Sorozat rögzítése";
 "record_title_desc" = "A rögzítés neve.";
+"record_weekly" = "Rögzítés hetente";
 "recording_cancelled" = "Megszakítva.";
 "recording_channel" = "Rögzítés: %1$@";
 "recording_deleted" = "%1$@ törölve.";
 "recording_failed" = "Sikertelen rögzítés: %1$@";
+"recording_limit" = "Rögzítési korlát";
+"recording_limit_for" = "Rögzítési korlát: %1$@";
+"recording_limit_reached" = "Elérte a rögzítési korlátot.";
+"recording_limit_set" = "Rögzítési korlát: %1$@: %2$@.";
 "recording_missing" = "Ez a rögzítés már nincs az eszközön.";
 "recording_now" = "Rögzítés folyamatban";
 "recording_parameter_desc" = "A használni kívánt rögzítés.";
@@ -277,6 +291,7 @@
 "recording_until" = "Rögzítés eddig: %1$@";
 "recordings" = "Rögzítések";
 "recordings_heading" = "%1$ld folyamatban, %2$ld ütemezett, %3$ld mentett";
+"recordings_scheduled_count" = "%1$ld rögzítés ütemezve.";
 "recordings_stopped" = "Leállítva.";
 "refresh_channels_desc" = "Újra letölti a csatornalistákat a forrásokból.";
 "refresh_guide_desc" = "Újra letölti a műsorújságot a forrásokból.";
@@ -352,6 +367,7 @@
 "shareplay_start" = "SharePlay indítása";
 "shareplay_start_desc" = "SharePlay segítségével elindítja egy csatorna közös nézését.";
 "shareplay_unavailable" = "A SharePlayhez névvel rendelkező élő csatorna, film, számozott sorozatepizód vagy visszanézhető műsor szükséges. Helyi rögzítések, fájlok és a másik eszközre küldés nem használhatók.";
+"show_programmes" = "Műsorok megjelenítése";
 "show_stream_url" = "Adatfolyam URL megjelenítése";
 "shuffle" = "Véletlen";
 "single_connection_busy" = "Egyszerre egy IPTV-adatfolyam használható. Előbb állítsa le a lejátszást, a rögzítést vagy a letöltést.";
@@ -404,6 +420,7 @@
 "subtitles_set" = "Feliratok: %1$@";
 "system_subtitles" = "Rendszerfeliratok";
 "time" = "Idő";
+"time_hint" = "Időpont (ÓÓ:PP)";
 "time_position" = "%1$@ / %2$@, még %3$@";
 "time_unknown" = "Még nincs idő.";
 "to_time" = "Eddig";

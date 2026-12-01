@@ -88,6 +88,7 @@
 "connecting" = "Bağlanıyor…";
 "continue_watching" = "İzlemeye devam et";
 "copy_playback_log" = "Oynatma günlüğünü kopyala";
+"date_hint" = "Tarih (YYYY-AA-GG)";
 "delete" = "Sil";
 "delete_recording" = "Kaydı sil";
 "delete_recording_desc" = "Sorduktan sonra kayıtlı kaydı bu cihazdan siler.";
@@ -109,6 +110,7 @@
 "favorite_name" = "★ %1$@";
 "favorites" = "Favoriler";
 "favorites_only_desc" = "Yalnızca favori kanallar.";
+"favourites_only" = "Yalnızca favoriler";
 "field_backup_servers" = "Yedek sunucular, satır başına bir tane";
 "field_epg" = "Rehber URL (isteğe bağlı)";
 "field_mac" = "MAC adresi";
@@ -133,6 +135,7 @@
 "guide_and_catchup" = "Rehber ve geri izleme";
 "guide_assigned" = "Rehber ayarlandı: %1$@";
 "guide_auto" = "Otomatik eşleştirme geri yüklendi.";
+"guide_by_time" = "Zamana göre rehber";
 "guide_days" = "İleri rehber günü (1–14)";
 "guide_failed" = "Rehber hatası: %1$@";
 "guide_for" = "Rehber: %1$@";
@@ -145,9 +148,11 @@
 "importing_guide" = "Rehber yükleniyor…";
 "install" = "Yükle";
 "installing_update" = "Yüklemeyi onaylayın.";
+"invalid_date_time" = "Tarihi YYYY-AA-GG ve saati SS:DD olarak girin.";
 "keep" = "Tut";
 "language" = "Dil";
 "later" = "Sonra";
+"limit_hint" = "0 ile 64 arası. 0, sınır yok demektir.";
 "list_categories_desc" = "Canlı kanal gruplarını listeler.";
 "list_favorites_desc" = "Favori kanalları ve her birinde şu an ne olduğunu listeler.";
 "list_heading" = "%1$@, %2$ld";
@@ -180,7 +185,9 @@
 "no_external_player" = "Başka oynatıcı yüklü değil.";
 "no_guide" = "Henüz rehber yok.";
 "no_guide_for" = "%1$@ için rehber yok.";
+"no_limit" = "Sınır yok";
 "no_matches" = "Sonuç yok.";
+"no_more_airings" = "Zamanlanacak başka %1$@ yayını yok.";
 "no_next_episode" = "Sonraki bölüm yok";
 "no_previous" = "Önceki kanal yok.";
 "no_previous_episode" = "Önceki bölüm yok";
@@ -257,16 +264,23 @@
 "record" = "Kaydet";
 "record_channel" = "Kanalı kaydet";
 "record_channel_desc" = "Canlı kanalı şimdi kaydetmeye başlar, belirli dakika veya durdurulana kadar.";
+"record_daily" = "Her gün kaydet";
 "record_minutes_desc" = "Dakika olarak süre. Durdurulana kadar kaydetmek için boş bırakın.";
 "record_now" = "Kaydet";
 "record_open_app" = "%1$@ kaydı için uygulamayı açın.";
 "record_programme" = "Programı kaydet";
 "record_programme_desc" = "Rehberdeki bir programın kaydını planlar.";
+"record_series" = "Diziyi kaydet";
 "record_title_desc" = "Kayıt için bir ad.";
+"record_weekly" = "Her hafta kaydet";
 "recording_cancelled" = "İptal edildi.";
 "recording_channel" = "Kaydediliyor: %1$@";
 "recording_deleted" = "%1$@ silindi.";
 "recording_failed" = "Kayıt başarısız: %1$@";
+"recording_limit" = "Kayıt sınırı";
+"recording_limit_for" = "%1$@ için kayıt sınırı";
+"recording_limit_reached" = "Kayıt sınırına ulaşıldı.";
+"recording_limit_set" = "%1$@ için kayıt sınırı: %2$@.";
 "recording_missing" = "Bu kayıt artık bu cihazda değil.";
 "recording_now" = "Şu an kaydediliyor";
 "recording_parameter_desc" = "Kullanılacak kayıt.";
@@ -277,6 +291,7 @@
 "recording_until" = "%1$@ saatine kadar kaydediliyor";
 "recordings" = "Kayıtlar";
 "recordings_heading" = "%1$ld kaydediliyor, %2$ld planlı, %3$ld kayıtlı";
+"recordings_scheduled_count" = "%1$ld kayıt zamanlandı.";
 "recordings_stopped" = "Durduruldu.";
 "refresh_channels_desc" = "Kanal listelerini kaynaklardan yeniden indirir.";
 "refresh_guide_desc" = "TV rehberini kaynaklardan yeniden indirir.";
@@ -352,6 +367,7 @@
 "shareplay_start" = "SharePlay’i başlat";
 "shareplay_start_desc" = "SharePlay ile birlikte kanal izlemeyi başlatır.";
 "shareplay_unavailable" = "SharePlay için adı olan bir canlı kanal, film, numaralı dizi bölümü veya arşiv programı gerekir. Yerel kayıtlar, dosyalar ve başka cihaza yayınlama kullanılamaz.";
+"show_programmes" = "Programları göster";
 "show_stream_url" = "Yayın URL’sini göster";
 "shuffle" = "Karışık";
 "single_connection_busy" = "Aynı anda yalnızca bir IPTV akışı kullanılabilir. Önce oynatmayı, kaydı veya indirmeyi durdurun.";
@@ -404,6 +420,7 @@
 "subtitles_set" = "Altyazı: %1$@";
 "system_subtitles" = "Sistem altyazıları";
 "time" = "Süre";
+"time_hint" = "Saat (SS:DD)";
 "time_position" = "%2$@ içinde %1$@, kalan %3$@";
 "time_unknown" = "Henüz süre yok.";
 "to_time" = "Bitiş";

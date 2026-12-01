@@ -88,6 +88,7 @@
 "connecting" = "Connexion…";
 "continue_watching" = "Continuer à regarder";
 "copy_playback_log" = "Copier le journal de lecture";
+"date_hint" = "Date (AAAA-MM-JJ)";
 "delete" = "Supprimer";
 "delete_recording" = "Supprimer un enregistrement";
 "delete_recording_desc" = "Supprime un enregistrement de cet appareil après confirmation.";
@@ -109,6 +110,7 @@
 "favorite_name" = "★ %1$@";
 "favorites" = "Favoris";
 "favorites_only_desc" = "Chaînes favorites uniquement.";
+"favourites_only" = "Favoris seulement";
 "field_backup_servers" = "Serveurs de secours, un par ligne";
 "field_epg" = "URL du guide (facultatif)";
 "field_mac" = "Adresse MAC";
@@ -133,6 +135,7 @@
 "guide_and_catchup" = "Guide et replay";
 "guide_assigned" = "Guide défini : %1$@";
 "guide_auto" = "Correspondance automatique restaurée.";
+"guide_by_time" = "Guide par heure";
 "guide_days" = "Jours de guide (1 à 14)";
 "guide_failed" = "Échec du guide : %1$@";
 "guide_for" = "Guide : %1$@";
@@ -145,9 +148,11 @@
 "importing_guide" = "Chargement du guide…";
 "install" = "Installer";
 "installing_update" = "Confirmez l’installation.";
+"invalid_date_time" = "Entrez la date au format AAAA-MM-JJ et l’heure au format HH:MM.";
 "keep" = "Garder";
 "language" = "Langue";
 "later" = "Plus tard";
+"limit_hint" = "De 0 à 64. 0 = aucune limite.";
 "list_categories_desc" = "Liste les groupes de chaînes en direct.";
 "list_favorites_desc" = "Liste les chaînes favorites et ce qui y passe maintenant.";
 "list_heading" = "%1$@, %2$ld";
@@ -180,7 +185,9 @@
 "no_external_player" = "Aucun autre lecteur installé.";
 "no_guide" = "Pas encore de guide.";
 "no_guide_for" = "Pas de guide pour %1$@.";
+"no_limit" = "Aucune limite";
 "no_matches" = "Aucun résultat.";
+"no_more_airings" = "Plus aucune diffusion de %1$@ à programmer.";
 "no_next_episode" = "Pas d'épisode suivant";
 "no_previous" = "Pas de chaîne précédente.";
 "no_previous_episode" = "Pas d'épisode précédent";
@@ -257,16 +264,23 @@
 "record" = "Enregistrer";
 "record_channel" = "Enregistrer une chaîne";
 "record_channel_desc" = "Enregistre une chaîne maintenant, quelques minutes ou jusqu’à l’arrêt.";
+"record_daily" = "Enregistrer chaque jour";
 "record_minutes_desc" = "Durée en minutes. Laissez vide pour enregistrer jusqu’à l’arrêt.";
 "record_now" = "Enregistrer";
 "record_open_app" = "Ouvrez l’app pour enregistrer %1$@.";
 "record_programme" = "Enregistrer l'émission";
 "record_programme_desc" = "Planifie l'enregistrement d'une émission du guide.";
+"record_series" = "Enregistrer la série";
 "record_title_desc" = "Un nom pour l’enregistrement.";
+"record_weekly" = "Enregistrer chaque semaine";
 "recording_cancelled" = "Annulé.";
 "recording_channel" = "Enregistrement de %1$@";
 "recording_deleted" = "%1$@ supprimé.";
 "recording_failed" = "Échec de l’enregistrement : %1$@";
+"recording_limit" = "Limite d’enregistrement";
+"recording_limit_for" = "Limite d’enregistrement pour %1$@";
+"recording_limit_reached" = "Limite d’enregistrement atteinte.";
+"recording_limit_set" = "Limite d’enregistrement pour %1$@ : %2$@.";
 "recording_missing" = "Cet enregistrement n’est plus sur cet appareil.";
 "recording_now" = "Enregistrement en cours";
 "recording_parameter_desc" = "L’enregistrement à utiliser.";
@@ -277,6 +291,7 @@
 "recording_until" = "Enregistrement jusqu’à %1$@";
 "recordings" = "Enregistrements";
 "recordings_heading" = "%1$ld en cours, %2$ld programmés, %3$ld enregistrés";
+"recordings_scheduled_count" = "%1$ld enregistrements programmés.";
 "recordings_stopped" = "Arrêté.";
 "refresh_channels_desc" = "Télécharge à nouveau les listes de chaînes depuis les sources.";
 "refresh_guide_desc" = "Télécharge à nouveau le guide depuis les sources.";
@@ -352,6 +367,7 @@
 "shareplay_start" = "Démarrer SharePlay";
 "shareplay_start_desc" = "Lance le visionnage en groupe d’une chaîne avec SharePlay.";
 "shareplay_unavailable" = "SharePlay nécessite une chaîne en direct nommée, un film, un épisode numéroté ou une émission en rattrapage. Les enregistrements locaux, fichiers et la diffusion vers un autre appareil sont indisponibles.";
+"show_programmes" = "Afficher les programmes";
 "show_stream_url" = "Afficher l’URL du flux";
 "shuffle" = "Aléatoire";
 "single_connection_busy" = "Un seul flux IPTV à la fois. Arrêtez d’abord la lecture, l’enregistrement ou le téléchargement.";
@@ -404,6 +420,7 @@
 "subtitles_set" = "Sous-titres : %1$@";
 "system_subtitles" = "Sous-titres système";
 "time" = "Temps";
+"time_hint" = "Heure (HH:MM)";
 "time_position" = "%1$@ sur %2$@, encore %3$@";
 "time_unknown" = "Pas encore de temps.";
 "to_time" = "Jusqu’à";

@@ -26,6 +26,8 @@ Rotor de ações: reproduzir em outro app, favorito, detalhes, guia, gravar ou p
 
 # Guia
 
+Guia por horário, na tela principal, lista o que está no ar na data e hora que você digitar, em todos os canais ou somente nos favoritos. Uma linha de programa pode agendar uma gravação ou definir um lembrete, como em No ar agora.
+
 No ar lista tudo o que está passando. O guia de um canal reproduz programas passados marcados como reprise e agenda os futuros. Pesquisar no guia encontra os próximos programas.
 
 Um programa que ainda não começou tem Lembrar-me nas ações: uma notificação chega 5 minutos antes do início. Mais, Lembretes lista os lembretes; escolha um para cancelá-lo.
@@ -55,6 +57,10 @@ Um episódio tem os botões Episódio anterior e Próximo episódio. Com Reprodu
 Legendas, Arquivo de legendas carrega um arquivo SRT ou WebVTT. Sincronização das legendas atrasa as legendas com um número positivo de milissegundos, ou adianta com um negativo (só arquivos carregados). Redefinir volta a 0.
 
 # Gravações
+
+As ações de um programa também oferecem Gravar diariamente, Gravar semanalmente e Gravar a série. Diariamente grava o mesmo programa no mesmo horário nos dias seguintes, semanalmente no mesmo dia da semana, e a série grava cada exibição futura com o mesmo título naquele canal no guia. Uma exibição já agendada, em gravação ou já gravada não é agendada de novo.
+
+Cada playlist tem um limite de gravação em Playlists: o máximo de gravações daquela conta ao mesmo tempo, de 0 a 64. 0 é sem limite. O app verifica o limite ao agendar uma gravação e de novo quando ela começa.
 
 Salvas no app Arquivos: No Meu iPhone (ou iPad), Accessible IPTV, Recordings. Gravações em andamento aparecem primeiro; ative uma para pará-la.
 

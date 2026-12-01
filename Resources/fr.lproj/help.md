@@ -26,6 +26,8 @@ Rotor Actions : lire dans une autre app, favori, détails, guide, enregistrer ou
 
 # Guide
 
+Guide par heure, sur l’écran principal, liste ce qui passe à la date et à l’heure saisies, sur toutes les chaînes ou les favoris seulement. Une ligne peut y programmer un enregistrement ou un rappel, comme dans En cours.
+
 En ce moment liste tout ce qui est diffusé. Le guide d’une chaîne lit les programmes passés marqués replay et programme les suivants. Recherche dans le guide trouve les programmes à venir.
 
 Un programme qui n'a pas commencé propose Me rappeler dans ses actions : une notification arrive 5 minutes avant le début. Plus, Rappels les liste ; choisissez-en un pour l'annuler.
@@ -55,6 +57,10 @@ Un épisode a les boutons Épisode précédent et Épisode suivant. Avec Lire au
 Sous-titres, Fichier de sous-titres charge un fichier SRT ou WebVTT. Synchronisation des sous-titres les retarde avec un nombre positif de millisecondes, ou les avance avec un nombre négatif (fichiers chargés uniquement). Réinitialiser remet 0.
 
 # Enregistrements
+
+Les actions d’un programme offrent aussi Enregistrer chaque jour, Enregistrer chaque semaine et Enregistrer la série. Chaque jour enregistre le même programme à la même heure les jours suivants, chaque semaine le même jour de semaine, et la série chaque diffusion future du même titre sur cette chaîne dans le guide. Une diffusion déjà programmée, en cours d’enregistrement ou déjà enregistrée n’est pas programmée à nouveau.
+
+Chaque liste a une limite d’enregistrement dans Listes : le maximum d’enregistrements de ce compte à la fois, de 0 à 64. 0 = aucune limite. L’application vérifie la limite à la programmation et encore au démarrage de l’enregistrement.
 
 Enregistrés dans l’app Fichiers : Sur mon iPhone (ou iPad), Accessible IPTV, Recordings. Les enregistrements en cours sont listés en premier ; activez-en un pour l’arrêter.
 

@@ -26,6 +26,8 @@ Rotor de acciones: reproducir en otra app, favorito, detalles, guía, grabar o d
 
 # Guía
 
+Guía por hora, en la pantalla principal, lista lo que se emite en la fecha y hora que escribas, en todos los canales o solo en favoritos. Desde una fila puedes programar una grabación o un recordatorio, como en En emisión.
+
 Ahora muestra todo lo que se emite. La guía de un canal reproduce los programas pasados marcados como diferido y programa los futuros. Buscar en la guía encuentra los próximos programas.
 
 Un programa que aún no ha empezado tiene Recordarme en sus acciones: llega una notificación 5 minutos antes de que empiece. Más, Recordatorios los muestra; elige uno para cancelarlo.
@@ -55,6 +57,10 @@ Un episodio tiene los botones Episodio anterior y Episodio siguiente. Con Reprod
 Subtítulos, Archivo de subtítulos carga un archivo SRT o WebVTT. Sincronización de subtítulos los retrasa con un número positivo de milisegundos, o los adelanta con uno negativo (solo archivos cargados). Restablecer pone 0.
 
 # Grabaciones
+
+Las acciones de un programa también ofrecen Grabar a diario, Grabar cada semana y Grabar la serie. A diario graba el mismo programa a la misma hora en días posteriores, cada semana el mismo día de la semana, y la serie cada emisión futura con el mismo título en ese canal de la guía. Una emisión ya programada, en grabación o grabada no se programa otra vez.
+
+Cada lista tiene un límite de grabación en Listas: el máximo de grabaciones de esa cuenta a la vez, de 0 a 64. 0 es sin límite. La app comprueba el límite al programar una grabación y otra vez cuando empieza.
 
 Se guardan en la app Archivos: En mi iPhone (o iPad), Accessible IPTV, Recordings. Las grabaciones en curso salen primero; activa una para detenerla.
 

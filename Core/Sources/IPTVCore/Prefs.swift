@@ -61,6 +61,23 @@ public final class Prefs {
 	public var lastPlaylistRefresh: Int64 { get { long("lastPlaylistRefresh") } set { d.set(NSNumber(value: newValue), forKey: "lastPlaylistRefresh") } }
 	public var lastGroup: String { get { str("lastGroup") } set { d.set(newValue, forKey: "lastGroup") } }
 
+	/// Recording connection limit per source (account): source id -> 0 (no limit) to 64.
+	/// JSON shape matches the Android app, so settings exports move between them.
+	public var recordingLimits: [String: Int] {
+		get { ((try? JSONDecoder().decode([String: Int].self, from: Data(str("recordingLimits", "{}").utf8))) ?? [:]).filter { RecordingLimits.valid($0.value) } }
+		set { d.set(String(decoding: (try? JSONEncoder().encode(newValue)) ?? Data("{}".utf8), as: UTF8.self), forKey: "recordingLimits") }
+	}
+
+	/// The recording connection limit for one source; 0 (no limit) when unset.
+	public func recordingLimit(_ sourceId: String) -> Int { recordingLimits[sourceId] ?? 0 }
+
+	public func setRecordingLimit(_ sourceId: String, _ limit: Int) {
+		guard RecordingLimits.valid(limit) else { return }
+		var all = recordingLimits
+		if limit == 0 { all.removeValue(forKey: sourceId) } else { all[sourceId] = limit }
+		recordingLimits = all
+	}
+
 	/// Minutes a scheduled recording starts early and runs late (desktop: 0 and 2).
 	public var prePadMinutes: Int { get { int("prePad", 0) } set { d.set(newValue, forKey: "prePad") } }
 	public var postPadMinutes: Int { get { int("postPad", 2) } set { d.set(newValue, forKey: "postPad") } }
@@ -146,7 +163,7 @@ public final class Prefs {
 		"showStreamUrl": "b", "bufferSeconds": "f", "maxBufferSeconds": "f", "epgDaysAhead": "i",
 		"guideFingerprint": "i", "lastUpdateCheck": "l", "lastEpgImport": "l", "lastPlaylistRefresh": "l", "lastGroup": "s",
 		"prePad": "i", "postPad": "i", "announceLevel": "i", "subtitlesEnabled": "b", "speakSubtitles": "b", "recent": "s", "channelTracks": "s",
-		"autoNextEpisode": "b", "resumePositions": "s", "epgChannelOverrides": "s",
+		"autoNextEpisode": "b", "resumePositions": "s", "epgChannelOverrides": "s", "recordingLimits": "s",
 	]
 	public static let exportApp = "AccessibleIPTV-iOS"
 	private static let importable: Set<String> = [exportApp, "AccessibleIPTV-Android"]

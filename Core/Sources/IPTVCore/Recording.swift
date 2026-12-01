@@ -28,6 +28,22 @@ public enum Recording {
 		}
 	}
 
+	/// Finished recordings (newest last, capped), so series rules skip airings already
+	/// recorded. Stored under the same key shape as the Android app's recordings prefs.
+	private static let doneKey = "recordings.done"
+
+	public static func recorded() -> [RecordedEntry] {
+		let raw = UserDefaults.standard.string(forKey: doneKey) ?? "[]"
+		return (try? JSONDecoder().decode([RecordedEntry].self, from: Data(raw.utf8))) ?? []
+	}
+
+	public static func noteRecorded(channelKey: String, title: String, start: Int64, end: Int64) {
+		guard !channelKey.isEmpty, end > start else { return }
+		let all = recorded() + [RecordedEntry(channelKey: channelKey, title: title, start: start, end: end)]
+		let data = (try? JSONEncoder().encode(Array(all.suffix(200)))) ?? Data("[]".utf8)
+		UserDefaults.standard.set(String(decoding: data, as: UTF8.self), forKey: doneKey)
+	}
+
 	/// [start, end] widened by the padding in Settings (desktop: 0 minutes before, 2 after).
 	public static func padded(id: Int, channel: Channel, title: String, start: Int64, end: Int64, preMinutes: Int, postMinutes: Int) -> Scheduled {
 		Scheduled(id: id, channelKey: channel.key, name: channel.name, title: title,

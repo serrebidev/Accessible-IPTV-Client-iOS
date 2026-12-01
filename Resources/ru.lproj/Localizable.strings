@@ -88,6 +88,7 @@
 "connecting" = "Подключение…";
 "continue_watching" = "Продолжить просмотр";
 "copy_playback_log" = "Копировать журнал воспроизведения";
+"date_hint" = "Дата (ГГГГ-ММ-ДД)";
 "delete" = "Удалить";
 "delete_recording" = "Удалить запись";
 "delete_recording_desc" = "Удаляет сохранённую запись с устройства после подтверждения.";
@@ -109,6 +110,7 @@
 "favorite_name" = "★ %1$@";
 "favorites" = "Избранное";
 "favorites_only_desc" = "Только избранные каналы.";
+"favourites_only" = "Только избранное";
 "field_backup_servers" = "Резервные серверы, один на строку";
 "field_epg" = "URL программы (необязательно)";
 "field_mac" = "MAC-адрес";
@@ -133,6 +135,7 @@
 "guide_and_catchup" = "Программа и архив";
 "guide_assigned" = "Телегид назначен: %1$@";
 "guide_auto" = "Автоматическое сопоставление восстановлено.";
+"guide_by_time" = "Гид по времени";
 "guide_days" = "Дней программы вперёд (1–14)";
 "guide_failed" = "Ошибка программы: %1$@";
 "guide_for" = "Программа: %1$@";
@@ -145,9 +148,11 @@
 "importing_guide" = "Загрузка программы…";
 "install" = "Установить";
 "installing_update" = "Подтвердите установку.";
+"invalid_date_time" = "Введите дату как ГГГГ-ММ-ДД и время как ЧЧ:ММ.";
 "keep" = "Оставить";
 "language" = "Язык";
 "later" = "Позже";
+"limit_hint" = "От 0 до 64. 0 — без лимита.";
 "list_categories_desc" = "Перечисляет группы каналов.";
 "list_favorites_desc" = "Перечисляет избранные каналы и что на них идёт.";
 "list_heading" = "%1$@, %2$ld";
@@ -180,7 +185,9 @@
 "no_external_player" = "Другой плеер не установлен.";
 "no_guide" = "Программы пока нет.";
 "no_guide_for" = "Нет программы для %1$@.";
+"no_limit" = "Без лимита";
 "no_matches" = "Ничего не найдено.";
+"no_more_airings" = "Больше нет показов %1$@ для планирования.";
 "no_next_episode" = "Нет следующей серии";
 "no_previous" = "Предыдущего канала нет.";
 "no_previous_episode" = "Нет предыдущей серии";
@@ -257,16 +264,23 @@
 "record" = "Запись";
 "record_channel" = "Записать канал";
 "record_channel_desc" = "Начинает запись канала сейчас, на заданное время или до остановки.";
+"record_daily" = "Записывать ежедневно";
 "record_minutes_desc" = "Длительность в минутах. Не указывайте, чтобы записывать до остановки.";
 "record_now" = "Записать";
 "record_open_app" = "Откройте приложение, чтобы записать %1$@.";
 "record_programme" = "Записать программу";
 "record_programme_desc" = "Планирует запись программы из гида.";
+"record_series" = "Записывать сериал";
 "record_title_desc" = "Название записи.";
+"record_weekly" = "Записывать еженедельно";
 "recording_cancelled" = "Отменено.";
 "recording_channel" = "Запись: %1$@";
 "recording_deleted" = "%1$@ удалён.";
 "recording_failed" = "Ошибка записи: %1$@";
+"recording_limit" = "Лимит записей";
+"recording_limit_for" = "Лимит записей для %1$@";
+"recording_limit_reached" = "Достигнут лимит записей.";
+"recording_limit_set" = "Лимит записей для %1$@: %2$@.";
 "recording_missing" = "Этой записи больше нет на устройстве.";
 "recording_now" = "Идёт запись";
 "recording_parameter_desc" = "Нужная запись.";
@@ -277,6 +291,7 @@
 "recording_until" = "Запись до %1$@";
 "recordings" = "Записи";
 "recordings_heading" = "Идёт: %1$ld, запланировано: %2$ld, сохранено: %3$ld";
+"recordings_scheduled_count" = "Запланировано записей: %1$ld.";
 "recordings_stopped" = "Остановлено.";
 "refresh_channels_desc" = "Заново загружает списки каналов из источников.";
 "refresh_guide_desc" = "Заново загружает телегид из источников.";
@@ -352,6 +367,7 @@
 "shareplay_start" = "Начать SharePlay";
 "shareplay_start_desc" = "Начинает совместный просмотр канала через SharePlay.";
 "shareplay_unavailable" = "Для SharePlay нужен прямой канал с названием, фильм, пронумерованная серия или архивная передача. Локальные записи, файлы и трансляция на другие устройства недоступны.";
+"show_programmes" = "Показать программы";
 "show_stream_url" = "Показывать URL потока";
 "shuffle" = "Вперемешку";
 "single_connection_busy" = "Только один поток IPTV одновременно. Сначала остановите воспроизведение, запись или загрузку.";
@@ -404,6 +420,7 @@
 "subtitles_set" = "Субтитры: %1$@";
 "system_subtitles" = "Системные субтитры";
 "time" = "Время";
+"time_hint" = "Время (ЧЧ:ММ)";
 "time_position" = "%1$@ из %2$@, осталось %3$@";
 "time_unknown" = "Времени пока нет.";
 "to_time" = "До";
