@@ -544,7 +544,7 @@ private struct NetCastAddressAlert: ViewModifier {
 	@Binding var presented: Bool
 	@Binding var address: String
 	/// The caller's VoiceOver focus: the alert returns it to Pause on close.
-	@Binding var voFocus: PlayerScreen.Target?
+	let voFocus: AccessibilityFocusState<PlayerScreen.Target?>.Binding
 	let title: String
 	let onCast: () -> Void
 	let onCancel: () -> Void
@@ -556,8 +556,8 @@ private struct NetCastAddressAlert: ViewModifier {
 				.autocapitalization(.never)
 				.disableAutocorrection(true)
 				.accessibilityLabel(L("cast_address_hint"))
-			Button(L("cast")) { onCast(); voFocus = .pause }
-			Button(L("cancel"), role: .cancel) { onCancel(); voFocus = .pause }
+			Button(L("cast")) { onCast(); voFocus.wrappedValue = .pause }
+			Button(L("cancel"), role: .cancel) { onCancel(); voFocus.wrappedValue = .pause }
 		} message: {
 			Text(L("cast_address_help"))
 		}
