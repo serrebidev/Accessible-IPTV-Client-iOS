@@ -72,6 +72,7 @@ struct SourcesView: View {
 		// Recording connection limit for one account: a number 0 to 64, 0 = no limit.
 		.alert(L("recording_limit"), isPresented: Binding(get: { limitSource != nil }, set: { if !$0 { limitSource = nil } }), presenting: limitSource) { s in
 			TextField(L("limit_hint"), text: $limitText)
+				.accessibilityLabel(L("recording_limit"))
 				#if os(iOS)
 				.keyboardType(.numberPad)
 				#endif
