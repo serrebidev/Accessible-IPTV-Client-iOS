@@ -83,9 +83,11 @@ final class RecordingLibraryTests: XCTestCase {
 		XCTAssertThrowsError(try PlaybackQueue.saveNamed([], name: "Fine", entries: [])) {
 			XCTAssertEqual($0 as? PlaybackQueue.SavedError, .bad)
 		}
-		// Stored JSON drops invalid names, case-duplicates and empty queues.
+		// Stored JSON drops invalid names, case-duplicates and empty queues. Which of a
+		// case-duplicate pair survives depends on dictionary order, so only the count is fixed.
 		let parsed = PlaybackQueue.parseSaved("{\"Good\":[{\"id\":\"u1\",\"name\":\"A\"}],\"good\":[{\"id\":\"u2\",\"name\":\"B\"}],\"Empty\":[]}")
-		XCTAssertEqual(parsed.map { $0.name }, ["Good"])
+		XCTAssertEqual(parsed.count, 1)
+		XCTAssertEqual(parsed.first?.name.lowercased(), "good")
 	}
 
 }
