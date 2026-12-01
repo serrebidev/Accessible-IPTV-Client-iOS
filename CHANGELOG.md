@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.10
+
+- Named saved playback queues: save the recording playback queue under a name, load a saved queue back (loading replaces the current queue), and delete a saved queue. Up to 30 saved queues, matching the desktop app.
+
 ## 0.8.9
 
 - Network casting: Playback destination also lists Kodi and Sonos found on your network (Bonjour), and DLNA, Sonos, Roku and Kodi can be added by address. The renderer plays the provider stream itself; Pause works on the device, and choosing This device stops casting and playback returns. DLNA and Roku discovery by network search (SSDP) is not available to iOS apps without a special Apple multicast entitlement, so they are added by address; Roku plays HLS and MP4 only, not MPEG-TS.
