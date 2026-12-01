@@ -18,6 +18,8 @@ Klavyedeki rakam tuşları o kanal numarasına atlar.
 
 Önceki kanal, Son izlenenler, Kanal numarasına git, Kaynakları yenile, Rehberi yenile, Hesap, Ayarlar, Güncellemeleri denetle, Yardım.
 
+Diğer bölümündeki favori listeleri, basit favorilerden ayrı, her biri 2000 kanallık 50’ye kadar adlandırılmış kanal listesidir. Bir kanalın işlemleri onu bir listeye ekler. Liste içinde kanalları yukarı veya aşağı taşıyın ya da kaldırın. Oynatma listesinden kaybolan bir kanal, geri dönene veya onu başka bir kanala yeniden bağlayana kadar listede kullanılamıyor olarak kalır. Listeyi dışa aktar, akış adresleri ve girişler olmadan bir listeyi dosyaya yazar; Listeyi içe aktar onu geri okur ve kanallarını ad ve rehbere göre sizinkilerle eşleştirir, eşleşmeyenleri de korur.
+
 # Öğeler
 
 Oynatmak için etkinleştirin. Bir dizi bölümlerini açar.
@@ -35,6 +37,8 @@ Henüz başlamamış bir programın işlemlerinde Hatırlat vardır: başlamadan
 Bir programın işlemleri arasında Takvime ekle vardır: başlık, kanal ve saatleri içeren bir takvim dosyası paylaşır. Eklemek için Takvim’i seçin.
 
 Bir canlı kanalın işlemlerindeki Program rehberini ata, o kanal için rehber kanalını seçmenizi sağlar. Ad veya rehber kimliğiyle arayıp birini seçin ya da seçimi kaldırmak için Otomatik eşleştirmeyi kullan’ı seçin. Seçim o liste için kaydedilir ve program etiketlerine, rehber görünümlerine, aramalara ve zamanlanmış kayıtlara uygulanır. Seçilen rehber yenilemeden sonra kaybolursa, başka birini seçene veya otomatik eşleştirmeyi geri yükleyene kadar kanalın programı olmaz.
+
+Diğer bölümündeki kayıtlı program aramaları, tüm kanallarda, bir kanalda veya bir favori listesinin kanallarında 30’a kadar başlık ya da açıklama araması saklar. Her rehber içe aktarımından sonra, sonraki 14 gün için yeniden çalışır ve yeni eşleşmeler bir bildirim getirir; bir eşleşme yalnızca bir kez duyurulur. Eşleşmelerini görmek için bir aramayı açın ve bir eşleşmeden hatırlatma kurun veya kayıt zamanlayın.
 
 # Oynatıcı
 
@@ -67,6 +71,10 @@ Dosyalar uygulamasında kaydedilir: iPhone’umda (veya iPad’imde), Accessible
 Zamanlanmış kayıtlar bitişten sonra 2 dakika sürer. Önceki ve sonraki dakikaları Ayarlar’da değiştirin. Uygulama kayıt yaparken ve altı saat içinde başlayacak bir kayıt varken arka planda açık kalır. Uygulama kapalıysa, başlangıç saatinde bir bildirim onu açmanızı ister.
 
 Erken biten bir geri izleme indirmesi yeniden indirilir.
+
+HLS istekleri sırayla gerçekleştirilir. İndirmeler yayını tek başına kullanır.
+
+Kayıt ve indirme, kayıtların saklandığı yerde en az 256 MB boş alan ister. Yetersizse uygulama reddeder ve ne kadar boş alan olduğunu söyler.
 
 # Ayarlar
 

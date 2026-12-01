@@ -18,6 +18,8 @@ Las teclas numéricas de un teclado saltan a ese número de canal.
 
 Canal anterior, Vistos recientemente, Ir al número de canal, Actualizar fuentes, Actualizar guía, Cuenta, Ajustes, Buscar actualizaciones, Ayuda.
 
+Las listas de favoritos, en Más, son listas de canales con nombre, hasta 50 listas de 2000 canales, aparte de los favoritos simples. Las acciones de un canal lo añaden a una lista. Dentro de una lista, sube o baja canales o quítalos. Un canal que desaparece de su lista de reproducción se queda en la lista, marcado como no disponible, hasta que vuelva o lo reenlaces a otro canal. Exportar lista escribe una lista en un archivo sin direcciones de emisión ni accesos; Importar lista la lee de vuelta y empareja sus canales con los tuyos por nombre y guía, conservando los que no emparejan.
+
 # Elementos
 
 Actívalo para reproducir. Una serie abre sus episodios.
@@ -35,6 +37,8 @@ Un programa que aún no ha empezado tiene Recordarme en sus acciones: llega una 
 Las acciones de un programa incluyen Añadir al calendario: comparte un archivo de calendario con el título, el canal y las horas. Elige Calendario para añadirlo.
 
 Asignar guía de programas, en las acciones de un canal en directo, te permite elegir el canal de la guía para ese canal. Busca por nombre o ID de la guía y elige uno, o elige Usar coincidencia automática para quitar la elección. La elección se guarda para esa lista y se aplica a las etiquetas de programas, las vistas de la guía, las búsquedas y las grabaciones programadas. Si la guía elegida desaparece tras una actualización, el canal no tendrá programas hasta que elijas otra o restaures la coincidencia automática.
+
+Las búsquedas de programas guardadas, en Más, guardan hasta 30 búsquedas por título o descripción en todos los canales, un canal o los canales de una lista de favoritos. Se ejecutan tras cada importación de la guía, sobre los próximos 14 días, y las coincidencias nuevas traen una notificación; cada coincidencia se anuncia una sola vez. Abre una búsqueda para ver sus coincidencias y poner un recordatorio o programar una grabación.
 
 # Reproductor
 
@@ -67,6 +71,10 @@ Se guardan en la app Archivos: En mi iPhone (o iPad), Accessible IPTV, Recording
 Las grabaciones programadas siguen 2 minutos tras el final. Cambia los minutos antes y después en Ajustes. La app sigue activa en segundo plano mientras graba y cuando una grabación empieza en menos de seis horas. Si la app estaba cerrada, una notificación a la hora de inicio pide abrirla.
 
 Una descarga en diferido que termina antes de tiempo se vuelve a descargar.
+
+Las solicitudes HLS se realizan de una en una. Las descargas necesitan el uso exclusivo de la transmisión.
+
+Grabar y descargar necesitan al menos 256 MB libres donde se guardan las grabaciones. Cuando no hay suficiente, la aplicación se niega y dice cuánto hay libre.
 
 # Ajustes
 

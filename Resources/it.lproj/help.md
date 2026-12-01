@@ -18,6 +18,8 @@ I tasti numerici di una tastiera saltano a quel numero di canale.
 
 Canale precedente, Visti di recente, Vai al numero di canale, Aggiorna sorgenti, Aggiorna guida, Account, Impostazioni, Cerca aggiornamenti, Aiuto.
 
+Gli elenchi di preferiti, in Altro, sono elenchi di canali con nome, fino a 50 elenchi da 2000 canali, separati dai preferiti semplici. Le azioni di un canale lo aggiungono a un elenco. In un elenco, sposta i canali su o giù o rimuovili. Un canale che sparisce dalla sua playlist resta nell’elenco, segnato non disponibile, finché non torna o non lo ricolleghi a un altro canale. Esporta elenco scrive un elenco in un file senza indirizzi dei flussi né accessi; Importa elenco lo rilegge e abbina i suoi canali ai tuoi per nome e guida, conservando quelli senza abbinamento.
+
 # Elementi
 
 Attiva per riprodurre. Una serie apre i suoi episodi.
@@ -35,6 +37,8 @@ Un programma non ancora iniziato ha Ricordamelo tra le azioni: arriva una notifi
 Tra le azioni di un programma c’è Aggiungi al calendario: condivide un file di calendario con titolo, canale e orari. Scegli Calendario per aggiungerlo.
 
 Assegna guida ai programmi, nelle azioni di un canale in diretta, ti permette di scegliere il canale della guida per quel canale. Cerca per nome o ID della guida e scegline uno, oppure scegli Usa la corrispondenza automatica per rimuovere la scelta. La scelta viene salvata per quella playlist e si applica alle etichette dei programmi, alle viste della guida, alle ricerche e alle registrazioni programmate. Se la guida scelta scompare dopo un aggiornamento, il canale non avrà programmi finché non ne sceglierai un’altra o non ripristinerai la corrispondenza automatica.
+
+Le ricerche di programmi salvate, in Altro, conservano fino a 30 ricerche per titolo o descrizione su tutti i canali, un canale o i canali di un elenco di preferiti. Ripatono dopo ogni importazione della guida, sui prossimi 14 giorni, e le nuove corrispondenze portano una notifica; una corrispondenza viene annunciata una sola volta. Apri una ricerca per vedere le sue corrispondenze e impostare un promemoria o programmare una registrazione.
 
 # Lettore
 
@@ -67,6 +71,10 @@ Salvate nell’app File: Sul mio iPhone (o iPad), Accessible IPTV, Recordings. L
 Le registrazioni programmate durano 2 minuti oltre la fine. Cambia i minuti prima e dopo in Impostazioni. L’app resta attiva in background mentre registra e quando una registrazione inizia entro sei ore. Se l’app era chiusa, una notifica all’ora d’inizio chiede di aprirla.
 
 Un download replay che finisce in anticipo viene riscaricato.
+
+Le richieste HLS vengono eseguite una alla volta. I download richiedono l’uso esclusivo del flusso.
+
+Registrare e scaricare richiedono almeno 256 MB liberi dove vengono salvate le registrazioni. Quando non bastano, l’app rifiuta e dice quanto spazio è libero.
 
 # Impostazioni
 

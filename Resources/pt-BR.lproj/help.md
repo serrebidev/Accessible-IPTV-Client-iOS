@@ -18,6 +18,8 @@ As teclas numéricas de um teclado pulam para esse número de canal.
 
 Canal anterior, Vistos recentemente, Ir para número do canal, Atualizar fontes, Atualizar guia, Conta, Ajustes, Procurar atualizações, Ajuda.
 
+As listas de favoritos, em Mais, são listas de canais com nome, até 50 listas de 2000 canais cada, separadas dos favoritos simples. As ações de um canal o adicionam a uma lista. Dentro de uma lista, mova canais para cima ou para baixo ou remova-os. Um canal que some da sua playlist fica na lista, marcado como indisponível, até voltar ou você revinculá-lo a outro canal. Exportar lista grava uma lista em arquivo sem endereços de transmissão ou logins; Importar lista a lê de volta e combina seus canais com os seus por nome e guia, mantendo os que não combinam.
+
 # Itens
 
 Ative para reproduzir. Uma série abre seus episódios.
@@ -35,6 +37,8 @@ Um programa que ainda não começou tem Lembrar-me nas ações: uma notificaçã
 As ações de um programa incluem Adicionar ao calendário: compartilha um arquivo de calendário com o título, o canal e os horários. Escolha Calendário para adicioná-lo.
 
 Atribuir guia de programas, nas ações de um canal ao vivo, permite escolher o canal do guia para esse canal. Pesquise por nome ou ID do guia e escolha um, ou escolha Usar correspondência automática para remover a escolha. A escolha é salva para aquela lista e se aplica aos rótulos dos programas, às visualizações do guia, às pesquisas e às gravações agendadas. Se o guia escolhido desaparecer após uma atualização, o canal ficará sem programas até você escolher outro ou restaurar a correspondência automática.
+
+As buscas de programas salvas, em Mais, guardam até 30 buscas por título ou descrição em todos os canais, um canal ou os canais de uma lista de favoritos. Elas rodam de novo após cada importação do guia, sobre os próximos 14 dias, e novos resultados trazem uma notificação; cada resultado é anunciado uma só vez. Abra uma busca para ver seus resultados e definir um lembrete ou agendar uma gravação.
 
 # Player
 
@@ -67,6 +71,10 @@ Salvas no app Arquivos: No Meu iPhone (ou iPad), Accessible IPTV, Recordings. Gr
 Gravações agendadas continuam 2 minutos após o fim. Mude os minutos antes e depois em Configurações. O app fica ativo em segundo plano enquanto grava e quando uma gravação começa em até seis horas. Se o app estava fechado, uma notificação na hora de início pede para abri-lo.
 
 Um download de reprise que termina antes da hora é baixado de novo.
+
+As solicitações HLS são feitas uma de cada vez. Os downloads precisam de uso exclusivo da transmissão.
+
+Gravar e baixar exigem pelo menos 256 MB livres onde as gravações são salvas. Quando não há o suficiente, o app recusa e diz quanto está livre.
 
 # Configurações
 

@@ -18,6 +18,8 @@ Zifferntasten einer Tastatur springen zu dieser Sendernummer.
 
 Vorheriger Sender, Zuletzt gesehen, Zu Sendernummer, Quellen aktualisieren, Programm aktualisieren, Konto, Einstellungen, Nach Updates suchen, Hilfe.
 
+Favoritenlisten unter Mehr sind benannte Senderlisten, bis zu 50 Listen mit je 2000 Sendern, getrennt von den einfachen Favoriten. Die Aktionen eines Senders fügen ihn zu einer Liste hinzu. In einer Liste verschiebst du Sender nach oben oder unten oder entfernst sie. Ein Sender, der aus seiner Playlist verschwindet, bleibt in der Liste, als nicht verfügbar markiert, bis er zurückkommt oder du ihn neu verknüpfst. Liste exportieren schreibt eine Liste ohne Streamadressen oder Logins in eine Datei; Liste importieren liest sie zurück und gleicht ihre Sender per Name und Programm mit deinen ab, ohne die übrigen zu verlieren.
+
 # Einträge
 
 Aktivieren spielt ab. Eine Serie öffnet ihre Folgen.
@@ -35,6 +37,8 @@ Eine Sendung, die noch nicht begonnen hat, hat Erinnern in ihren Aktionen: 5 Min
 Zu den Aktionen einer Sendung gehört Zum Kalender hinzufügen: Es teilt eine Kalenderdatei mit Titel, Sender und Zeiten. Wähle Kalender, um sie hinzuzufügen.
 
 Programmführer zuweisen in den Aktionen eines Live-Senders lässt dich den Guidesender für diesen Sender wählen. Suche nach Name oder Guide-ID und wähle einen, oder wähle Automatische Zuordnung verwenden, um die Wahl zu entfernen. Die Wahl wird für diese Playlist gespeichert und gilt für Programmbeschriftungen, Guide-Ansichten, Suchen und geplante Aufnahmen. Verschwindet der gewählte Guide nach einer Aktualisierung, hat der Sender keine Programme, bis du einen anderen wählst oder die automatische Zuordnung wiederherstellst.
+
+Gespeicherte Programmsuchen unter Mehr speichern bis zu 30 Titel- oder Beschreibungssuchen für alle Sender, einen Sender oder die Sender einer Favoritenliste. Sie laufen nach jedem Programmimport erneut, über die nächsten 14 Tage, und neue Treffer bringen eine Benachrichtigung; ein Treffer wird nur einmal gemeldet. Öffne eine Suche für ihre Treffer und setze eine Erinnerung oder plane eine Aufnahme.
 
 # Player
 
@@ -67,6 +71,10 @@ Gespeichert in der Dateien-App: Auf meinem iPhone (oder iPad), Accessible IPTV, 
 Geplante Aufnahmen laufen 2 Minuten über das Ende. Die Minuten vorher und nachher stehen in den Einstellungen. Die App bleibt im Hintergrund wach, solange sie aufnimmt und wenn eine Aufnahme innerhalb von sechs Stunden beginnt. War die App geschlossen, bittet eine Mitteilung zur Startzeit, sie zu öffnen.
 
 Ein Mediathek-Download, der zu früh endet, wird neu geladen.
+
+HLS-Anfragen werden nacheinander ausgeführt. Downloads benötigen den Stream für sich allein.
+
+Aufnehmen und Herunterladen brauchen mindestens 256 MB frei dort, wo Aufnahmen gespeichert werden. Reicht es nicht, verweigert die App und sagt, wie viel frei ist.
 
 # Einstellungen
 

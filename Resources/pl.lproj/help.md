@@ -18,6 +18,8 @@ Klawisze cyfr na klawiaturze przechodzą do kanału o tym numerze.
 
 Poprzedni kanał, Ostatnio oglądane, Przejdź do numeru kanału, Odśwież źródła, Odśwież program, Konto, Ustawienia, Sprawdź aktualizacje, Pomoc.
 
+Listy ulubionych w Więcej to nazwane listy kanałów, do 50 list po 2000 kanałów, niezależne od zwykłych ulubionych. Czynności kanału dodają go do listy. Na liście przesuwaj kanały w górę lub w dół albo je usuwaj. Kanał, który znika ze swojej playlisty, zostaje na liście oznaczony jako niedostępny, aż wróci albo połączysz go z innym kanałem. Eksportuj listę zapisuje listę do pliku bez adresów strumieni i loginów; Importuj listę wczytuje ją z powrotem i dopasowuje jej kanały do twoich po nazwie i programie, zachowując te bez dopasowania.
+
 # Pozycje
 
 Aktywuj, aby odtworzyć. Serial otwiera swoje odcinki.
@@ -35,6 +37,8 @@ Program, który jeszcze się nie zaczął, ma w akcjach Przypomnij: powiadomieni
 Wśród akcji programu jest Dodaj do kalendarza: udostępnia plik kalendarza z tytułem, kanałem i godzinami. Wybierz Kalendarz, aby go dodać.
 
 Przypisz przewodnik programowy w czynnościach kanału na żywo pozwala wybrać kanał przewodnika dla tego kanału. Szukaj po nazwie lub ID przewodnika i wybierz jeden, albo wybierz Użyj automatycznego dopasowania, aby usunąć wybór. Wybór jest zapisywany dla tej listy i dotyczy etykiet programów, widoków przewodnika, wyszukiwań i zaplanowanych nagrań. Jeśli wybrany przewodnik zniknie po odświeżeniu, kanał nie będzie miał programów, dopóki nie wybierzesz innego lub nie przywrócisz automatycznego dopasowania.
+
+Zapisane wyszukiwania programów w Więcej przechowują do 30 wyszukiwań po tytule lub opisie dla wszystkich kanałów, jednego kanału albo kanałów z listy ulubionych. Uruchamiają się po każdym imporcie programu, na kolejne 14 dni, a nowe wyniki przynoszą powiadomienie; wynik jest ogłaszany tylko raz. Otwórz wyszukiwanie, aby zobaczyć wyniki, i ustaw przypomnienie lub zaplanuj nagranie z wyniku.
 
 # Odtwarzacz
 
@@ -67,6 +71,10 @@ Zapisane w aplikacji Pliki: Na moim iPhonie (lub iPadzie), Accessible IPTV, Reco
 Zaplanowane nagrania trwają 2 minuty po końcu. Minuty przed i po zmienisz w Ustawieniach. Aplikacja działa w tle, gdy nagrywa i gdy nagranie zaczyna się w ciągu sześciu godzin. Jeśli aplikacja była zamknięta, powiadomienie o czasie startu prosi o jej otwarcie.
 
 Pobieranie z archiwum, które skończy się za wcześnie, jest ponawiane.
+
+Żądania HLS są wykonywane pojedynczo. Pobieranie wymaga wyłącznego dostępu do strumienia.
+
+Nagrywanie i pobieranie wymagają co najmniej 256 MB wolnego miejsca tam, gdzie zapisują się nagrania. Gdy go brakuje, aplikacja odmawia i podaje, ile jest wolnego.
 
 # Ustawienia
 
