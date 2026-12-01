@@ -79,6 +79,9 @@ struct InfoText: Identifiable {
 /// Screens pushed on the main navigation stack.
 enum Route: Hashable {
 	case sources, onNow, guideSearch, guideChannels, guideByTime, recordings, settings, help
+	case savedSearches, favouriteLists, playbackQueue
+	case searchResults(String)
+	case favList(String)
 	case guideAt(Int64, Bool)
 	case category(String)
 	case channelGuide(String)
@@ -103,6 +106,8 @@ final class AppModel: ObservableObject {
 
 	/// The main screen's status line. Changes are spoken.
 	@Published var status = ""
+	/// A channel key a new saved search should be scoped to (set from a channel's actions).
+	var pendingSearchChannelKey: String?
 	/// Bumped when favourites, the guide or the lists change, so rows re-read them.
 	@Published var revision = 0
 	@Published private(set) var player: PlayerController?
@@ -269,8 +274,12 @@ final class AppModel: ObservableObject {
 
 	func play(_ url: String, title: String, key: String, catchup: Bool = false, channel: Channel? = nil,
 		archiveStart: Int64? = nil, archiveStop: Int64? = nil, fromSharePlay: Bool = false, internalPlayer: Bool = false) {
+		// Playing anything by hand ends the recording playback queue; the queue's own
+		// advance flags itself first (desktop: a manual stop cancels advancement).
+		if PlaybackQueue.playing && !PlaybackQueue.expectingNext { PlaybackQueue.stop() }
 		if prefs.useExternalPlayer && !fromSharePlay && !internalPlayer && !SharePlayCenter.shared.isActive { ExternalPlayers.offer(url, title: title); return }
 		stopPlayback(leavingSharePlay: false)
+		PlaybackQueue.expectingNext = false
 		// Anything but another episode of the same show ends Previous / Next Episode.
 		if !episodeList.contains(where: { $0.key == key }) { episodeList = [] }
 		let request = PlayRequest(url: url, title: title, channelKey: key, catchup: catchup,
@@ -310,7 +319,28 @@ final class AppModel: ObservableObject {
 		open(ep)
 	}
 
+	/// Starts the recording playback queue: plays the first entry from the beginning.
+	func startPlaybackQueue() {
+		guard let first = prefs.playbackQueue.first else { PlaybackQueue.stop(); return }
+		PlaybackQueue.playing = true
+		PlaybackQueue.stopAfterCurrent = false
+		PlaybackQueue.expectingNext = true
+		play(first.id, title: first.name, key: "", catchup: true)
+	}
+
+	/// A queued recording ended: drop it and play the next, unless Stop after Current was set.
+	private func queueEnded(_ c: PlayerController) -> Bool {
+		guard PlaybackQueue.playing, c === player else { return false }
+		if PlaybackQueue.stopAfterCurrent { PlaybackQueue.stop(); return true }
+		prefs.playbackQueue = PlaybackQueue.afterEnd(prefs.playbackQueue)
+		guard let next = prefs.playbackQueue.first else { PlaybackQueue.stop(); return true }
+		PlaybackQueue.expectingNext = true
+		play(next.id, title: next.name, key: "", catchup: true)
+		return true
+	}
+
 	private func episodeEnded(_ c: PlayerController) {
+		if queueEnded(c) { return }
 		guard prefs.autoNextEpisode, c === player, let next = Episodes.neighbour(episodeList, of: c.request.channelKey, step: 1) else { return }
 		nextEpisodeOffer = next
 		announce(L("next_episode_countdown", next.name, Episodes.countdownSeconds))
@@ -335,6 +365,9 @@ final class AppModel: ObservableObject {
 	}
 
 	func stopPlayback(leavingSharePlay: Bool = true) {
+		// A manual stop ends the queue; the stop inside play() for the queue's own
+		// advance is flagged expectingNext and leaves it running.
+		if !PlaybackQueue.expectingNext { PlaybackQueue.stop() }
 		cancelNextEpisode()
 		SharePlayCenter.shared.cancelActivation()
 		opening?.cancel()

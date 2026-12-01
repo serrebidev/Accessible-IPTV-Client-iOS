@@ -78,6 +78,42 @@ public final class Prefs {
 		recordingLimits = all
 	}
 
+	/// Saved programme searches (same JSON shape as the Android app); see `SavedSearches`.
+	public var savedSearches: [SavedSearches.Search] {
+		get { SavedSearches.parse(str("savedSearches", "[]")) }
+		set { d.set(SavedSearches.toJson(newValue), forKey: "savedSearches") }
+	}
+
+	/// Identities of programmes a saved search has already announced, with their end times.
+	public var savedSearchSeen: [String: Int64] {
+		get { SavedSearches.parseSeen(str("savedSearchSeen", "{}")) }
+		set { d.set(SavedSearches.seenToJson(newValue), forKey: "savedSearchSeen") }
+	}
+
+	/// Named favourite lists, separate from the plain favourites; see `FavouriteLists`.
+	public var favouriteLists: [FavouriteLists.FavList] {
+		get { FavouriteLists.parse(str("favouriteLists", "[]")) }
+		set { d.set(FavouriteLists.toJson(newValue), forKey: "favouriteLists") }
+	}
+
+	/// Recording display titles by file name; the files themselves are never renamed.
+	public var recordingTitles: [String: String] {
+		get { (try? JSONDecoder().decode([String: String].self, from: Data(str("recordingTitles", "{}").utf8))) ?? [:] }
+		set { d.set(String(decoding: (try? JSONEncoder().encode(newValue)) ?? Data("{}".utf8), as: UTF8.self), forKey: "recordingTitles") }
+	}
+
+	/// File names of recordings moved to the recording trash.
+	public var recordingTrash: Set<String> {
+		get { Set(d.stringArray(forKey: "recordingTrash") ?? []) }
+		set { d.set(newValue.sorted(), forKey: "recordingTrash") }
+	}
+
+	/// The saved recording playback queue, in play order; see `PlaybackQueue`.
+	public var playbackQueue: [PlaybackQueue.Entry] {
+		get { PlaybackQueue.parse(str("playbackQueue", "[]")) }
+		set { d.set(PlaybackQueue.toJson(newValue), forKey: "playbackQueue") }
+	}
+
 	/// Minutes a scheduled recording starts early and runs late (desktop: 0 and 2).
 	public var prePadMinutes: Int { get { int("prePad", 0) } set { d.set(newValue, forKey: "prePad") } }
 	public var postPadMinutes: Int { get { int("postPad", 2) } set { d.set(newValue, forKey: "postPad") } }
@@ -164,6 +200,8 @@ public final class Prefs {
 		"guideFingerprint": "i", "lastUpdateCheck": "l", "lastEpgImport": "l", "lastPlaylistRefresh": "l", "lastGroup": "s",
 		"prePad": "i", "postPad": "i", "announceLevel": "i", "subtitlesEnabled": "b", "speakSubtitles": "b", "recent": "s", "channelTracks": "s",
 		"autoNextEpisode": "b", "resumePositions": "s", "epgChannelOverrides": "s", "recordingLimits": "s",
+		"savedSearches": "s", "savedSearchSeen": "s", "favouriteLists": "s", "recordingTitles": "s",
+		"playbackQueue": "s", "recordingTrash": "set",
 	]
 	public static let exportApp = "AccessibleIPTV-iOS"
 	private static let importable: Set<String> = [exportApp, "AccessibleIPTV-Android"]

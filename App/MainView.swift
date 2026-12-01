@@ -123,6 +123,11 @@ struct MainView: View {
 		case .guideSearch: ProgrammesView(mode: .search)
 		case .guideChannels: GuideChannelPicker()
 		case .recordings: RecordingsView()
+		case .savedSearches: SavedSearchesView()
+		case .searchResults(let id): SavedSearchResultsView(searchId: id)
+		case .favouriteLists: FavouriteListsView()
+		case .favList(let id): FavListChannelsView(listId: id)
+		case .playbackQueue: PlaybackQueueView()
 		case .settings: SettingsView()
 		case .help: HelpView()
 		case .channelGuide(let key): ProgrammesView(mode: .channel(key))
@@ -333,6 +338,8 @@ struct MainView: View {
 				}
 			}
 			#endif
+			Button(L("saved_searches")) { model.path.append(.savedSearches) }
+			Button(L("favourite_lists")) { model.path.append(.favouriteLists) }
 			Button(L("go_to_number")) { showNumber = true }
 			Button(L("refresh_playlists")) { load(force: true, all: true) }
 			Button(L("import_guide")) { importGuide(manual: true) }
@@ -468,6 +475,28 @@ struct MainView: View {
 		}
 	}
 
+	/// Adds a channel to the first named favourite list, creating one when none exists.
+	private func addToList(_ ch: Channel) {
+		do {
+			var lists = prefs.favouriteLists
+			if lists.isEmpty { lists = try FavouriteLists.create(lists, name: L("favourite_lists")) }
+			let updated = try FavouriteLists.add(lists, id: lists[0].id, ch: ch)
+			if updated == lists && !lists.isEmpty && lists[0].entries.contains(where: { $0.key == FavouriteLists.entryFor(ch).key }) {
+				model.setStatus(L("already_in_list"))
+			} else {
+				prefs.favouriteLists = updated
+				model.revision += 1
+				model.setStatus(L("added_to_list", lists[0].name))
+			}
+		} catch { model.setStatus(L("list_full")) }
+	}
+
+	/// Starts a saved search scoped to this one channel: the user types the words next.
+	private func addChannelSearch(_ ch: Channel) {
+		model.pendingSearchChannelKey = ch.key
+		model.path.append(.savedSearches)
+	}
+
 	private func channelActions(_ ch: Channel, fav: Bool) -> [RowAction] {
 		var out: [RowAction] = []
 		if ch.kind != Channel.kindSeries { out.append(RowAction(L("play_external")) { model.open(ch, external: true) }) }
@@ -487,6 +516,8 @@ struct MainView: View {
 		})
 		out.append(RowAction(L("programme_details")) { model.showInfo(ch.name, detailsText(ch.key)) })
 		if ch.isLive {
+			out.append(RowAction(L("add_to_list")) { addToList(ch) })
+			out.append(RowAction(L("search_this_channel")) { addChannelSearch(ch) })
 			out.append(RowAction(L("assign_guide")) { model.path.append(.assignGuide(ch.key)) })
 			out.append(RowAction(L(ch.hasCatchup ? "guide_and_catchup" : "channel_guide")) { model.path.append(.channelGuide(ch.key)) })
 			if model.recorder.isRecording(ch.key) {
@@ -671,8 +702,19 @@ struct MainView: View {
 		if manual { model.setStatus(L("importing_guide")) }
 		Task {
 			do {
-				_ = try await library.importGuide()
+				let count = try await library.importGuide()
 				model.refresh()
+				// Saved programme searches re-run after every guide import; new matches notify.
+				if count > 0 && !prefs.savedSearches.isEmpty {
+					let now = nowMs()
+					var programmes: [Programme] = []
+					for ch in library.channels where ch.isLive {
+						programmes += library.epg.schedule(ch, from: now, to: now + SavedSearches.windowMs)
+					}
+					let result = SavedSearches.newMatches(prefs.savedSearches, seen: prefs.savedSearchSeen, programmes: programmes, now: now)
+					prefs.savedSearchSeen = result.seen
+					if result.fresh > 0 { SavedSearchNotifier.notify(count: result.fresh) }
+				}
 				if manual { model.setStatus(L("guide_imported")) }
 			} catch {
 				model.setStatus(L("guide_failed", error.localizedDescription))

@@ -24,16 +24,19 @@ KEEP, DROP = "keep", "drop"
 SECTIONS = [
     ["s1", KEEP],
     ["s3", "s4", "s5", "s6"],
-    ["s8"],
+    # More: second paragraph is named favourite lists (parity batch 3).
+    ["s8", KEEP],
     [KEEP, "s11"],
     # Guide: Android's Add to calendar opens a calendar app; iOS shares an .ics file instead.
-    # First paragraph is Guide by time (parity batch 2).
-    [KEEP, KEEP, KEEP, "CALENDAR", KEEP],
+    # First paragraph is Guide by time (parity batch 2); last is saved programme
+    # searches (parity batch 3).
+    [KEEP, KEEP, KEEP, "CALENDAR", KEEP, KEEP],
     # Player: one shared provider stream per device is Android-only; "cast" follows s20.
     ["s15", "s16", KEEP, "s18", KEEP, "s20", DROP, "EPISODES", KEEP],
     # Recordings: first two paragraphs are Record Daily/Weekly/Series and the recording
-    # connection limits (parity batch 2); HLS requests one at a time is Android-only.
-    [KEEP, KEEP, "s22", "s23", KEEP, DROP],
+    # connection limits (parity batch 2); the recording library paragraph (batch 3) sits
+    # before HLS requests one at a time, which is Android-only.
+    [KEEP, KEEP, "s22", "s23", KEEP, KEEP, DROP, KEEP],
     ["s26"],
     ["s28"],
 ]

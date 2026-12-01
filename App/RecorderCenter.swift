@@ -25,7 +25,10 @@ final class RecorderCenter: ObservableObject {
 		let url: URL
 		let name: String
 		let added: Int64
+		let size: Int64
 		var id: URL { url }
+		/// The recording library item for this file (identity is the file name).
+		var libraryItem: RecordingLibrary.Item { RecordingLibrary.Item(id: name, name: name, added: added, size: size) }
 	}
 
 	@Published private(set) var active: [String: Active] = [:]
@@ -260,11 +263,12 @@ final class RecorderCenter: ObservableObject {
 	// MARK: saved files
 
 	func saved() -> [Saved] {
-		let keys: [URLResourceKey] = [.creationDateKey]
+		let keys: [URLResourceKey] = [.creationDateKey, .fileSizeKey]
 		let files = (try? FileManager.default.contentsOfDirectory(at: Self.folder, includingPropertiesForKeys: keys)) ?? []
 		return files.filter { !$0.hasDirectoryPath }.map { u in
-			let d = (try? u.resourceValues(forKeys: Set(keys)))?.creationDate ?? Date()
-			return Saved(url: u, name: u.lastPathComponent, added: Int64(d.timeIntervalSince1970 * 1000))
+			let v = try? u.resourceValues(forKeys: Set(keys))
+			let d = v?.creationDate ?? Date()
+			return Saved(url: u, name: u.lastPathComponent, added: Int64(d.timeIntervalSince1970 * 1000), size: Int64(v?.fileSize ?? 0))
 		}.sorted { $0.added > $1.added }
 	}
 

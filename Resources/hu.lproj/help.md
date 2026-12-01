@@ -18,6 +18,8 @@ A billentyűzet számgombjai az adott csatornaszámra ugranak.
 
 Előző csatorna, Legutóbb nézett, Ugrás csatornaszámra, Források frissítése, Műsorújság frissítése, Fiók, Beállítások, Frissítések keresése, Súgó.
 
+A Továbbiak között a Kedvenc listák névvel ellátott csatornalisták, legfeljebb 50 lista, listánként 2000 csatornával, külön az egyszerű kedvencektől. Egy csatorna műveletei hozzáadják egy listához. A listában a csatornák feljebb vagy lejjebb mozgathatók, illetve eltávolíthatók. A lejátszási listájáról eltűnő csatorna a listában marad, nem elérhetőként jelölve, amíg vissza nem tér, vagy újra nem linkeli egy másik csatornához. A Lista exportálása streamcímek és belépési adatok nélkül írja fájlba a listát; a Lista importálása visszaolvassa, és név és műsorújság alapján párosítja a csatornáit az önéihez, a párosítatlanokat is megtartva.
+
 # Elemek
 
 Aktiválja a lejátszáshoz. A sorozat megnyitja az epizódjait.
@@ -35,6 +37,8 @@ A még el nem kezdődött műsor műveletei között van az Emlékeztessen: 5 pe
 A műsor műveletei között van a Hozzáadás a naptárhoz: megoszt egy naptárfájlt a címmel, a csatornával és az időpontokkal. A hozzáadáshoz válassza a Naptárt.
 
 A Műsorújság hozzárendelése egy élő csatorna műveleteiben lehetővé teszi a csatorna műsorújság-csatornájának kiválasztását. Keressen név vagy műsorújság-azonosító alapján, és válasszon egyet, vagy válassza az Automatikus egyeztetés használata lehetőséget a választás eltávolításához. A választás az adott lejátszási listához mentődik, és a műsorcímkékre, a műsorújság nézeteire, a keresésekre és az ütemezett rögzítésekre vonatkozik. Ha a választott műsorújság frissítés után eltűnik, a csatornának nem lesz műsora, amíg másikat nem választ, vagy vissza nem állítja az automatikus egyeztetést.
+
+A Továbbiak között a Mentett műsorkeresések legfeljebb 30 cím- vagy leíráskeresést tárolnak minden csatornára, egy csatornára vagy egy kedvenc lista csatornáira. Minden műsorújság-importálás után újra lefutnak a következő 14 napra, az új találatokról értesítés érkezik; egy találat csak egyszer jelentkezik. Nyisson meg egy keresést a találataihoz, és állítson be emlékeztetőt vagy ütemezzen rögzítést egy találatból.
 
 # Lejátszó
 
@@ -67,6 +71,10 @@ Mentés helye a Fájlok alkalmazásban: Saját iPhone (vagy iPad), Accessible IP
 Az ütemezett rögzítések a vége után még 2 percig futnak. Az előtte és utána perceket a Beállításokban módosíthatja. Az alkalmazás ébren marad a háttérben, amíg rögzít, és ha egy rögzítés hat órán belül indul. Ha az alkalmazás be volt zárva, a kezdéskor egy értesítés kéri, hogy nyissa meg.
 
 Az idő előtt véget ért visszajátszás-letöltést újra letölti.
+
+A HLS-kérések egymás után futnak. A letöltések kizárólagosan használják az adatfolyamot.
+
+A rögzítéshez és letöltéshez legalább 256 MB szabad hely kell ott, ahová a rögzítések mentődnek. Ha nincs elég, az alkalmazás elutasítja, és bemondja, mennyi a szabad hely.
 
 # Beállítások
 

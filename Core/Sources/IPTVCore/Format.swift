@@ -17,6 +17,9 @@ public enum Format {
 	public static func dateTime(_ ms: Int64) -> String { dateTimeF.string(from: d(ms)) }
 
 	/// "Title, 18:00 to 18:30": one phrase a screen reader reads cleanly.
+	/// A file size for the recording library: "12.34 MB".
+	public static func size(_ bytes: Int64) -> String { String(format: "%.2f MB", Double(bytes) / 1_048_576.0) }
+
 	public static func programme(_ p: Programme) -> String {
 		String(format: T("programme_times", "%1$@, %2$@ to %3$@"), p.title, time(p.start), time(p.stop))
 	}
