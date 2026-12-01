@@ -78,7 +78,7 @@ final class NetworkCastingTests: XCTestCase {
 
 	func testManualDlnaResolvesDescriptionFirst() throws {
 		let fake = Fake()
-		fake.getBody = description
+		fake.getBody = descriptionXml
 		let manual = NetworkCasting.manualDevice(kind: .dlna, address: "http://192.168.1.5:9197/dmr.xml")!
 		try NetworkCasting.play(fake.transport, device: manual, url: "http://provider.example/a.mp4", title: "Film")
 		XCTAssertEqual(fake.requests.first?.method, "GET")
