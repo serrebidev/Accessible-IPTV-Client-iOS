@@ -68,7 +68,7 @@ final class NetworkCastingTests: XCTestCase {
 		XCTAssertEqual(fake.requests.count, 2)
 		XCTAssertEqual(fake.requests[0].headers["SOAPACTION"], "\"urn:schemas-upnp-org:service:AVTransport:1#SetAVTransportURI\"")
 		XCTAssertTrue(fake.requests[0].body.contains("<CurrentURI>http://provider.example/live.m3u8</CurrentURI>"))
-		XCTAssertTrue(fake.requests[0].body.contains("News &amp; Weather"))
+		XCTAssertTrue(fake.requests[0].body.contains("News &amp;amp; Weather")) // DIDL escaped, then the whole DIDL escaped again
 		XCTAssertTrue(fake.requests[1].body.contains("<u:Play"))
 		try NetworkCasting.pause(fake.transport, device: tv)
 		NetworkCasting.stop(fake.transport, device: tv)
@@ -112,8 +112,9 @@ final class NetworkCastingTests: XCTestCase {
 		fake.postBody = "{\"result\":[{\"playerid\":0}]}"
 		let kodi = NetworkCasting.Device(kind: .kodi, name: "Kodi", target: "http://192.168.1.8:8080")
 		try NetworkCasting.play(fake.transport, device: kodi, url: "http://provider.example/live.ts", title: "Live")
-		XCTAssertTrue(fake.requests[0].body.contains("\"method\":\"Player.Open\"") || fake.requests[0].body.contains("Player.Open"))
-		XCTAssertTrue(fake.requests[0].body.contains("http://provider.example/live.ts"))
+		XCTAssertTrue(fake.requests[0].body.contains("Player.Open"))
+		// Foundation's JSONSerialization escapes "/" in string values; unescape before comparing.
+		XCTAssertTrue(fake.requests[0].body.replacingOccurrences(of: "\\/", with: "/").contains("http://provider.example/live.ts"))
 		NetworkCasting.stop(fake.transport, device: kodi)
 		XCTAssertTrue(fake.requests.contains { $0.body.contains("Player.GetActivePlayers") })
 		XCTAssertTrue(fake.requests.contains { $0.body.contains("Player.Stop") })
