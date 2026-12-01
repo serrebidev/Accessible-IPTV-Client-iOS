@@ -190,9 +190,16 @@ public final class Epg {
 	}
 
 	/// Everything airing now, paired with the first playlist channel that uses each guide.
-	public func onNow(_ channels: [Channel], now: Int64 = nowMs()) -> [(Programme, Channel)] {
-		let map = byGuide(channels)
-		let rows = query("SELECT ch, start, stop, title, descr FROM prog WHERE start<=? AND stop>?", [now, now]) { s in
+	public func onNow(_ channels: [Channel], now: Int64 = nowMs()) -> [(Programme, Channel)] { atTime(channels, at: now) }
+
+	/**
+	 * Programme Guide by Time: everything airing at [at], paired with the first playlist
+	 * channel that uses each guide. [favouritesOnly] keeps favourite channels only.
+	 */
+	public func atTime(_ channels: [Channel], at: Int64, favouritesOnly: Bool = false, favourites: Set<String> = []) -> [(Programme, Channel)] {
+		let kept = favouritesOnly ? channels.filter { favourites.contains($0.key) } : channels
+		let map = byGuide(kept)
+		let rows = query("SELECT ch, start, stop, title, descr FROM prog WHERE start<=? AND stop>?", [at, at]) { s in
 			(Epg.text(s, 0), sqlite3_column_int64(s, 1), sqlite3_column_int64(s, 2), Epg.text(s, 3), Epg.text(s, 4))
 		}
 		var out: [(Programme, Channel)] = []

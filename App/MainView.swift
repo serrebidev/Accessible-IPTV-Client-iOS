@@ -68,6 +68,7 @@ struct MainView: View {
 			NavigationStack(path: $model.guidePath) {
 				List {
 					NavigationLink(value: Route.onNow) { Label(L("whats_on_now"), systemImage: "tv") }
+					NavigationLink(value: Route.guideByTime) { Label(L("guide_by_time"), systemImage: "clock") }
 					NavigationLink(value: Route.guideSearch) { Label(L("search_guide"), systemImage: "magnifyingglass") }
 					NavigationLink(value: Route.guideChannels) { Label(L("channel_guide"), systemImage: "list.bullet.rectangle") }
 				}
@@ -117,6 +118,8 @@ struct MainView: View {
 				#endif
 		case .sources: SourcesView()
 		case .onNow: ProgrammesView(mode: .onNow)
+		case .guideByTime: GuideByTimeView()
+		case .guideAt(let at, let favOnly): ProgrammesView(mode: .byTime(at, favOnly))
 		case .guideSearch: ProgrammesView(mode: .search)
 		case .guideChannels: GuideChannelPicker()
 		case .recordings: RecordingsView()
@@ -299,6 +302,7 @@ struct MainView: View {
 		ScrollView(.horizontal) {
 			HStack {
 				Button(L("whats_on_now")) { model.path.append(.onNow) }
+				Button(L("guide_by_time")) { model.path.append(.guideByTime) }
 				Button(L("search_guide")) { model.path.append(.guideSearch) }
 				Button(L("recordings")) { model.path.append(.recordings) }
 				moreMenu

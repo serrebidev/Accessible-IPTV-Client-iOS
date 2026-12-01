@@ -3,7 +3,7 @@ import IPTVCore
 
 /// What's on now, guide search across all channels, or one channel's guide with catch-up.
 struct ProgrammesView: View {
-	enum Mode: Equatable { case onNow, search, channel(String) }
+	enum Mode: Equatable { case onNow, search, channel(String), byTime(Int64, Bool) }
 	let mode: Mode
 
 	private struct Item: Identifiable {
@@ -196,6 +196,8 @@ struct ProgrammesView: View {
 			return
 		case .onNow:
 			title = L("whats_on_now")
+		case .byTime:
+			title = L("guide_by_time")
 		case .channel:
 			break
 		}
@@ -208,12 +210,16 @@ struct ProgrammesView: View {
 			guard let c = ch else { dismiss(); return }
 			title = L("guide_for", c.name)
 		}
-		let lib = library, days = model.prefs.epgDaysAhead
+		let lib = library, days = model.prefs.epgDaysAhead, prefs = model.prefs
+		let byTime: (Int64, Bool)? = if case .byTime(let a, let f) = mode { (a, f) } else { nil }
 		let found: [(Programme, Channel)] = await Task.detached {
 			if let c = ch {
 				let now = nowMs()
 				let back = Int64(c.hasCatchup ? max(1, c.catchupDays) : 0)
 				return lib.epg.schedule(c, from: now - back * 86_400_000, to: now + Int64(days) * 86_400_000).map { ($0, c) }
+			}
+			if let byTime {
+				return lib.epg.atTime(lib.channels, at: byTime.0, favouritesOnly: byTime.1, favourites: prefs.favorites)
 			}
 			return lib.epg.onNow(lib.channels)
 		}.value
@@ -353,7 +359,10 @@ struct ProgrammesView: View {
 	}
 
 	private func schedule(_ p: Programme, _ ch: Channel) {
-		model.recorder.schedule(ch, title: p.title, start: p.start, end: p.stop)
+		if !model.recorder.schedule(ch, title: p.title, start: p.start, end: p.stop) {
+			say(L("recording_limit_reached"))
+			return
+		}
 		say(L("recording_scheduled", p.title, Format.dateTime(p.start)))
 	}
 }
