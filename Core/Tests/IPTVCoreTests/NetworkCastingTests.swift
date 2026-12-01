@@ -35,7 +35,7 @@ final class NetworkCastingTests: XCTestCase {
 		XCTAssertEqual(grouped[.roku], ["http://192.168.1.7:8060/"])
 	}
 
-	private let description = """
+	private let descriptionXml = """
 		<?xml version="1.0"?>
 		<root><device><deviceType>urn:schemas-upnp-org:device:MediaRenderer:1</deviceType>
 		<friendlyName>Living Room TV</friendlyName><manufacturer>Acme</manufacturer>
@@ -44,7 +44,7 @@ final class NetworkCastingTests: XCTestCase {
 		"""
 
 	func testDescriptionParsing() {
-		let d = NetworkCasting.parseDescription(location: "http://192.168.1.5:9197/dmr.xml", xml: description)
+		let d = NetworkCasting.parseDescription(location: "http://192.168.1.5:9197/dmr.xml", xml: descriptionXml)
 		XCTAssertEqual(d?.name, "Living Room TV")
 		XCTAssertEqual(d?.avTransportControlUrl, "http://192.168.1.5:9197/upnp/control/AVTransport1")
 		XCTAssertEqual(d?.isSonos, false)
