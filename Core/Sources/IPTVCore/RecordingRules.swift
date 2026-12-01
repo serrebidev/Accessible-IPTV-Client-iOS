@@ -16,7 +16,7 @@ public enum RecordingLimits {
 		var peak = 1 // the new recording itself
 		var points: Set<Int64> = [start]
 		for (s, e) in windows where s < end && e > start {
-			points.insert(max(s, start))
+			points.insert(Swift.max(s, start))
 			if e > start && e < end { points.insert(e) }
 		}
 		for t in points {
