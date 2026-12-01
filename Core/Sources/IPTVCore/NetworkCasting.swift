@@ -282,8 +282,8 @@ public enum NetworkCasting {
 				target = desc.avTransportControlUrl; name = desc.name
 			}
 			_ = name
-			try soap(transport, target, action: "SetAVTransportURI", body: setUriBody(url: url, title: title, mime: mime, sonos: device.kind == .sonos))
-			try soap(transport, target, action: "Play", body: transportBody("Play"))
+			try soap(transport, controlUrl: target, action: "SetAVTransportURI", body: setUriBody(url: url, title: title, mime: mime, sonos: device.kind == .sonos))
+			try soap(transport, controlUrl: target, action: "Play", body: transportBody("Play"))
 		case .roku:
 			guard rokuSupports(mime) else { throw CastError.rokuTS }
 			_ = try transport(Request(url: rokuLaunchUrl(base: device.target, url: url, title: title, mime: mime), method: "POST"))
@@ -299,7 +299,7 @@ public enum NetworkCasting {
 
 	public static func pause(_ transport: Transport, device: Device) throws {
 		switch device.kind {
-		case .dlna, .sonos: try soap(transport, device.target, action: "Pause", body: transportBody("Pause"))
+		case .dlna, .sonos: try soap(transport, controlUrl: device.target, action: "Pause", body: transportBody("Pause"))
 		case .roku: _ = try transport(Request(url: "\(device.target)/keypress/Play", method: "POST"))
 		case .kodi: for id in try kodiPlayerIds(rpc(transport, device, method: "Player.GetActivePlayers")) {
 			_ = try rpc(transport, device, method: "Player.PlayPause", params: ["playerid": id]) }
@@ -308,7 +308,7 @@ public enum NetworkCasting {
 
 	public static func resume(_ transport: Transport, device: Device) throws {
 		switch device.kind {
-		case .dlna, .sonos: try soap(transport, device.target, action: "Play", body: transportBody("Play"))
+		case .dlna, .sonos: try soap(transport, controlUrl: device.target, action: "Play", body: transportBody("Play"))
 		case .roku: _ = try transport(Request(url: "\(device.target)/keypress/Play", method: "POST"))
 		case .kodi: for id in try kodiPlayerIds(rpc(transport, device, method: "Player.GetActivePlayers")) {
 			_ = try rpc(transport, device, method: "Player.PlayPause", params: ["playerid": id]) }
@@ -317,7 +317,7 @@ public enum NetworkCasting {
 
 	public static func stop(_ transport: Transport, device: Device) {
 		switch device.kind {
-		case .dlna, .sonos: try? soap(transport, device.target, action: "Stop", body: transportBody("Stop"))
+		case .dlna, .sonos: try? soap(transport, controlUrl: device.target, action: "Stop", body: transportBody("Stop"))
 		case .roku: _ = try? transport(Request(url: "\(device.target)/keypress/Home", method: "POST")) // ECP has no stop; Home leaves the player.
 		case .kodi:
 			if let ids = try? kodiPlayerIds(rpc(transport, device, method: "Player.GetActivePlayers")) {
