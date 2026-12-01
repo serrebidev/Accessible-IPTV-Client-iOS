@@ -178,6 +178,8 @@ struct PlayerScreen: View {
 	@State private var timingText = ""
 	#if os(iOS)
 	@State private var pickingAirPlay = false
+	@State private var manualKind: NetworkCasting.Kind?
+	@State private var addressText = ""
 	#endif
 	@AccessibilityFocusState private var voFocus: Target?
 	@FocusState private var focus: Target?
@@ -205,11 +207,15 @@ struct PlayerScreen: View {
 	private enum Destination {
 		case thisDevice, airPlay
 		case renderer(PlayerController.Renderer)
+		case network(NetworkCasting.Device)
+		case manual(NetworkCasting.Kind)
 		var label: String {
 			switch self {
 			case .thisDevice: return L("destination_this_device")
 			case .airPlay: return L("destination_airplay")
 			case .renderer(let renderer): return L("cast_device", renderer.name)
+			case .network(let device): return L("net_cast_device", device.name, L("cast_type_\(device.kind.rawValue)"))
+			case .manual(let kind): return L("cast_by_address", L("cast_type_\(kind.rawValue)"))
 			}
 		}
 	}
@@ -288,6 +294,23 @@ struct PlayerScreen: View {
 			Button(L("reset_timing")) { c.setSubtitleDelay(0); voFocus = .pause }
 			Button(L("cancel"), role: .cancel) { voFocus = .pause }
 		}
+		#if os(iOS)
+		.alert(L("cast_by_address", L("cast_type_\(manualKind?.rawValue ?? "dlna")")), isPresented: Binding(get: { manualKind != nil }, set: { if !$0 { manualKind = nil } })) {
+			TextField(L("cast_address_hint"), text: $addressText)
+				.accessibilityLabel(L("cast_address_hint"))
+			Button(L("cast")) {
+				if let kind = manualKind, c.addNetDevice(kind: kind, address: addressText),
+					let device = c.netDevices.last(where: { $0.kind == kind }) {
+					c.castToNetwork(device)
+				} else { c.say(L("cast_address_invalid"), 1) }
+				manualKind = nil
+				voFocus = .pause
+			}
+			Button(L("cancel"), role: .cancel) { manualKind = nil; voFocus = .pause }
+		} message: {
+			Text(L("cast_address_help"))
+		}
+		#endif
 		.alert(L("next_episode"), isPresented: Binding(get: { model.nextEpisodeOffer != nil }, set: { if !$0 { model.cancelNextEpisode() } }),
 			presenting: model.nextEpisodeOffer) { next in
 			Button(L("play_now")) { model.cancelNextEpisode(); model.open(next); voFocus = .pause }
@@ -479,6 +502,11 @@ struct PlayerScreen: View {
 		if c.localFile { c.say(L("cast_local_file"), 1); return }
 		var list: [Destination] = [.thisDevice, .airPlay]
 		list += c.renderers().map { .renderer($0) }
+		list += c.netDevices.map { .network($0) }
+		// SSDP discovery needs a multicast entitlement iOS does not grant this
+		// app, so DLNA and Roku (and any Kodi/Sonos Bonjour missed) can be
+		// added by address.
+		list += NetworkCasting.Kind.allCases.map { .manual($0) }
 		choosing = .destination(list)
 	}
 
@@ -489,6 +517,10 @@ struct PlayerScreen: View {
 		}) { return index }
 		if c.usesNative && c.nativePlayer.isExternalPlaybackActive,
 			let index = list.firstIndex(where: { if case .airPlay = $0 { return true }; return false }) { return index }
+		if let net = c.netTarget, let index = list.firstIndex(where: {
+			if case .network(let device) = $0 { return device.target == net.target }
+			return false
+		}) { return index }
 		return 0
 	}
 
@@ -498,6 +530,8 @@ struct PlayerScreen: View {
 			if c.casting != nil || c.isRelayingVideo { c.cast(to: nil) }
 		case .airPlay: pickingAirPlay = true
 		case .renderer(let renderer): c.cast(to: renderer)
+		case .network(let device): c.castToNetwork(device)
+		case .manual(let kind): manualKind = kind; addressText = ""
 		}
 	}
 	#endif

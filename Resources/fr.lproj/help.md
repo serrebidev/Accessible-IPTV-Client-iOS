@@ -60,6 +60,8 @@ Un épisode a les boutons Épisode précédent et Épisode suivant. Avec Lire au
 
 Sous-titres, Fichier de sous-titres charge un fichier SRT ou WebVTT. Synchronisation des sous-titres les retarde avec un nombre positif de millisecondes, ou les avance avec un nombre négatif (fichiers chargés uniquement). Réinitialiser remet 0.
 
+Destination de lecture liste aussi Kodi et Sonos trouvés sur votre réseau, chacun avec son type. Choisissez-en un et l’appareil lit le flux lui-même, cet appareil lâche donc sa connexion. La pause agit sur l’appareil ; choisir Cet appareil arrête l’envoi et la lecture revient ici. Les lecteurs DLNA et Roku se trouvent par recherche réseau sur Android et sur ordinateur, mais iOS ne permet cette recherche qu’aux apps disposant d’une autorisation spéciale d’Apple ; ici, ils s’ajoutent donc par adresse depuis la même liste : pour DLNA, l’adresse de description du lecteur ; pour Sonos, Roku ou Kodi, son adresse. La première fois, iOS demande l’accès au réseau local : la diffusion en a besoin pour atteindre les appareils de votre réseau. Roku lit uniquement HLS et MP4, pas MPEG-TS. Kodi doit autoriser le contrôle à distance par HTTP. Cet appareil et le lecteur doivent être sur le même réseau.
+
 # Enregistrements
 
 Les actions d’un programme offrent aussi Enregistrer chaque jour, Enregistrer chaque semaine et Enregistrer la série. Chaque jour enregistre le même programme à la même heure les jours suivants, chaque semaine le même jour de semaine, et la série chaque diffusion future du même titre sur cette chaîne dans le guide. Une diffusion déjà programmée, en cours d’enregistrement ou déjà enregistrée n’est pas programmée à nouveau.

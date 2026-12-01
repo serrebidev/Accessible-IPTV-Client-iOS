@@ -60,6 +60,8 @@ Um episódio tem os botões Episódio anterior e Próximo episódio. Com Reprodu
 
 Legendas, Arquivo de legendas carrega um arquivo SRT ou WebVTT. Sincronização das legendas atrasa as legendas com um número positivo de milissegundos, ou adianta com um negativo (só arquivos carregados). Redefinir volta a 0.
 
+Destino de reprodução também lista Kodi e Sonos encontrados na sua rede, cada um com seu tipo. Escolha um e o dispositivo reproduz a transmissão por conta própria, então este dispositivo solta sua conexão. A pausa funciona no dispositivo; escolher Este aparelho para o envio e a reprodução volta para cá. Renderizadores DLNA e reprodutores Roku são encontrados por busca na rede no Android e no desktop, mas o iOS só permite essa busca a apps com um direito especial da Apple, então aqui eles são adicionados por endereço na mesma lista: para DLNA, o endereço de descrição do renderizador; para Sonos, Roku ou Kodi, o endereço dele. Na primeira vez, o iOS pede acesso à rede local: a transmissão precisa dele para alcançar os aparelhos da sua rede. O Roku reproduz apenas HLS e MP4, não MPEG-TS. O Kodi precisa permitir controle remoto por HTTP. Este aparelho e o renderizador devem estar na mesma rede.
+
 # Gravações
 
 As ações de um programa também oferecem Gravar diariamente, Gravar semanalmente e Gravar a série. Diariamente grava o mesmo programa no mesmo horário nos dias seguintes, semanalmente no mesmo dia da semana, e a série grava cada exibição futura com o mesmo título naquele canal no guia. Uma exibição já agendada, em gravação ou já gravada não é agendada de novo.

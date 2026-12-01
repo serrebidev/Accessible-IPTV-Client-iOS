@@ -60,6 +60,8 @@ Eine Folge hat die Schaltflächen Vorherige Folge und Nächste Folge. Ist in den
 
 Untertitel, Untertiteldatei lädt eine SRT- oder WebVTT-Datei. Untertitel-Timing verschiebt Untertitel mit einer positiven Zahl von Millisekunden nach hinten, mit einer negativen nach vorn (nur geladene Dateien). Zurücksetzen setzt 0.
 
+Das Wiedergabeziel listet auch Kodi und Sonos in deinem Netzwerk, jeweils mit Typ. Wähle eines, und das Gerät spielt den Stream selbst, sodass dieses Gerät seine Verbindung loslässt. Pause wirkt auf dem Gerät; Dieses Gerät wählen beendet die Übertragung, und die Wiedergabe kehrt hierher zurück. DLNA-Renderer und Roku-Player werden unter Android und auf dem Desktop per Netzwerksuche gefunden, aber iOS erlaubt diese Suche nur Apps mit einer besonderen Apple-Berechtigung, daher werden sie hier aus derselben Liste per Adresse hinzugefügt: für DLNA die Beschreibungsadresse des Renderers, für Sonos, Roku oder Kodi seine Adresse. Beim ersten Mal fragt iOS um Zugriff auf das lokale Netzwerk: Cast braucht ihn, um Geräte in deinem Netzwerk zu erreichen. Roku spielt nur HLS und MP4, kein MPEG-TS. Kodi muss die Fernsteuerung über HTTP erlauben. Dieses Gerät und der Renderer müssen im selben Netzwerk sein.
+
 # Aufnahmen
 
 Die Aktionen eines Programms bieten auch Täglich aufnehmen, Wöchentlich aufnehmen und Serie aufnehmen. Täglich nimmt dieselbe Sendung zur selben Zeit an späteren Tagen auf, Wöchentlich am selben Wochentag, und Serie jede künftige Ausstrahlung desselben Titels auf diesem Kanal im Führer. Eine Ausstrahlung, die schon geplant ist, gerade läuft oder schon aufgenommen wurde, wird nicht erneut geplant.

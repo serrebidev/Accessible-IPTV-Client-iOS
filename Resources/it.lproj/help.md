@@ -60,6 +60,8 @@ Un episodio ha i pulsanti Episodio precedente ed Episodio successivo. Con Riprod
 
 Sottotitoli, File di sottotitoli carica un file SRT o WebVTT. Sincronizzazione sottotitoli li ritarda con un numero positivo di millisecondi, o li anticipa con uno negativo (solo file caricati). Ripristina imposta 0.
 
+Destinazione di riproduzione elenca anche Kodi e Sonos trovati sulla tua rete, ciascuno con il suo tipo. Scegline uno e il dispositivo riproduce lo stream da sé, così questo dispositivo lascia la sua connessione. La pausa agisce sul dispositivo; scegliere Questo dispositivo interrompe l’invio e la riproduzione torna qui. Renderer DLNA e lettori Roku si trovano con la ricerca in rete su Android e sul desktop, ma iOS consente quella ricerca solo alle app con uno speciale permesso Apple, quindi qui si aggiungono per indirizzo dalla stessa lista: per DLNA l’indirizzo di descrizione del renderer, per Sonos, Roku o Kodi il suo indirizzo. La prima volta iOS chiede l’accesso alla rete locale: la trasmissione ne ha bisogno per raggiungere i dispositivi sulla tua rete. Roku riproduce solo HLS e MP4, non MPEG-TS. Kodi deve consentire il controllo remoto tramite HTTP. Questo dispositivo e il renderer devono essere sulla stessa rete.
+
 # Registrazioni
 
 Le azioni di un programma offrono anche Registra ogni giorno, Registra ogni settimana e Registra la serie. Ogni giorno registra lo stesso programma alla stessa ora nei giorni successivi, ogni settimana lo stesso giorno della settimana, e la serie ogni replica futura con lo stesso titolo su quel canale nella guida. Una replica già programmata, in registrazione o già registrata non viene programmata di nuovo.

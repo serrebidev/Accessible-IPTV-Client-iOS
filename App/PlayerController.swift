@@ -129,6 +129,12 @@ final class PlayerController: NSObject, ObservableObject {
 	private var found: [RendererItem] = []
 	/// The cast receiver VLC plays to, applied with each open.
 	private var castTarget: RendererItem?
+	/// Network renderers found over Bonjour (Kodi, Sonos) plus any added by address.
+	@Published private(set) var netDevices: [NetworkCasting.Device] = []
+	private var netBrowser: NetCastBrowser?
+	private var manualDevices: [NetworkCasting.Device] = []
+	/// The DLNA/Sonos/Roku/Kodi device currently playing this stream, if any.
+	private(set) var netTarget: NetworkCasting.Device?
 	private var videoRelay: VideoRelay?
 	private var castPreparation: Task<Void, Never>?
 	#endif
@@ -266,6 +272,16 @@ final class PlayerController: NSObject, ObservableObject {
 				})
 				if (try? d.start()) != nil { discoverers.append(d) }
 			}
+			let browser = NetCastBrowser()
+			browser.onChange = { [weak self] devices in
+				Task { @MainActor in
+					guard let self else { return }
+					var seen = Set<String>()
+					self.netDevices = (devices + self.manualDevices).filter { seen.insert($0.target).inserted }
+				}
+			}
+			browser.start()
+			netBrowser = browser
 		}
 		#endif
 	}
@@ -944,6 +960,13 @@ final class PlayerController: NSObject, ObservableObject {
 
 	func pause() {
 		guard !closing else { return }
+		#if os(iOS)
+		if let netTarget {
+			isPaused = true
+			Task.detached { try? NetworkCasting.pause(NetworkCasting.urlTransport, device: netTarget) }
+			return
+		}
+		#endif
 		if let sharePlayback {
 			intent.pause()
 			isPaused = true
@@ -974,6 +997,13 @@ final class PlayerController: NSObject, ObservableObject {
 
 	func resume() {
 		guard !closing else { return }
+		#if os(iOS)
+		if let netTarget {
+			isPaused = false
+			Task.detached { try? NetworkCasting.resume(NetworkCasting.urlTransport, device: netTarget) }
+			return
+		}
+		#endif
 		if let sharePlayback {
 			intent.play()
 			isPaused = false
@@ -1258,9 +1288,61 @@ final class PlayerController: NSObject, ObservableObject {
 		return found.filter { seen.insert($0.name).inserted }.map { Renderer(name: $0.name, item: $0) }
 	}
 
+	/// Adds a DLNA/Roku/Kodi/Sonos renderer by address (SSDP discovery is not
+	/// available to iOS apps without a multicast entitlement). True when usable.
+	func addNetDevice(kind: NetworkCasting.Kind, address: String) -> Bool {
+		guard let device = NetworkCasting.manualDevice(kind: kind, address: address) else { return false }
+		if !manualDevices.contains(device) { manualDevices.append(device) }
+		var seen = Set<String>()
+		netDevices = (netDevices + [device]).filter { seen.insert($0.target).inserted }
+		return true
+	}
+
+	/// Sends this stream to a network renderer, which fetches the provider URL
+	/// itself: local playback stops, like a Chromecast transfer.
+	func castToNetwork(_ device: NetworkCasting.Device) {
+		guard !closing else { return }
+		let url = request.url
+		let title = channel?.name ?? nowPlaying
+		Task.detached {
+			var castError: Error?
+			do { try NetworkCasting.play(NetworkCasting.urlTransport, device: device, url: url, title: title) }
+			catch { castError = error }
+			await MainActor.run { [weak self] in
+				guard let self, !self.closing else { return }
+				if castError != nil {
+					self.say((castError as? NetworkCasting.CastError) == .rokuTS
+						? L("cast_roku_ts", device.name) : L("cast_failed", device.name), 1)
+					return
+				}
+				self.stopNative()
+				PlaybackTeardown.stop(self.player)
+				self.videoRelay?.stop()
+				self.videoRelay = nil
+				self.castTarget = nil
+				self.netTarget = device
+				self.casting = device.name
+				self.say(L("casting_to", device.name), 2)
+			}
+		}
+	}
+
+	/// Stops the network renderer and takes the stream back on this device.
+	func stopNetworkCast() {
+		guard let device = netTarget else { return }
+		netTarget = nil
+		casting = nil
+		Task.detached { NetworkCasting.stop(NetworkCasting.urlTransport, device: device) }
+		usesNative = PlaybackBackend.preferred(for: request.url) == .native
+		usesAether = PlaybackBackend.preferred(for: request.url) == .aether
+		open()
+		say(L("cast_stopped"), 2)
+	}
+
 	/// Moves playback to a Chromecast (libVLC's renderer), or back to this device.
 	func cast(to r: Renderer?) {
 		guard !closing else { return }
+		if r == nil, netTarget != nil { stopNetworkCast(); return }
 		if let r {
 			if usesAether {
 				// Conversion reads libVLC's tracks: demote first, then the relay flow opens it.

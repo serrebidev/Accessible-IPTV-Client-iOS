@@ -60,6 +60,8 @@ Az epizódnak Előző epizód és Következő epizód gombja van. Ha a Beállít
 
 A Feliratok, Feliratfájl SRT vagy WebVTT fájlt tölt be. A Felirat időzítése pozitív ezredmásodperccel későbbre, negatívval korábbra teszi a feliratokat (csak betöltött fájlnál). A Visszaállítás 0-ra állítja.
 
+A lejátszási cél a hálózaton talált Kodit és Sonost is felsorolja, típusukkal. Válasszon egyet, és az eszköz maga játssza le a streamet, így ez az eszköz elengedi a kapcsolatát. A szünet az eszközön működik; az Ez az eszköz választása leállítja a küldést, és a lejátszás visszatér ide. A DLNA-megjelenítők és Roku-lejátszók Androidon és asztali gépen hálózati kereséssel találhatók meg, de az iOS ezt a keresést csak külön Apple-jogosultsággal rendelkező alkalmazásoknak engedi, ezért itt ugyanabból a listából címmel adhatók hozzá: DLNA esetén a megjelenítő leírásának címe, Sonos, Roku vagy Kodi esetén a címe. Első alkalommal az iOS engedélyt kér a helyi hálózathoz: az átküldésnek szüksége van rá a hálózati eszközök eléréséhez. A Roku csak HLS-t és MP4-et játszik, MPEG-TS-t nem. A Kodinak engedélyeznie kell a HTTP-n keresztüli távirányítást. Ennek az eszköznek és a megjelenítőnek ugyanazon a hálózaton kell lennie.
+
 # Rögzítések
 
 Egy műsor műveletei között szerepel a Rögzítés naponta, a Rögzítés hetente és a Sorozat rögzítése is. A naponta ugyanazt a műsort rögzíti ugyanabban az időpontban a következő napokon, a hetente ugyanazon a hétköznapon, a sorozat pedig minden jövőbeli adást ugyanazzal a címmel azon a csatornán a műsorújságban. A már ütemezett, éppen rögzítés alatt álló vagy korábban rögzített adás nem kerül újra ütemezésre.

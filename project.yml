@@ -83,7 +83,7 @@ targets:
         NSAppTransportSecurity:
           NSAllowsArbitraryLoads: true
         NSLocalNetworkUsageDescription: Finds playback devices and shares converted video with them.
-        NSBonjourServices: [_googlecast._tcp]
+        NSBonjourServices: [_googlecast._tcp, _xbmc-jsonrpc-h._tcp, _sonos._tcp]
         NSMicrophoneUsageDescription: Voice search listens for a channel name.
         NSSpeechRecognitionUsageDescription: Voice search turns what you say into a search.
         # Recordings appear in the Files app under On My iPhone.

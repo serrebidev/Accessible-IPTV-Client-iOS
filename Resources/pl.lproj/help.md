@@ -60,6 +60,8 @@ Odcinek ma przyciski Poprzedni odcinek i Następny odcinek. Gdy w Ustawieniach w
 
 Napisy, Plik napisów wczytuje plik SRT lub WebVTT. Synchronizacja napisów opóźnia napisy o dodatnią liczbę milisekund albo przyspiesza o ujemną (tylko wczytane pliki). Resetuj ustawia 0.
 
+Miejsce odtwarzania wymienia też znalezione w twojej sieci Kodi i Sonos, każde z typem. Wybierz jedno, a urządzenie samo odtwarza strumień, więc to urządzenie zwalnia swoje połączenie. Pauza działa na urządzeniu; wybranie To urządzenie zatrzymuje wysyłanie, a odtwarzanie wraca tutaj. Renderery DLNA i odtwarzacze Roku znajdują się przez wyszukiwanie w sieci na Androidzie i komputerze, ale iOS pozwala na to wyszukiwanie tylko aplikacjom ze specjalnym uprawnieniem Apple, więc tutaj dodaje się je po adresie z tej samej listy: dla DLNA adres opisu renderera, dla Sonos, Roku lub Kodi jego adres. Za pierwszym razem iOS prosi o dostęp do sieci lokalnej: przesyłanie potrzebuje go, aby sięgać urządzeń w twojej sieci. Roku odtwarza tylko HLS i MP4, nie MPEG-TS. Kodi musi pozwalać na zdalne sterowanie przez HTTP. To urządzenie i renderer muszą być w tej samej sieci.
+
 # Nagrania
 
 Akcje programu oferują też Nagrywaj codziennie, Nagrywaj co tydzień i Nagrywaj serial. Codziennie nagrywa ten sam program o tej samej porze w kolejnych dniach, co tydzień w ten sam dzień tygodnia, a serial każdą przyszłą emisję o tym samym tytule na tym kanale w przewodniku. Emisja już zaplanowana, nagrywana lub nagrana nie jest planowana ponownie.

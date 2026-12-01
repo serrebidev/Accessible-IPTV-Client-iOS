@@ -60,6 +60,8 @@ An episode has Previous episode and Next episode buttons. With Play the next epi
 
 Subtitles, Subtitle file loads an SRT or WebVTT file. Subtitle timing moves subtitles later with a positive number of milliseconds, or earlier with a negative one (loaded files only). Reset sets 0.
 
+Playback destination also lists Kodi and Sonos found on your network, each with its type. Choose one and the device plays the stream itself, so this device lets go of its connection. Pause works on the device; choosing This device stops casting and playback returns here. DLNA renderers and Roku players are found by network search on Android and desktop, but iOS only allows that search to apps with a special Apple entitlement, so here they are added by address from the same list: for DLNA enter the renderer’s description address, for Sonos, Roku or Kodi its address. The first time, iOS asks to allow local network access: casting needs it to reach devices on your network. Roku plays HLS and MP4 only, not MPEG-TS. Kodi must allow remote control over HTTP. This device and the renderer must be on the same network.
+
 # Recordings
 
 A programme’s actions also offer Record Daily, Record Weekly and Record Series. Daily records the same programme at the same time on later days, Weekly on the same weekday, and Series records every future airing of the same title on that channel found in the guide. An airing already scheduled, recording now, or recorded before is not scheduled again.

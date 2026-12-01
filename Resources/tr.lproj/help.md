@@ -60,6 +60,8 @@ Bir bölümde Önceki bölüm ve Sonraki bölüm düğmeleri vardır. Ayarlar’
 
 Altyazılar, Altyazı dosyası bir SRT veya WebVTT dosyası yükler. Altyazı zamanlaması altyazıları pozitif bir milisaniye sayısıyla geciktirir, negatif sayıyla öne alır (yalnızca yüklenen dosyalar). Sıfırla 0 yapar.
 
+Oynatma hedefi, ağınızda bulunan Kodi ve Sonos’u da türleriyle listeler. Birini seçin; cihaz akışı kendisi oynatır, böylece bu cihaz bağlantısını bırakır. Duraklatma cihazda çalışır; Bu cihazı seçmek göndermeyi durdurur ve oynatma buraya döner. DLNA işleyiciler ve Roku oynatıcılar Android ile masaüstünde ağ aramasıyla bulunur, ancak iOS bu aramaya yalnızca özel Apple yetkisine sahip uygulamalarda izin verir; bu yüzden burada aynı listeden adres ile eklenirler: DLNA için işleyicinin açıklama adresi, Sonos, Roku veya Kodi için adresi. İlk seferde iOS yerel ağ erişimi ister: yayın, ağınızdaki cihazlara ulaşmak için buna ihtiyaç duyar. Roku yalnızca HLS ve MP4 oynatır, MPEG-TS oynatmaz. Kodi’nin HTTP üzerinden uzaktan denetime izin vermesi gerekir. Bu cihaz ve işleyici aynı ağda olmalıdır.
+
 # Kayıtlar
 
 Bir programın eylemleri Her gün kaydet, Her hafta kaydet ve Diziyi kaydet seçeneklerini de sunar. Her gün, aynı programı sonraki günlerde aynı saatte; her hafta aynı hafta gününde; dizi ise rehberde o kanalda aynı başlıklı her gelecek yayını kaydeder. Zaten zamanlanmış, şu anda kaydedilen veya daha önce kaydedilmiş bir yayın yeniden zamanlanmaz.
