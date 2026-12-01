@@ -102,6 +102,7 @@
 "channels" = "Csatornák";
 "check_updates" = "Frissítések keresése";
 "checking_updates" = "Ellenőrzés…";
+"choose_saved_queue" = "Válasszon mentett sort";
 "clear" = "Törlés";
 "close" = "Bezárás";
 "compatibility_playback" = "Kompatibilis lejátszás";
@@ -114,8 +115,10 @@
 "delete_recording" = "Rögzítés törlése";
 "delete_recording_desc" = "Rákérdezés után töröl egy mentett rögzítést az eszközről.";
 "delete_recording_q" = "Törli ezt: %1$@?";
+"delete_saved_queue" = "Mentett sor törlése";
 "delete_search" = "Keresés törlése";
 "delete_source_q" = "Törli ezt: %1$@?";
+"delete_this_queue" = "Törli ezt a mentett sort: %1$@?";
 "deleted_recordings_count" = "%1$ld törölt rögzítés";
 "destination_airplay" = "AirPlay-eszköz";
 "destination_this_device" = "Ez az eszköz";
@@ -199,6 +202,7 @@
 "listen_channel_desc" = "Lejátssza a csatorna hangját az alkalmazás megnyitása nélkül, zárolt képernyővel is.";
 "live_tv" = "Élő TV";
 "load_errors" = "Hiba: %1$@";
+"load_saved_queue" = "Mentett sor betöltése";
 "loading" = "Betöltés…";
 "m3u_file" = "M3U fájl";
 "m3u_playlist" = "M3U";
@@ -240,6 +244,7 @@
 "no_recent" = "Még nem nézett semmit.";
 "no_recording_running" = "Nincs folyamatban rögzítés.";
 "no_reminders" = "Nincsenek emlékeztetők";
+"no_saved_queues" = "Nincs mentett sor";
 "no_saved_searches" = "Nincsenek mentett keresések";
 "no_sources" = "Még nincs forrás. Adjon hozzá egyet a beállításokban.";
 "no_subtitles" = "Nincs felirat.";
@@ -311,8 +316,15 @@
 "programme_start" = "Kezdés";
 "programme_started" = "Az a műsor már elkezdődött.";
 "programme_times" = "%1$@, %2$@–%3$@";
+"queue_deleted" = "Sor törölve: %1$@";
 "queue_empty" = "A sor üres";
+"queue_loaded" = "Sor betöltve: %1$@";
+"queue_name_bad" = "Adjon meg 1–80 karakteres sornevet, és adjon hozzá egy rögzítést.";
+"queue_name_exists" = "Már van mentett sor ezzel a névvel.";
+"queue_name_hint" = "A sor neve";
+"queue_playing_save" = "Előbb állítsa le a sort.";
 "queue_position" = "%1$ld / %2$ld";
+"queue_saved" = "Sor mentve: %1$@";
 "recently_watched" = "Legutóbb nézett";
 "reconnecting" = "Újrakapcsolódás…";
 "record" = "Rögzítés";
@@ -368,6 +380,8 @@
 "rename_list" = "Lista átnevezése";
 "rename_title" = "Cím átnevezése";
 "repeat" = "Ismétlés";
+"replace_current_queue" = "Lecseréli az aktuális lejátszási sort?";
+"replace_saved_queue" = "Lecseréli az ezzel a névvel mentett sort?";
 "report_issue" = "Probléma bejelentése a GitHubon";
 "report_issue_details" = "Leírás";
 "report_issue_summary" = "Cím";
@@ -378,8 +392,11 @@
 "retry" = "Újra";
 "row_actions_hint" = "További műveletek érhetők el.";
 "save" = "Mentés";
+"save_queue" = "Sor mentése";
 "saved_on" = "%1$@";
 "saved_on_size" = "%1$@, %2$@";
+"saved_playback_queues" = "Mentett lejátszási sorok";
+"saved_queue_limit" = "30 sort menthet.";
 "saved_recordings" = "Mentett rögzítések";
 "saved_recordings_desc" = "Felsorolja az eszközre mentett kész rögzítéseket és letöltéseket.";
 "saved_search_added" = "Keresés mentve: %1$@";

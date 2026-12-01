@@ -78,6 +78,8 @@ Les requêtes HLS sont effectuées une à une. Les téléchargements nécessiten
 
 L’enregistrement et le téléchargement demandent au moins 256 Mo libres là où les enregistrements sont sauvés. Quand il n’y en a pas assez, l’application refuse et dit combien il en reste.
 
+Enregistrer la file conserve la file sous un nom ; jusqu’à 30 files peuvent être enregistrées. Charger la file enregistrée remplace la file actuelle par une file enregistrée, et Supprimer la file enregistrée retire une file enregistrée après confirmation.
+
 # Réglages
 
 Exporter les réglages enregistre sources, identifiants, favoris et options dans un fichier. Importer les réglages en charge un depuis cet appareil, un autre ou l’app Android. Langue ouvre la page de cette app dans l’app Réglages.

@@ -114,6 +114,12 @@ public final class Prefs {
 		set { d.set(PlaybackQueue.toJson(newValue), forKey: "playbackQueue") }
 	}
 
+	/// Named saved playback queues, up to `PlaybackQueue.maxSaved`; see `PlaybackQueue`.
+	public var savedPlaybackQueues: [PlaybackQueue.SavedQueue] {
+		get { PlaybackQueue.parseSaved(str("savedPlaybackQueues", "{}")) }
+		set { d.set(PlaybackQueue.toJsonSaved(newValue), forKey: "savedPlaybackQueues") }
+	}
+
 	/// Minutes a scheduled recording starts early and runs late (desktop: 0 and 2).
 	public var prePadMinutes: Int { get { int("prePad", 0) } set { d.set(newValue, forKey: "prePad") } }
 	public var postPadMinutes: Int { get { int("postPad", 2) } set { d.set(newValue, forKey: "postPad") } }
@@ -201,7 +207,7 @@ public final class Prefs {
 		"prePad": "i", "postPad": "i", "announceLevel": "i", "subtitlesEnabled": "b", "speakSubtitles": "b", "recent": "s", "channelTracks": "s",
 		"autoNextEpisode": "b", "resumePositions": "s", "epgChannelOverrides": "s", "recordingLimits": "s",
 		"savedSearches": "s", "savedSearchSeen": "s", "favouriteLists": "s", "recordingTitles": "s",
-		"playbackQueue": "s", "recordingTrash": "set",
+		"playbackQueue": "s", "savedPlaybackQueues": "s", "recordingTrash": "set",
 	]
 	public static let exportApp = "AccessibleIPTV-iOS"
 	private static let importable: Set<String> = [exportApp, "AccessibleIPTV-Android"]

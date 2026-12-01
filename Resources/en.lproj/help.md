@@ -78,6 +78,8 @@ HLS requests run one at a time. Downloads need the stream to themselves.
 
 Recording and downloading need at least 256 MB free where recordings are saved. When there is not enough, the app refuses and says how much is free.
 
+Save queue stores the queue under a name; up to 30 queues can be saved. Load saved queue replaces the current queue with a saved one, and Delete saved queue removes a saved queue after asking.
+
 # Settings
 
 Export settings saves sources, logins, favourites and options to a file. Import settings loads one from this device, another one, or the Android app. Language opens this app’s page in the Settings app.

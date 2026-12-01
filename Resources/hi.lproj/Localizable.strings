@@ -102,6 +102,7 @@
 "channels" = "चैनल";
 "check_updates" = "अपडेट जाँचें";
 "checking_updates" = "जाँच हो रही है…";
+"choose_saved_queue" = "सहेजी कतार चुनें";
 "clear" = "साफ़ करें";
 "close" = "बंद करें";
 "compatibility_playback" = "संगत प्लेबैक चालू है";
@@ -114,8 +115,10 @@
 "delete_recording" = "रिकॉर्डिंग हटाएं";
 "delete_recording_desc" = "पूछने के बाद इस डिवाइस से सहेजी गई रिकॉर्डिंग हटाता है।";
 "delete_recording_q" = "%1$@ हटाएँ?";
+"delete_saved_queue" = "सहेजी कतार हटाएँ";
 "delete_search" = "खोज हटाएँ";
 "delete_source_q" = "%1$@ हटाएँ?";
+"delete_this_queue" = "यह सहेजी कतार हटाएँ: %1$@?";
 "deleted_recordings_count" = "%1$ld हटाई गई रिकॉर्डिंग";
 "destination_airplay" = "AirPlay डिवाइस";
 "destination_this_device" = "यह डिवाइस";
@@ -199,6 +202,7 @@
 "listen_channel_desc" = "ऐप खोले बिना चैनल की आवाज़ चलाता है, स्क्रीन लॉक होने पर भी।";
 "live_tv" = "लाइव टीवी";
 "load_errors" = "विफल: %1$@";
+"load_saved_queue" = "सहेजी कतार लोड करें";
 "loading" = "लोड हो रहा है…";
 "m3u_file" = "M3U फ़ाइल";
 "m3u_playlist" = "M3U";
@@ -240,6 +244,7 @@
 "no_recent" = "अभी तक कुछ नहीं देखा।";
 "no_recording_running" = "कुछ भी रिकॉर्ड नहीं हो रहा।";
 "no_reminders" = "कोई रिमाइंडर नहीं";
+"no_saved_queues" = "कोई सहेजी कतार नहीं";
 "no_saved_searches" = "कोई सहेजी गई खोज नहीं";
 "no_sources" = "अभी कोई स्रोत नहीं है। सेटिंग्स में एक जोड़ें।";
 "no_subtitles" = "कोई उपशीर्षक नहीं।";
@@ -311,8 +316,15 @@
 "programme_start" = "शुरू";
 "programme_started" = "वह कार्यक्रम पहले ही शुरू हो गया है।";
 "programme_times" = "%1$@, %2$@ से %3$@ तक";
+"queue_deleted" = "कतार हटाई गई: %1$@";
 "queue_empty" = "कतार खाली है";
+"queue_loaded" = "कतार लोड हुई: %1$@";
+"queue_name_bad" = "1 से 80 अक्षरों का कतार नाम लिखें और एक रिकॉर्डिंग शामिल करें।";
+"queue_name_exists" = "इस नाम की सहेजी कतार पहले से है।";
+"queue_name_hint" = "इस कतार का नाम";
+"queue_playing_save" = "पहले कतार रोकें।";
 "queue_position" = "%2$ld में से %1$ld";
+"queue_saved" = "कतार सहेजी गई: %1$@";
 "recently_watched" = "हाल में देखे गए";
 "reconnecting" = "फिर से जुड़ रहा है…";
 "record" = "रिकॉर्ड";
@@ -368,6 +380,8 @@
 "rename_list" = "सूची का नाम बदलें";
 "rename_title" = "शीर्षक बदलें";
 "repeat" = "दोहराएँ";
+"replace_current_queue" = "मौजूदा प्लेबैक कतार बदलें?";
+"replace_saved_queue" = "इस नाम वाली सहेजी कतार बदलें?";
 "report_issue" = "GitHub पर समस्या की रिपोर्ट करें";
 "report_issue_details" = "विवरण";
 "report_issue_summary" = "शीर्षक";
@@ -378,8 +392,11 @@
 "retry" = "फिर से";
 "row_actions_hint" = "और क्रियाएँ उपलब्ध हैं।";
 "save" = "सहेजें";
+"save_queue" = "कतार सहेजें";
 "saved_on" = "%1$@";
 "saved_on_size" = "%1$@, %2$@";
+"saved_playback_queues" = "सहेजी प्लेबैक कतारें";
+"saved_queue_limit" = "आप 30 कतारें सहेज सकते हैं।";
 "saved_recordings" = "सहेजी गई रिकॉर्डिंग";
 "saved_recordings_desc" = "इस डिवाइस पर सहेजी गई पूरी रिकॉर्डिंग और डाउनलोड बताता है।";
 "saved_search_added" = "खोज सहेजी गई: %1$@";

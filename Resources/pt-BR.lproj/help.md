@@ -78,6 +78,8 @@ As solicitações HLS são feitas uma de cada vez. Os downloads precisam de uso 
 
 Gravar e baixar exigem pelo menos 256 MB livres onde as gravações são salvas. Quando não há o suficiente, o app recusa e diz quanto está livre.
 
+Salvar fila salva a fila com um nome; até 30 filas podem ser salvas. Carregar fila salva substitui a fila atual por uma salva, e Excluir fila salva remove uma fila salva após perguntar.
+
 # Configurações
 
 Exportar configurações salva fontes, logins, favoritos e opções em um arquivo. Importar configurações carrega um deste aparelho, de outro ou do app Android. Idioma abre a página deste app no app Ajustes.

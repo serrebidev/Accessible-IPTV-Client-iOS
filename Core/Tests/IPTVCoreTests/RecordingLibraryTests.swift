@@ -39,4 +39,55 @@ final class RecordingLibraryTests: XCTestCase {
 		XCTAssertEqual(PlaybackQueue.parse(PlaybackQueue.toJson(q)), q)
 	}
 
+	private let rows = [PlaybackQueue.Entry(id: "u1", name: "A"), PlaybackQueue.Entry(id: "u2", name: "B")]
+
+	func testSavedQueuesRoundTripSaveLoadDelete() throws {
+		var saved = try PlaybackQueue.saveNamed([], name: "  Evening  ", entries: rows)
+		XCTAssertEqual(saved.map { $0.name }, ["Evening"])
+		XCTAssertEqual(PlaybackQueue.parseSaved(PlaybackQueue.toJsonSaved(saved)), saved)
+		XCTAssertEqual(PlaybackQueue.loadNamed(saved, name: "Evening"), rows)
+		saved = PlaybackQueue.deleteNamed(saved, name: "Evening")
+		XCTAssertEqual(saved, [])
+		XCTAssertNil(PlaybackQueue.loadNamed(saved, name: "Evening"))
+	}
+
+	func testSavedQueuesReplaceNeedsPermissionAndLoadReplaces() throws {
+		var saved = try PlaybackQueue.saveNamed([], name: "News", entries: rows)
+		XCTAssertThrowsError(try PlaybackQueue.saveNamed(saved, name: "news", entries: [PlaybackQueue.Entry(id: "u9", name: "Z")])) {
+			XCTAssertEqual($0 as? PlaybackQueue.SavedError, .exists)
+		}
+		saved = try PlaybackQueue.saveNamed(saved, name: "NEWS", entries: [PlaybackQueue.Entry(id: "u9", name: "Z")], replace: true)
+		XCTAssertEqual(saved.count, 1)
+		// Loading returns exactly the saved rows: the caller replaces the live queue with them.
+		XCTAssertEqual(PlaybackQueue.loadNamed(saved, name: saved[0].name)?.map { $0.id }, ["u9"])
+	}
+
+	func testSavedQueuesLimitIsThirty() throws {
+		var saved: [PlaybackQueue.SavedQueue] = []
+		for i in 1...PlaybackQueue.maxSaved { saved = try PlaybackQueue.saveNamed(saved, name: "Q\(i)", entries: rows) }
+		XCTAssertEqual(saved.count, 30)
+		XCTAssertThrowsError(try PlaybackQueue.saveNamed(saved, name: "Q31", entries: rows)) {
+			XCTAssertEqual($0 as? PlaybackQueue.SavedError, .full)
+		}
+		// Replacing an existing name still works at the limit.
+		saved = try PlaybackQueue.saveNamed(saved, name: "q1", entries: rows, replace: true)
+		XCTAssertEqual(saved.count, 30)
+	}
+
+	func testSavedQueuesRejectBadNamesAndEmptyQueues() {
+		for bad in ["", "   ", String(repeating: "x", count: 81)] {
+			XCTAssertThrowsError(try PlaybackQueue.saveNamed([], name: bad, entries: rows)) {
+				XCTAssertEqual($0 as? PlaybackQueue.SavedError, .bad)
+			}
+		}
+		XCTAssertThrowsError(try PlaybackQueue.saveNamed([], name: "Fine", entries: [])) {
+			XCTAssertEqual($0 as? PlaybackQueue.SavedError, .bad)
+		}
+		// Stored JSON drops invalid names, case-duplicates and empty queues. Which of a
+		// case-duplicate pair survives depends on dictionary order, so only the count is fixed.
+		let parsed = PlaybackQueue.parseSaved("{\"Good\":[{\"id\":\"u1\",\"name\":\"A\"}],\"good\":[{\"id\":\"u2\",\"name\":\"B\"}],\"Empty\":[]}")
+		XCTAssertEqual(parsed.count, 1)
+		XCTAssertEqual(parsed.first?.name.lowercased(), "good")
+	}
+
 }
