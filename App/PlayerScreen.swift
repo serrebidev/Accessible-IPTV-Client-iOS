@@ -300,7 +300,7 @@ struct PlayerScreen: View {
 			Button(L("cancel"), role: .cancel) { voFocus = .pause }
 		}
 		#if os(iOS)
-		.modifier(NetCastAddressAlert(presented: $manualPresented, address: $addressText, title: manualAlertTitle,
+		.modifier(NetCastAddressAlert(presented: $manualPresented, address: $addressText, voFocus: $voFocus, title: manualAlertTitle,
 			onCast: {
 				if let kind = manualKind, c.addNetDevice(kind: kind, address: addressText),
 					let device = c.netDevices.last(where: { $0.kind == kind }) {
@@ -543,6 +543,8 @@ struct PlayerScreen: View {
 private struct NetCastAddressAlert: ViewModifier {
 	@Binding var presented: Bool
 	@Binding var address: String
+	/// The caller's VoiceOver focus: the alert returns it to Pause on close.
+	@Binding var voFocus: PlayerScreen.Target?
 	let title: String
 	let onCast: () -> Void
 	let onCancel: () -> Void
@@ -554,8 +556,8 @@ private struct NetCastAddressAlert: ViewModifier {
 				.autocapitalization(.never)
 				.disableAutocorrection(true)
 				.accessibilityLabel(L("cast_address_hint"))
-			Button(L("cast")) { onCast() }
-			Button(L("cancel"), role: .cancel) { onCancel() }
+			Button(L("cast")) { onCast(); voFocus = .pause }
+			Button(L("cancel"), role: .cancel) { onCancel(); voFocus = .pause }
 		} message: {
 			Text(L("cast_address_help"))
 		}
