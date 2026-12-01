@@ -110,6 +110,7 @@ struct RecordingsView: View {
 		}
 		.alert(L("rename_title"), isPresented: Binding(get: { renaming != nil }, set: { if !$0 { renaming = nil } }), presenting: renaming) { f in
 			TextField(L("title_hint"), text: $titleText, prompt: Text(L("title_hint")))
+				.accessibilityLabel(L("title_hint"))
 			Button(L("ok")) {
 				if let t = try? RecordingLibrary.cleanTitle(titleText) {
 					model.prefs.recordingTitles[f.name] = t

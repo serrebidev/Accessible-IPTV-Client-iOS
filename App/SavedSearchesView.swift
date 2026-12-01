@@ -42,6 +42,7 @@ struct SavedSearchesView: View {
 		.onAppear { if searches.isEmpty { say(L("no_saved_searches")) } }
 		.alert(L("add_search"), isPresented: $adding) {
 			TextField(L("search_words"), text: $query, prompt: Text(L("search_words")))
+				.accessibilityLabel(L("search_words"))
 			#if os(iOS) || os(visionOS)
 			Toggle(L("search_descriptions"), isOn: $inDescriptions)
 			#endif
