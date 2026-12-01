@@ -179,7 +179,12 @@ struct PlayerScreen: View {
 	#if os(iOS)
 	@State private var pickingAirPlay = false
 	@State private var manualKind: NetworkCasting.Kind?
+	@State private var manualPresented = false
 	@State private var addressText = ""
+	/// Precomputed: the alert title expression inline timed out the type checker.
+	private var manualAlertTitle: String {
+		L("cast_by_address", L("cast_type_\(manualKind?.rawValue ?? "dlna")"))
+	}
 	#endif
 	@AccessibilityFocusState private var voFocus: Target?
 	@FocusState private var focus: Target?
@@ -295,7 +300,7 @@ struct PlayerScreen: View {
 			Button(L("cancel"), role: .cancel) { voFocus = .pause }
 		}
 		#if os(iOS)
-		.alert(L("cast_by_address", L("cast_type_\(manualKind?.rawValue ?? "dlna")")), isPresented: Binding(get: { manualKind != nil }, set: { if !$0 { manualKind = nil } })) {
+		.alert(manualAlertTitle, isPresented: $manualPresented) {
 			TextField(L("cast_address_hint"), text: $addressText)
 				.textContentType(.URL)
 				.autocapitalization(.never)
@@ -306,10 +311,9 @@ struct PlayerScreen: View {
 					let device = c.netDevices.last(where: { $0.kind == kind }) {
 					c.castToNetwork(device)
 				} else { c.say(L("cast_address_invalid"), 1) }
-				manualKind = nil
 				voFocus = .pause
 			}
-			Button(L("cancel"), role: .cancel) { manualKind = nil; voFocus = .pause }
+			Button(L("cancel"), role: .cancel) { voFocus = .pause }
 		} message: {
 			Text(L("cast_address_help"))
 		}
@@ -534,7 +538,7 @@ struct PlayerScreen: View {
 		case .airPlay: pickingAirPlay = true
 		case .renderer(let renderer): c.cast(to: renderer)
 		case .network(let device): c.castToNetwork(device)
-		case .manual(let kind): manualKind = kind; addressText = ""
+		case .manual(let kind): manualKind = kind; addressText = ""; manualPresented = true
 		}
 	}
 	#endif
