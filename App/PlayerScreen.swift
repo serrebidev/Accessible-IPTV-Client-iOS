@@ -300,23 +300,15 @@ struct PlayerScreen: View {
 			Button(L("cancel"), role: .cancel) { voFocus = .pause }
 		}
 		#if os(iOS)
-		.alert(manualAlertTitle, isPresented: $manualPresented) {
-			TextField(L("cast_address_hint"), text: $addressText)
-				.textContentType(.URL)
-				.autocapitalization(.never)
-				.disableAutocorrection(true)
-				.accessibilityLabel(L("cast_address_hint"))
-			Button(L("cast")) {
+		.modifier(NetCastAddressAlert(presented: $manualPresented, address: $addressText, title: manualAlertTitle,
+			onCast: {
 				if let kind = manualKind, c.addNetDevice(kind: kind, address: addressText),
 					let device = c.netDevices.last(where: { $0.kind == kind }) {
 					c.castToNetwork(device)
 				} else { c.say(L("cast_address_invalid"), 1) }
 				voFocus = .pause
-			}
-			Button(L("cancel"), role: .cancel) { voFocus = .pause }
-		} message: {
-			Text(L("cast_address_help"))
-		}
+			},
+			onCancel: { voFocus = .pause }))
 		#endif
 		.alert(L("next_episode"), isPresented: Binding(get: { model.nextEpisodeOffer != nil }, set: { if !$0 { model.cancelNextEpisode() } }),
 			presenting: model.nextEpisodeOffer) { next in
@@ -543,6 +535,33 @@ struct PlayerScreen: View {
 	}
 	#endif
 }
+
+#if os(iOS)
+/// The add-a-renderer-by-address alert, as its own modifier: inline in the
+/// player body it pushed the Debug (PlaybackTests) type checker over its
+/// expression budget ("unable to type-check this expression in reasonable time").
+private struct NetCastAddressAlert: ViewModifier {
+	@Binding var presented: Bool
+	@Binding var address: String
+	let title: String
+	let onCast: () -> Void
+	let onCancel: () -> Void
+
+	func body(content: Content) -> some View {
+		content.alert(title, isPresented: $presented) {
+			TextField(L("cast_address_hint"), text: $address)
+				.textContentType(.URL)
+				.autocapitalization(.never)
+				.disableAutocorrection(true)
+				.accessibilityLabel(L("cast_address_hint"))
+			Button(L("cast")) { onCast() }
+			Button(L("cancel"), role: .cancel) { onCancel() }
+		} message: {
+			Text(L("cast_address_help"))
+		}
+	}
+}
+#endif
 
 private extension View {
 	/// A plain-key shortcut on iPad and Vision Pro keyboards; Apple TV has none.
