@@ -133,13 +133,15 @@ public enum PlaybackQueue {
 
 	public static func parseSaved(_ json: String) -> [SavedQueue] {
 		guard let o = (try? JSONSerialization.jsonObject(with: Data(json.utf8))) as? [String: Any] else { return [] }
-		return normalizeSaved(o.map { name, value in
-			let rows = (value as? [[String: Any]] ?? []).compactMap { e in
+		var out: [SavedQueue] = []
+		for (name, value) in o {
+			let rows = (value as? [[String: Any]] ?? []).compactMap { e -> Entry? in
 				guard let id = e["id"] as? String, !id.isEmpty else { return nil }
 				return Entry(id: id, name: e["name"] as? String ?? "")
 			}
-			return SavedQueue(name: name, entries: rows)
-		})
+			out.append(SavedQueue(name: name, entries: rows))
+		}
+		return normalizeSaved(out)
 	}
 
 	public static func toJsonSaved(_ list: [SavedQueue]) -> String {
