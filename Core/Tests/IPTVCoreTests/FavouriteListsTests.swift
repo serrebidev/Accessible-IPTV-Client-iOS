@@ -59,4 +59,3 @@ final class FavouriteListsTests: XCTestCase {
 		XCTAssertThrowsError(try FavouriteLists.parseExport("{\"format\":\"other\",\"name\":\"X\",\"entries\":[]}"))
 	}
 }
-}
