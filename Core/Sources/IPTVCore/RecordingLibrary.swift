@@ -123,11 +123,12 @@ public enum PlaybackQueue {
 	/// Keeps valid saved queues only: bad names, case-duplicates and empty queues are dropped.
 	public static func normalizeSaved(_ list: [SavedQueue]) -> [SavedQueue] {
 		var names = Set<String>()
-		return list.compactMap { q in
+		let kept: [SavedQueue] = list.compactMap { q in
 			guard let name = cleanSavedName(q.name), names.insert(name.lowercased()).inserted else { return nil }
 			let rows = Array(q.entries.filter { !$0.id.isEmpty }.prefix(maxEntries))
 			return rows.isEmpty ? nil : SavedQueue(name: name, entries: rows)
-		}.prefix(maxSaved).sorted { $0.name.lowercased() < $1.name.lowercased() }
+		}
+		return Array(kept.prefix(maxSaved)).sorted { $0.name.lowercased() < $1.name.lowercased() }
 	}
 
 	public static func parseSaved(_ json: String) -> [SavedQueue] {
