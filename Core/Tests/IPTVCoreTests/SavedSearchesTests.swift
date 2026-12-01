@@ -19,7 +19,7 @@ final class SavedSearchesTests: XCTestCase {
 		let s = SavedSearches.Search(id: String(repeating: "a", count: 32), query: "news", description: false, channelKeys: [])
 		let progs = [
 			prog("k1", "Evening News", now + 3_600_000),
-			prog("k1", "Cooking", now + 3_600_000, "with the newsreader"),
+			prog("k1", "Cooking", now + 5_400_000, "with the newsreader"),
 			prog("k1", "Old News", now - 7_200_000),
 			prog("k1", "Far News", now + 15 * 86_400_000),
 		]
