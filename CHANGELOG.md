@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.7
+
+- Recording connection limits per account: set a limit in Sources (0 is no limit, up to 64). The app checks it when you schedule a recording and again when a recording starts.
+- Programme Guide by Time: in the Guide tab, type a date and time to list what is on then, across all channels or favourites only. Programme rows can schedule a recording or set a reminder.
+- Record Daily, Record Weekly and Record Series on programme rows. A series finds future programmes with the same title on that channel and never schedules an episode already scheduled, recording, or recorded.
+
 ## 0.8.6
 
 - Playlists refresh when the app starts and every three hours while it runs.
