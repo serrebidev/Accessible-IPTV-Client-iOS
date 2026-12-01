@@ -176,13 +176,15 @@ public enum FavouriteLists {
 		let live = channels.filter { $0.isLive }
 		var byKey: [String: Channel] = [:]
 		for ch in live { byKey[GuideAssign.key(ch)] = ch }
+		// An empty guide means "no guide reference": it is never a match key, or every
+		// guide-less entry would collapse onto the one guide-less local channel.
 		var byGuide: [String: [Channel]] = [:]
-		for ch in live { byGuide[guideKey(ch), default: []].append(ch) }
+		for ch in live where !guideKey(ch).isEmpty { byGuide[guideKey(ch), default: []].append(ch) }
 		var byName: [String: [Channel]] = [:]
 		for ch in live { byName[safeName(ch.name).lowercased(), default: []].append(ch) }
 		var seen = Set<String>()
 		return entries.compactMap { e in
-			let ch = byKey[e.key] ?? byGuide[e.guide]?.only ?? byName[e.name.lowercased()]?.only
+			let ch = byKey[e.key] ?? (e.guide.isEmpty ? nil : byGuide[e.guide]?.only) ?? byName[e.name.lowercased()]?.only
 			let out = ch.map { Entry(key: GuideAssign.key($0), name: safeName($0.name), guide: guideKey($0)) } ?? e
 			return seen.insert(out.key).inserted ? out : nil
 		}

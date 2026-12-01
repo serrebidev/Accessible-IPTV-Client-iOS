@@ -46,12 +46,15 @@ final class FavouriteListsTests: XCTestCase {
 		let foreign = try FavouriteLists.parseExport("""
 		{"format":"\(FavouriteLists.format)","name":"X","entries":[
 		{"name":"Alpha","key":"\(String(repeating: "0", count: 64))","guide":"\(FavouriteLists.guideKey(ch("z", "Zed", "alpha.tv")))"},
+		{"name":"Beta","key":"\(String(repeating: "1", count: 64))","guide":""},
 		{"name":"Ghost","key":"\(String(repeating: "2", count: 64))","guide":""}]}
 		""")
-		let matched = FavouriteLists.matchImported(foreign.entries, channels: [ch("a", "Alpha", "alpha.tv")])
-		XCTAssertEqual(matched.count, 2)
+		// Beta matches by name; the guide-less Ghost must not collapse onto guide-less Beta.
+		let matched = FavouriteLists.matchImported(foreign.entries, channels: [ch("a", "Alpha", "alpha.tv"), ch("b", "Beta")])
+		XCTAssertEqual(matched.count, 3)
 		XCTAssertEqual(matched[0].key, GuideAssign.key(ch("a", "Alpha", "alpha.tv")))
-		XCTAssertEqual(matched[1].key, String(repeating: "2", count: 64))
+		XCTAssertEqual(matched[1].key, GuideAssign.key(ch("b", "Beta")))
+		XCTAssertEqual(matched[2].key, String(repeating: "2", count: 64))
 		_ = parsed
 	}
 
