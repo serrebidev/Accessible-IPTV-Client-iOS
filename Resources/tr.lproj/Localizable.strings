@@ -102,6 +102,7 @@
 "channels" = "Kanallar";
 "check_updates" = "Güncellemeleri denetle";
 "checking_updates" = "Denetleniyor…";
+"choose_saved_queue" = "Kayıtlı bir kuyruk seçin";
 "clear" = "Temizle";
 "close" = "Kapat";
 "compatibility_playback" = "Uyumlu oynatma kullanılıyor";
@@ -114,8 +115,10 @@
 "delete_recording" = "Kaydı sil";
 "delete_recording_desc" = "Sorduktan sonra kayıtlı kaydı bu cihazdan siler.";
 "delete_recording_q" = "%1$@ silinsin mi?";
+"delete_saved_queue" = "Kayıtlı kuyruğu sil";
 "delete_search" = "Aramayı sil";
 "delete_source_q" = "%1$@ silinsin mi?";
+"delete_this_queue" = "Bu kayıtlı kuyruk silinsin mi: %1$@?";
 "deleted_recordings_count" = "%1$ld silinmiş kayıt";
 "destination_airplay" = "AirPlay cihazı";
 "destination_this_device" = "Bu cihaz";
@@ -199,6 +202,7 @@
 "listen_channel_desc" = "Uygulamayı açmadan, ekran kilitliyken bile kanalın sesini oynatır.";
 "live_tv" = "Canlı TV";
 "load_errors" = "Başarısız: %1$@";
+"load_saved_queue" = "Kayıtlı kuyruğu yükle";
 "loading" = "Yükleniyor…";
 "m3u_file" = "M3U dosyası";
 "m3u_playlist" = "M3U";
@@ -240,6 +244,7 @@
 "no_recent" = "Henüz bir şey izlenmedi.";
 "no_recording_running" = "Kayıt yapılmıyor.";
 "no_reminders" = "Hatırlatıcı yok";
+"no_saved_queues" = "Kayıtlı kuyruk yok";
 "no_saved_searches" = "Kayıtlı arama yok";
 "no_sources" = "Henüz kaynak yok. Ayarlar’dan bir tane ekleyin.";
 "no_subtitles" = "Altyazı yok.";
@@ -311,8 +316,15 @@
 "programme_start" = "Başlangıç";
 "programme_started" = "O program zaten başladı.";
 "programme_times" = "%1$@, %2$@ - %3$@";
+"queue_deleted" = "Kuyruk silindi: %1$@";
 "queue_empty" = "Kuyruk boş";
+"queue_loaded" = "Kuyruk yüklendi: %1$@";
+"queue_name_bad" = "1 ile 80 karakter arasında bir kuyruk adı girin ve bir kayıt ekleyin.";
+"queue_name_exists" = "Bu ada sahip kayıtlı bir kuyruk zaten var.";
+"queue_name_hint" = "Bu kuyruğun adı";
+"queue_playing_save" = "Önce kuyruğu durdurun.";
 "queue_position" = "%2$ld içinde %1$ld";
+"queue_saved" = "Kuyruk kaydedildi: %1$@";
 "recently_watched" = "Son izlenenler";
 "reconnecting" = "Yeniden bağlanıyor…";
 "record" = "Kaydet";
@@ -368,6 +380,8 @@
 "rename_list" = "Listeyi yeniden adlandır";
 "rename_title" = "Başlığı yeniden adlandır";
 "repeat" = "Tekrarla";
+"replace_current_queue" = "Geçerli oynatma kuyruğu değiştirilsin mi?";
+"replace_saved_queue" = "Bu ada sahip kayıtlı kuyruk değiştirilsin mi?";
 "report_issue" = "GitHub'da sorun bildir";
 "report_issue_details" = "Açıklama";
 "report_issue_summary" = "Başlık";
@@ -378,8 +392,11 @@
 "retry" = "Yeniden dene";
 "row_actions_hint" = "Başka eylemler kullanılabilir.";
 "save" = "Kaydet";
+"save_queue" = "Kuyruğu kaydet";
 "saved_on" = "%1$@";
 "saved_on_size" = "%1$@, %2$@";
+"saved_playback_queues" = "Kayıtlı oynatma kuyrukları";
+"saved_queue_limit" = "30 kuyruk kaydedebilirsiniz.";
 "saved_recordings" = "Kayıtlı kayıtlar";
 "saved_recordings_desc" = "Bu cihazda saklanan bitmiş kayıt ve indirmeleri listeler.";
 "saved_search_added" = "Arama kaydedildi: %1$@";

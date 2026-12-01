@@ -102,6 +102,7 @@
 "channels" = "Kanały";
 "check_updates" = "Sprawdź aktualizacje";
 "checking_updates" = "Sprawdzanie…";
+"choose_saved_queue" = "Wybierz zapisaną kolejkę";
 "clear" = "Wyczyść";
 "close" = "Zamknij";
 "compatibility_playback" = "Odtwarzanie zgodne";
@@ -114,8 +115,10 @@
 "delete_recording" = "Usuń nagranie";
 "delete_recording_desc" = "Po pytaniu usuwa zapisane nagranie z tego urządzenia.";
 "delete_recording_q" = "Usunąć %1$@?";
+"delete_saved_queue" = "Usuń zapisaną kolejkę";
 "delete_search" = "Usuń wyszukiwanie";
 "delete_source_q" = "Usunąć %1$@?";
+"delete_this_queue" = "Usunąć tę zapisaną kolejkę: %1$@?";
 "deleted_recordings_count" = "%1$ld usuniętych nagrań";
 "destination_airplay" = "Urządzenie AirPlay";
 "destination_this_device" = "To urządzenie";
@@ -199,6 +202,7 @@
 "listen_channel_desc" = "Odtwarza dźwięk kanału bez otwierania aplikacji, także przy zablokowanym ekranie.";
 "live_tv" = "TV na żywo";
 "load_errors" = "Błąd: %1$@";
+"load_saved_queue" = "Wczytaj zapisaną kolejkę";
 "loading" = "Wczytywanie…";
 "m3u_file" = "Plik M3U";
 "m3u_playlist" = "M3U";
@@ -240,6 +244,7 @@
 "no_recent" = "Nic jeszcze nie oglądano.";
 "no_recording_running" = "Nic nie jest nagrywane.";
 "no_reminders" = "Brak przypomnień";
+"no_saved_queues" = "Brak zapisanych kolejek";
 "no_saved_searches" = "Brak zapisanych wyszukiwań";
 "no_sources" = "Brak źródeł. Dodaj je w Ustawieniach.";
 "no_subtitles" = "Brak napisów.";
@@ -311,8 +316,15 @@
 "programme_start" = "Początek";
 "programme_started" = "Ten program już się zaczął.";
 "programme_times" = "%1$@, %2$@ do %3$@";
+"queue_deleted" = "Usunięto kolejkę: %1$@";
 "queue_empty" = "Kolejka jest pusta";
+"queue_loaded" = "Wczytano kolejkę: %1$@";
+"queue_name_bad" = "Wpisz nazwę kolejki od 1 do 80 znaków i dodaj nagranie.";
+"queue_name_exists" = "Zapisana kolejka o tej nazwie już istnieje.";
+"queue_name_hint" = "Nazwa tej kolejki";
+"queue_playing_save" = "Najpierw zatrzymaj kolejkę.";
 "queue_position" = "%1$ld z %2$ld";
+"queue_saved" = "Zapisano kolejkę: %1$@";
 "recently_watched" = "Ostatnio oglądane";
 "reconnecting" = "Ponowne łączenie…";
 "record" = "Nagraj";
@@ -368,6 +380,8 @@
 "rename_list" = "Zmień nazwę listy";
 "rename_title" = "Zmień tytuł";
 "repeat" = "Powtórz";
+"replace_current_queue" = "Zastąpić bieżącą kolejkę odtwarzania?";
+"replace_saved_queue" = "Zastąpić zapisaną kolejkę o tej nazwie?";
 "report_issue" = "Zgłoś problem na GitHubie";
 "report_issue_details" = "Opis";
 "report_issue_summary" = "Tytuł";
@@ -378,8 +392,11 @@
 "retry" = "Ponów";
 "row_actions_hint" = "Dostępne są dodatkowe czynności.";
 "save" = "Zapisz";
+"save_queue" = "Zapisz kolejkę";
 "saved_on" = "%1$@";
 "saved_on_size" = "%1$@, %2$@";
+"saved_playback_queues" = "Zapisane kolejki odtwarzania";
+"saved_queue_limit" = "Możesz zapisać 30 kolejek.";
 "saved_recordings" = "Zapisane nagrania";
 "saved_recordings_desc" = "Wymienia gotowe nagrania i pobrane pliki na tym urządzeniu.";
 "saved_search_added" = "Zapisano wyszukiwanie: %1$@";

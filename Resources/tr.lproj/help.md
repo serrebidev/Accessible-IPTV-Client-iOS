@@ -78,6 +78,8 @@ HLS istekleri sırayla gerçekleştirilir. İndirmeler yayını tek başına kul
 
 Kayıt ve indirme, kayıtların saklandığı yerde en az 256 MB boş alan ister. Yetersizse uygulama reddeder ve ne kadar boş alan olduğunu söyler.
 
+Kuyruğu kaydet, kuyruğu bir adla kaydeder; en fazla 30 kuyruk kaydedilebilir. Kayıtlı kuyruğu yükle, geçerli kuyruğu kayıtlı bir kuyrukla değiştirir ve Kayıtlı kuyruğu sil, sorduktan sonra kayıtlı bir kuyruğu kaldırır.
+
 # Ayarlar
 
 Ayarları dışa aktar; kaynakları, girişleri, favorileri ve seçenekleri bir dosyaya kaydeder. Ayarları içe aktar, böyle bir dosyayı bu cihazdan, başka bir cihazdan veya Android uygulamasından yükler. Dil, Ayarlar uygulamasında bu uygulamanın sayfasını açar.

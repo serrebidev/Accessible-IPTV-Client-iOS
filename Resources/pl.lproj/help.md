@@ -78,6 +78,8 @@ Pobieranie z archiwum, które skończy się za wcześnie, jest ponawiane.
 
 Nagrywanie i pobieranie wymagają co najmniej 256 MB wolnego miejsca tam, gdzie zapisują się nagrania. Gdy go brakuje, aplikacja odmawia i podaje, ile jest wolnego.
 
+Zapisz kolejkę zapisuje kolejkę pod nazwą; można zapisać do 30 kolejek. Wczytaj zapisaną kolejkę zastępuje bieżącą kolejkę zapisaną, a Usuń zapisaną kolejkę usuwa zapisaną kolejkę po zapytaniu.
+
 # Ustawienia
 
 Eksportuj ustawienia zapisuje źródła, loginy, ulubione i opcje do pliku. Importuj ustawienia wczytuje taki plik z tego urządzenia, innego lub z aplikacji na Androida. Język otwiera stronę tej aplikacji w Ustawieniach.

@@ -102,6 +102,7 @@
 "channels" = "チャンネル";
 "check_updates" = "アップデートを確認";
 "checking_updates" = "確認中…";
+"choose_saved_queue" = "保存したキューを選択";
 "clear" = "クリア";
 "close" = "閉じる";
 "compatibility_playback" = "互換再生を使用中";
@@ -114,8 +115,10 @@
 "delete_recording" = "録画を削除";
 "delete_recording_desc" = "確認の後、保存した録画をこのデバイスから削除します。";
 "delete_recording_q" = "%1$@ を削除しますか?";
+"delete_saved_queue" = "保存したキューを削除";
 "delete_search" = "検索を削除";
 "delete_source_q" = "%1$@ を削除しますか?";
+"delete_this_queue" = "この保存済みキューを削除しますか: %1$@？";
 "deleted_recordings_count" = "削除済みの録画%1$ld件";
 "destination_airplay" = "AirPlayデバイス";
 "destination_this_device" = "このデバイス";
@@ -199,6 +202,7 @@
 "listen_channel_desc" = "アプリを開かず、画面ロック中でもチャンネルの音声を再生します。";
 "live_tv" = "ライブTV";
 "load_errors" = "失敗: %1$@";
+"load_saved_queue" = "保存したキューを読み込む";
 "loading" = "読み込み中…";
 "m3u_file" = "M3U ファイル";
 "m3u_playlist" = "M3U";
@@ -240,6 +244,7 @@
 "no_recent" = "まだ何も見ていません。";
 "no_recording_running" = "録画中のものはありません。";
 "no_reminders" = "リマインダーはありません";
+"no_saved_queues" = "保存したキューはありません";
 "no_saved_searches" = "保存した検索はありません";
 "no_sources" = "ソースがありません。設定で追加してください。";
 "no_subtitles" = "字幕がありません。";
@@ -311,8 +316,15 @@
 "programme_start" = "開始";
 "programme_started" = "その番組はすでに始まっています。";
 "programme_times" = "%1$@、%2$@〜%3$@";
+"queue_deleted" = "キューを削除しました: %1$@";
 "queue_empty" = "キューは空です";
+"queue_loaded" = "キューを読み込みました: %1$@";
+"queue_name_bad" = "1～80文字のキュー名を入力し、録画を含めてください。";
+"queue_name_exists" = "この名前の保存済みキューは既にあります。";
+"queue_name_hint" = "このキューの名前";
+"queue_playing_save" = "まずキューを停止してください。";
 "queue_position" = "%2$ld件中%1$ld件目";
+"queue_saved" = "キューを保存しました: %1$@";
 "recently_watched" = "最近見たもの";
 "reconnecting" = "再接続中…";
 "record" = "録画";
@@ -368,6 +380,8 @@
 "rename_list" = "リスト名を変更";
 "rename_title" = "タイトルを変更";
 "repeat" = "リピート";
+"replace_current_queue" = "現在の再生キューを置き換えますか？";
+"replace_saved_queue" = "この名前の保存済みキューを置き換えますか？";
 "report_issue" = "GitHub で問題を報告";
 "report_issue_details" = "説明";
 "report_issue_summary" = "タイトル";
@@ -378,8 +392,11 @@
 "retry" = "再試行";
 "row_actions_hint" = "ほかの操作を利用できます。";
 "save" = "保存";
+"save_queue" = "キューを保存";
 "saved_on" = "%1$@";
 "saved_on_size" = "%1$@、%2$@";
+"saved_playback_queues" = "保存した再生キュー";
+"saved_queue_limit" = "キューは30個まで保存できます。";
 "saved_recordings" = "保存した録画";
 "saved_recordings_desc" = "このデバイスに保存された録画とダウンロードを一覧にします。";
 "saved_search_added" = "検索を保存しました: %1$@";

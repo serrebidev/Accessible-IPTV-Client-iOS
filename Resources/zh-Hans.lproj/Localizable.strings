@@ -102,6 +102,7 @@
 "channels" = "频道";
 "check_updates" = "检查更新";
 "checking_updates" = "正在检查…";
+"choose_saved_queue" = "选择已保存的队列";
 "clear" = "清除";
 "close" = "关闭";
 "compatibility_playback" = "正在使用兼容播放";
@@ -114,8 +115,10 @@
 "delete_recording" = "删除录制内容";
 "delete_recording_desc" = "询问后从此设备删除已保存的录制内容。";
 "delete_recording_q" = "删除 %1$@?";
+"delete_saved_queue" = "删除已保存队列";
 "delete_search" = "删除搜索";
 "delete_source_q" = "删除 %1$@?";
+"delete_this_queue" = "删除此已保存队列：%1$@？";
 "deleted_recordings_count" = "%1$ld个已删除录制";
 "destination_airplay" = "AirPlay 设备";
 "destination_this_device" = "此设备";
@@ -199,6 +202,7 @@
 "listen_channel_desc" = "无需打开应用即可播放频道声音，锁屏时也可以。";
 "live_tv" = "直播电视";
 "load_errors" = "失败: %1$@";
+"load_saved_queue" = "加载已保存队列";
 "loading" = "正在加载…";
 "m3u_file" = "M3U 文件";
 "m3u_playlist" = "M3U";
@@ -240,6 +244,7 @@
 "no_recent" = "还没有观看记录。";
 "no_recording_running" = "没有正在录制的内容。";
 "no_reminders" = "没有提醒";
+"no_saved_queues" = "没有已保存的队列";
 "no_saved_searches" = "没有已保存的搜索";
 "no_sources" = "还没有播放源。请在设置中添加。";
 "no_subtitles" = "没有字幕。";
@@ -311,8 +316,15 @@
 "programme_start" = "开始";
 "programme_started" = "该节目已经开始。";
 "programme_times" = "%1$@，%2$@ 至 %3$@";
+"queue_deleted" = "队列已删除：%1$@";
 "queue_empty" = "队列为空";
+"queue_loaded" = "队列已加载：%1$@";
+"queue_name_bad" = "请输入 1 到 80 个字符的队列名称，并包含一个录制。";
+"queue_name_exists" = "已存在同名的已保存队列。";
+"queue_name_hint" = "此队列的名称";
+"queue_playing_save" = "请先停止队列。";
 "queue_position" = "第%1$ld个，共%2$ld个";
+"queue_saved" = "队列已保存：%1$@";
 "recently_watched" = "最近观看";
 "reconnecting" = "正在重新连接…";
 "record" = "录制";
@@ -368,6 +380,8 @@
 "rename_list" = "重命名列表";
 "rename_title" = "重命名标题";
 "repeat" = "重复播放";
+"replace_current_queue" = "替换当前播放队列吗？";
+"replace_saved_queue" = "替换同名的已保存队列吗？";
 "report_issue" = "在 GitHub 上报告问题";
 "report_issue_details" = "描述";
 "report_issue_summary" = "标题";
@@ -378,8 +392,11 @@
 "retry" = "重试";
 "row_actions_hint" = "有更多可用操作。";
 "save" = "保存";
+"save_queue" = "保存队列";
 "saved_on" = "%1$@";
 "saved_on_size" = "%1$@，%2$@";
+"saved_playback_queues" = "已保存的播放队列";
+"saved_queue_limit" = "最多可保存 30 个队列。";
 "saved_recordings" = "已保存的录制内容";
 "saved_recordings_desc" = "列出此设备上已完成的录制和下载内容。";
 "saved_search_added" = "已保存搜索：%1$@";

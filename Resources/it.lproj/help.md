@@ -78,6 +78,8 @@ Le richieste HLS vengono eseguite una alla volta. I download richiedono l’uso 
 
 Registrare e scaricare richiedono almeno 256 MB liberi dove vengono salvate le registrazioni. Quando non bastano, l’app rifiuta e dice quanto spazio è libero.
 
+Salva coda salva la coda con un nome; si possono salvare fino a 30 code. Carica coda salvata sostituisce la coda attuale con una salvata, ed Elimina coda salvata rimuove una coda salvata dopo aver chiesto conferma.
+
 # Impostazioni
 
 Esporta impostazioni salva sorgenti, accessi, preferiti e opzioni in un file. Importa impostazioni ne carica uno da questo dispositivo, da un altro o dall’app Android. Lingua apre la pagina di questa app nell’app Impostazioni.

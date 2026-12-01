@@ -102,6 +102,7 @@
 "channels" = "Canales";
 "check_updates" = "Buscar actualizaciones";
 "checking_updates" = "Comprobando…";
+"choose_saved_queue" = "Elige una cola guardada";
 "clear" = "Borrar";
 "close" = "Cerrar";
 "compatibility_playback" = "Usando reproducción compatible";
@@ -114,8 +115,10 @@
 "delete_recording" = "Eliminar grabación";
 "delete_recording_desc" = "Elimina una grabación guardada de este dispositivo tras preguntar.";
 "delete_recording_q" = "¿Eliminar %1$@?";
+"delete_saved_queue" = "Eliminar cola guardada";
 "delete_search" = "Eliminar búsqueda";
 "delete_source_q" = "¿Eliminar %1$@?";
+"delete_this_queue" = "¿Eliminar esta cola guardada: %1$@?";
 "deleted_recordings_count" = "%1$ld grabaciones eliminadas";
 "destination_airplay" = "Dispositivo AirPlay";
 "destination_this_device" = "Este dispositivo";
@@ -199,6 +202,7 @@
 "listen_channel_desc" = "Reproduce el sonido de un canal sin abrir la app, incluso con la pantalla bloqueada.";
 "live_tv" = "TV en directo";
 "load_errors" = "Error: %1$@";
+"load_saved_queue" = "Cargar cola guardada";
 "loading" = "Cargando…";
 "m3u_file" = "Archivo M3U";
 "m3u_playlist" = "M3U";
@@ -240,6 +244,7 @@
 "no_recent" = "Aún no has visto nada.";
 "no_recording_running" = "No se está grabando nada.";
 "no_reminders" = "No hay recordatorios";
+"no_saved_queues" = "No hay colas guardadas";
 "no_saved_searches" = "Sin búsquedas guardadas";
 "no_sources" = "Aún no hay fuentes. Añade una en Ajustes.";
 "no_subtitles" = "Sin subtítulos.";
@@ -311,8 +316,15 @@
 "programme_start" = "Empieza";
 "programme_started" = "Ese programa ya empezó.";
 "programme_times" = "%1$@, de %2$@ a %3$@";
+"queue_deleted" = "Cola eliminada: %1$@";
 "queue_empty" = "La cola está vacía";
+"queue_loaded" = "Cola cargada: %1$@";
+"queue_name_bad" = "Escribe un nombre de cola de 1 a 80 caracteres e incluye una grabación.";
+"queue_name_exists" = "Ya existe una cola guardada con este nombre.";
+"queue_name_hint" = "Nombre para esta cola";
+"queue_playing_save" = "Detén primero la cola.";
 "queue_position" = "%1$ld de %2$ld";
+"queue_saved" = "Cola guardada: %1$@";
 "recently_watched" = "Vistos recientemente";
 "reconnecting" = "Reconectando…";
 "record" = "Grabar";
@@ -368,6 +380,8 @@
 "rename_list" = "Renombrar lista";
 "rename_title" = "Renombrar título";
 "repeat" = "Repetir";
+"replace_current_queue" = "¿Reemplazar la cola de reproducción actual?";
+"replace_saved_queue" = "¿Reemplazar la cola guardada con este nombre?";
 "report_issue" = "Informar de un problema en GitHub";
 "report_issue_details" = "Descripción";
 "report_issue_summary" = "Título";
@@ -378,8 +392,11 @@
 "retry" = "Reintentar";
 "row_actions_hint" = "Hay más acciones disponibles.";
 "save" = "Guardar";
+"save_queue" = "Guardar cola";
 "saved_on" = "%1$@";
 "saved_on_size" = "%1$@, %2$@";
+"saved_playback_queues" = "Colas de reproducción guardadas";
+"saved_queue_limit" = "Puedes guardar 30 colas.";
 "saved_recordings" = "Grabaciones guardadas";
 "saved_recordings_desc" = "Enumera las grabaciones y descargas terminadas de este dispositivo.";
 "saved_search_added" = "Búsqueda guardada: %1$@";

@@ -78,6 +78,8 @@ HLS-Anfragen werden nacheinander ausgeführt. Downloads benötigen den Stream f�
 
 Aufnehmen und Herunterladen brauchen mindestens 256 MB frei dort, wo Aufnahmen gespeichert werden. Reicht es nicht, verweigert die App und sagt, wie viel frei ist.
 
+„Warteschlange speichern“ speichert die Warteschlange unter einem Namen; bis zu 30 Warteschlangen sind möglich. „Gespeicherte Warteschlange laden“ ersetzt die aktuelle Warteschlange durch eine gespeicherte, und „Gespeicherte Warteschlange löschen“ entfernt eine gespeicherte Warteschlange nach Rückfrage.
+
 # Einstellungen
 
 Einstellungen exportieren speichert Quellen, Zugangsdaten, Favoriten und Optionen in einer Datei. Einstellungen importieren lädt eine solche Datei von diesem Gerät, einem anderen oder der Android-App. Sprache öffnet die Seite dieser App in der Einstellungen-App.

@@ -78,6 +78,8 @@ A HLS-kérések egymás után futnak. A letöltések kizárólagosan használjá
 
 A rögzítéshez és letöltéshez legalább 256 MB szabad hely kell ott, ahová a rögzítések mentődnek. Ha nincs elég, az alkalmazás elutasítja, és bemondja, mennyi a szabad hely.
 
+A Sor mentése névvel menti a sort; legfeljebb 30 sor menthető. A Mentett sor betöltése az aktuális sort egy mentettre cseréli, a Mentett sor törlése pedig rákérdezés után eltávolít egy mentett sort.
+
 # Beállítások
 
 A Beállítások exportálása fájlba menti a forrásokat, fiókokat, kedvenceket és beállításokat. A Beállítások importálása betölt egy ilyen fájlt erről az eszközről, egy másikról vagy az Android-alkalmazásból. A Nyelv megnyitja ennek az alkalmazásnak az oldalát a Beállítások alkalmazásban.

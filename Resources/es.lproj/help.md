@@ -78,6 +78,8 @@ Las solicitudes HLS se realizan de una en una. Las descargas necesitan el uso ex
 
 Grabar y descargar necesitan al menos 256 MB libres donde se guardan las grabaciones. Cuando no hay suficiente, la aplicación se niega y dice cuánto hay libre.
 
+Guardar cola guarda la cola con un nombre; se pueden guardar hasta 30 colas. Cargar cola guardada reemplaza la cola actual por una guardada, y Eliminar cola guardada quita una cola guardada tras preguntar.
+
 # Ajustes
 
 Exportar ajustes guarda fuentes, accesos, favoritos y opciones en un archivo. Importar ajustes carga uno desde este dispositivo, otro o la app de Android. Idioma abre la página de esta app en la app Ajustes.

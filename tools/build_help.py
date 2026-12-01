@@ -37,8 +37,9 @@ SECTIONS = [
     ["s15", "s16", KEEP, "s18", KEEP, "s20", DROP, "EPISODES", KEEP, DROP, "NETCAST"],
     # Recordings: first two paragraphs are Record Daily/Weekly/Series and the recording
     # connection limits (parity batch 2); the recording library paragraph (batch 3) sits
-    # before HLS requests one at a time, which is Android-only.
-    [KEEP, KEEP, "s22", "s23", KEEP, KEEP, DROP, KEEP],
+    # before HLS requests one at a time, which is Android-only. Last paragraph is the
+    # named saved playback queues (parity batch 5).
+    [KEEP, KEEP, "s22", "s23", KEEP, KEEP, DROP, KEEP, KEEP],
     ["s26"],
     ["s28"],
 ]

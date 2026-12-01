@@ -102,6 +102,7 @@
 "channels" = "Каналы";
 "check_updates" = "Проверить обновления";
 "checking_updates" = "Проверка…";
+"choose_saved_queue" = "Выберите сохранённую очередь";
 "clear" = "Очистить";
 "close" = "Закрыть";
 "compatibility_playback" = "Совместимый режим воспроизведения";
@@ -114,8 +115,10 @@
 "delete_recording" = "Удалить запись";
 "delete_recording_desc" = "Удаляет сохранённую запись с устройства после подтверждения.";
 "delete_recording_q" = "Удалить %1$@?";
+"delete_saved_queue" = "Удалить сохранённую очередь";
 "delete_search" = "Удалить поиск";
 "delete_source_q" = "Удалить %1$@?";
+"delete_this_queue" = "Удалить эту сохранённую очередь: %1$@?";
 "deleted_recordings_count" = "%1$ld удалённых записей";
 "destination_airplay" = "Устройство AirPlay";
 "destination_this_device" = "Это устройство";
@@ -199,6 +202,7 @@
 "listen_channel_desc" = "Воспроизводит звук канала, не открывая приложение, даже на заблокированном экране.";
 "live_tv" = "Прямой эфир";
 "load_errors" = "Ошибка: %1$@";
+"load_saved_queue" = "Загрузить сохранённую очередь";
 "loading" = "Загрузка…";
 "m3u_file" = "Файл M3U";
 "m3u_playlist" = "M3U";
@@ -240,6 +244,7 @@
 "no_recent" = "Вы ещё ничего не смотрели.";
 "no_recording_running" = "Сейчас ничего не записывается.";
 "no_reminders" = "Нет напоминаний";
+"no_saved_queues" = "Нет сохранённых очередей";
 "no_saved_searches" = "Нет сохранённых поисков";
 "no_sources" = "Источников пока нет. Добавьте его в настройках.";
 "no_subtitles" = "Субтитров нет.";
@@ -311,8 +316,15 @@
 "programme_start" = "Начало";
 "programme_started" = "Эта программа уже началась.";
 "programme_times" = "%1$@, с %2$@ до %3$@";
+"queue_deleted" = "Очередь удалена: %1$@";
 "queue_empty" = "Очередь пуста";
+"queue_loaded" = "Очередь загружена: %1$@";
+"queue_name_bad" = "Введите название очереди от 1 до 80 символов и добавьте запись.";
+"queue_name_exists" = "Сохранённая очередь с этим названием уже существует.";
+"queue_name_hint" = "Название этой очереди";
+"queue_playing_save" = "Сначала остановите очередь.";
 "queue_position" = "%1$ld из %2$ld";
+"queue_saved" = "Очередь сохранена: %1$@";
 "recently_watched" = "Недавно смотрели";
 "reconnecting" = "Переподключение…";
 "record" = "Запись";
@@ -368,6 +380,8 @@
 "rename_list" = "Переименовать список";
 "rename_title" = "Переименовать";
 "repeat" = "Повтор";
+"replace_current_queue" = "Заменить текущую очередь воспроизведения?";
+"replace_saved_queue" = "Заменить сохранённую очередь с этим названием?";
 "report_issue" = "Сообщить о проблеме на GitHub";
 "report_issue_details" = "Описание";
 "report_issue_summary" = "Заголовок";
@@ -378,8 +392,11 @@
 "retry" = "Повторить";
 "row_actions_hint" = "Доступны другие действия.";
 "save" = "Сохранить";
+"save_queue" = "Сохранить очередь";
 "saved_on" = "%1$@";
 "saved_on_size" = "%1$@, %2$@";
+"saved_playback_queues" = "Сохранённые очереди воспроизведения";
+"saved_queue_limit" = "Можно сохранить 30 очередей.";
 "saved_recordings" = "Сохранённые записи";
 "saved_recordings_desc" = "Перечисляет готовые записи и загрузки на этом устройстве.";
 "saved_search_added" = "Поиск сохранён: %1$@";

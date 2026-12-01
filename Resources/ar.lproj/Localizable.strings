@@ -102,6 +102,7 @@
 "channels" = "القنوات";
 "check_updates" = "التحقق من التحديثات";
 "checking_updates" = "جارٍ التحقق…";
+"choose_saved_queue" = "اختر قائمة محفوظة";
 "clear" = "مسح";
 "close" = "إغلاق";
 "compatibility_playback" = "استخدام التشغيل المتوافق";
@@ -114,8 +115,10 @@
 "delete_recording" = "حذف تسجيل";
 "delete_recording_desc" = "يحذف تسجيلًا محفوظًا من هذا الجهاز بعد السؤال.";
 "delete_recording_q" = "حذف %1$@؟";
+"delete_saved_queue" = "حذف قائمة محفوظة";
 "delete_search" = "حذف البحث";
 "delete_source_q" = "حذف %1$@؟";
+"delete_this_queue" = "حذف هذه القائمة المحفوظة: %1$@؟";
 "deleted_recordings_count" = "%1$ld تسجيلًا محذوفًا";
 "destination_airplay" = "جهاز AirPlay";
 "destination_this_device" = "هذا الجهاز";
@@ -199,6 +202,7 @@
 "listen_channel_desc" = "يشغّل صوت القناة دون فتح التطبيق، حتى مع قفل الشاشة.";
 "live_tv" = "تلفاز مباشر";
 "load_errors" = "فشل: %1$@";
+"load_saved_queue" = "تحميل قائمة محفوظة";
 "loading" = "جارٍ التحميل…";
 "m3u_file" = "ملف M3U";
 "m3u_playlist" = "M3U";
@@ -240,6 +244,7 @@
 "no_recent" = "لم تشاهد شيئًا بعد.";
 "no_recording_running" = "لا يوجد تسجيل جارٍ.";
 "no_reminders" = "لا توجد تذكيرات";
+"no_saved_queues" = "لا توجد قوائم محفوظة";
 "no_saved_searches" = "لا عمليات بحث محفوظة";
 "no_sources" = "لا توجد مصادر بعد. أضف مصدرًا في الإعدادات.";
 "no_subtitles" = "لا ترجمة.";
@@ -311,8 +316,15 @@
 "programme_start" = "يبدأ";
 "programme_started" = "بدأ ذلك البرنامج بالفعل.";
 "programme_times" = "%1$@، من %2$@ إلى %3$@";
+"queue_deleted" = "تم حذف القائمة: %1$@";
 "queue_empty" = "القائمة فارغة";
+"queue_loaded" = "تم تحميل القائمة: %1$@";
+"queue_name_bad" = "أدخل اسم قائمة من 1 إلى 80 حرفًا وأضف تسجيلًا.";
+"queue_name_exists" = "توجد قائمة محفوظة بهذا الاسم بالفعل.";
+"queue_name_hint" = "اسم هذه القائمة";
+"queue_playing_save" = "أوقف قائمة التشغيل أولًا.";
 "queue_position" = "%1$ld من %2$ld";
+"queue_saved" = "تم حفظ القائمة: %1$@";
 "recently_watched" = "شوهد مؤخرًا";
 "reconnecting" = "جارٍ إعادة الاتصال…";
 "record" = "تسجيل";
@@ -368,6 +380,8 @@
 "rename_list" = "إعادة تسمية القائمة";
 "rename_title" = "إعادة تسمية العنوان";
 "repeat" = "تكرار";
+"replace_current_queue" = "استبدال قائمة التشغيل الحالية؟";
+"replace_saved_queue" = "استبدال القائمة المحفوظة بهذا الاسم؟";
 "report_issue" = "الإبلاغ عن مشكلة على GitHub";
 "report_issue_details" = "الوصف";
 "report_issue_summary" = "العنوان";
@@ -378,8 +392,11 @@
 "retry" = "إعادة المحاولة";
 "row_actions_hint" = "تتوفر إجراءات أخرى.";
 "save" = "حفظ";
+"save_queue" = "حفظ قائمة التشغيل";
 "saved_on" = "%1$@";
 "saved_on_size" = "%1$@، %2$@";
+"saved_playback_queues" = "قوائم التشغيل المحفوظة";
+"saved_queue_limit" = "يمكنك حفظ 30 قائمة.";
 "saved_recordings" = "التسجيلات المحفوظة";
 "saved_recordings_desc" = "يسرد التسجيلات والتنزيلات المنتهية المحفوظة على هذا الجهاز.";
 "saved_search_added" = "تم حفظ البحث: %1$@";
