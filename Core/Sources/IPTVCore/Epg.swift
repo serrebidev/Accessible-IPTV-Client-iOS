@@ -228,7 +228,10 @@ public final class Epg {
 	/// Advances [p]; true at </[tag]>. A file cut off mid-element throws instead of spinning at the end.
 	private func endOf(_ p: XmlPull, _ tag: String) throws -> Bool {
 		switch try p.next() {
-		case .end: return p.name == tag
+		// After a record's own end event the depth is back to 1; a nested
+		// element with the same name ends one level higher and must not
+		// close the record early.
+		case .end: return p.name == tag && p.depth == 1
 		case .eof: throw ByteError.endedEarly
 		default: return false
 		}
@@ -272,12 +275,15 @@ public final class Epg {
 				let p = XmlPull(try await open())
 				var ev = try p.next()
 				while ev != .eof {
-					if ev == .start && p.name == "channel" {
+					// Only direct children of <tv> are records (Python PR #52):
+					// nested extension metadata reusing the record element
+					// names must not rename channels or invent programmes.
+					if ev == .start && p.depth == 2 && p.name == "channel" {
 						let id = p.attrs["id"] ?? ""
 						var names: [String] = []
 						var displays: [String] = []
 						while try !endOf(p, "channel") {
-							if p.event == .start && p.name == "display-name" { let d = try p.nextText(); displays.append(d); names.append(Xmltv.nameKey(d)) }
+							if p.event == .start && p.depth == 3 && p.name == "display-name" { let d = try p.nextText(); displays.append(d); names.append(Xmltv.nameKey(d)) }
 						}
 						let match = wantIds.contains(id.lowercased()) || names.contains(where: wantNames.contains)
 						if !id.isEmpty && match && !taken.contains(id) {
@@ -288,7 +294,7 @@ public final class Epg {
 							sqlite3_bind_text(insCh, 3, displays.first ?? "", -1, Epg.transient)
 							sqlite3_step(insCh)
 						}
-					} else if ev == .start && p.name == "programme" {
+					} else if ev == .start && p.depth == 2 && p.name == "programme" {
 						let id = p.attrs["channel"] ?? ""
 						// Skip unmatched channels before doing any work on their times.
 						let start = kept.contains(id) ? Xmltv.parseTime(p.attrs["start"]) : nil
@@ -296,7 +302,7 @@ public final class Epg {
 						if let start, let stop, stop > fromMs, start < toMs {
 							var title = "", desc = ""
 							while try !endOf(p, "programme") {
-								if p.event == .start {
+								if p.event == .start && p.depth == 3 {
 									if p.name == "title" { let t = try p.nextText(); if title.isEmpty { title = t } }
 									else if p.name == "desc" { let t = try p.nextText(); if desc.isEmpty { desc = t } }
 								}
