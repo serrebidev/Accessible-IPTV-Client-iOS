@@ -49,6 +49,31 @@ final class GuideTests: XCTestCase {
 		try await epg.importGuide(docs.map { d in { try sniffGzip(DataSource(Data(d.utf8), chunk: 4096)) } }, channels: channels ?? [bbc], fromMs: now - 24 * h, toMs: now + 48 * h)
 	}
 
+	/// Python PR #52: records count only as direct children of <tv>, so a
+	/// guide whose only channel is nested in metadata imports nothing.
+	func testNestedMetadataIsNotAGuide() async throws {
+		let n = try await load(["<tv><metadata><channel id=\"bbc1.uk\"><display-name>Wrong</display-name></channel></metadata></tv>"])
+		XCTAssertEqual(n, 0)
+		XCTAssertTrue(epg.guideChannels().isEmpty)
+	}
+
+	/// Python PR #52: nested copies of the real channel and programme
+	/// leave the direct records intact.
+	func testNestedMetadataLeavesDirectRecordsIntact() async throws {
+		let nestedProg = "<programme start=\"\(t(now - h))\" stop=\"\(t(now + h))\" channel=\"bbc1.uk\"><title>Wrong</title></programme>"
+		let nestedCh = "<channel id=\"bbc1.uk\"><display-name>Wrong</display-name></channel>"
+		let mixed = xml(standard, ab)
+			.replacingOccurrences(of: "<tv>", with: "<tv><metadata>\(nestedCh)</metadata>")
+			.replacingOccurrences(of: "</tv>", with: "<metadata>\(nestedProg)</metadata></tv>")
+		let n = try await load([mixed])
+		XCTAssertEqual(n, 2)
+		let nn = epg.nowNext(bbc, now: now)
+		XCTAssertEqual(nn.now?.title, "A")
+		XCTAssertEqual(nn.next?.title, "B")
+		XCTAssertEqual(epg.guideChannels().map { $0.0 }, ["bbc1.uk"])
+		XCTAssertEqual(epg.guideChannels().first?.1, "BBC One")
+	}
+
 	func testNowAndNext() async throws {
 		let n = try await load([xml(standard, ab)])
 		XCTAssertEqual(n, 2)

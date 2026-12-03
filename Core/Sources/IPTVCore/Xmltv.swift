@@ -106,6 +106,11 @@ public final class XmlPull {
 	/// Tag name for start/end.
 	public private(set) var name = ""
 	public private(set) var attrs: [String: String] = [:]
+	/// Element depth of the current event: after a start event it is the
+	/// element's own depth (the root is 1); after an end event it is one
+	/// less. Lets consumers take records only as direct children of the
+	/// root (Python PR #52).
+	public private(set) var depth = 0
 
 	/// Decoded text for a text event (decoded on first use).
 	public var text: String {
@@ -196,8 +201,17 @@ public final class XmlPull {
 
 	private static func isSpace(_ b: UInt8) -> Bool { b == 0x20 || b == 0x09 || b == 0x0A || b == 0x0D }
 
+	/// Advances to the next event and keeps [depth] accurate no matter
+	/// which entry point consumed the events in between.
 	@discardableResult
 	public func next() throws -> Event {
+		let e = try nextRaw()
+		if e == .start { depth += 1 } else if e == .end { depth -= 1 }
+		return e
+	}
+
+	@discardableResult
+	private func nextRaw() throws -> Event {
 		if let e = pendingEnd {
 			pendingEnd = nil
 			name = e
@@ -318,6 +332,7 @@ public final class XmlPull {
 					_ = try until([XmlPull.gt])
 					name = tag
 					event = .end
+					depth -= 1 // the skipped element's start was counted
 					textCache = nil
 					return
 				}
