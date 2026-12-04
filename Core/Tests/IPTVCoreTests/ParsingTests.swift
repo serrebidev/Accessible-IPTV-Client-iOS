@@ -210,7 +210,7 @@ final class ParsingTests: XCTestCase {
 		XCTAssertTrue(w(["timeshift": "inf"]))
 		XCTAssertTrue(w([:]))
 		// "inf" must not trap the Int conversion in `catchupDays` either (saturates).
-		XCTAssertEqual(ch("u", ["catchup-days": "inf"]).catchupDays, 9_000_000_000_000_000_000)
+		XCTAssertEqual(ch("u", ["catchup-days": "inf"]).catchupDays, Int.max)
 	}
 
 	func testCatchupDaysFromTimeshiftAndDecimals() {
