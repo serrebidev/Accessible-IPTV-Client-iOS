@@ -10,6 +10,7 @@
 "account_info_none" = "معلومات الحساب متاحة لحسابات Xtream وStalker فقط.";
 "account_name" = "الاسم";
 "account_never" = "أبدًا";
+"account_not_reported" = "لم يبلّغ الخادم عنه";
 "account_plan" = "الباقة";
 "account_status" = "الحالة";
 "account_status_desc" = "يقرأ هل حساب المزوّد نشط ومتى ينتهي.";

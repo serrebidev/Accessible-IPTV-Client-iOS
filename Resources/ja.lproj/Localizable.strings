@@ -10,6 +10,7 @@
 "account_info_none" = "アカウント情報があるのは Xtream と Stalker だけです。";
 "account_name" = "名前";
 "account_never" = "なし";
+"account_not_reported" = "サーバーから報告されていません";
 "account_plan" = "プラン";
 "account_status" = "状態";
 "account_status_desc" = "プロバイダのアカウントの状態と有効期限を読み上げます。";

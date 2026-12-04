@@ -224,7 +224,7 @@ final class RecorderCenter: ObservableObject {
 		let name = Recording.fileName(label: label, at: nowMs())
 		// A second recording of the same channel inside the same minute gets its own file.
 		let taken = { (n: String) in fm.fileExists(atPath: folder.appendingPathComponent(n).path) }
-		let file = folder.appendingPathComponent(Recording.freeFileName(name, taken: taken))
+		var file = folder.appendingPathComponent(Recording.freeFileName(name, taken: taken))
 		var ok = false
 		var early = false
 		var reader: Recording.Reader?
@@ -249,6 +249,12 @@ final class RecorderCenter: ObservableObject {
 			try? h.close()
 			early = Recording.endedEarly(writtenMs: clock.durationMs, expectMs: expect)
 			if !early || done() { break }
+			// Python PR #55: a retry captures into a fresh file — the playable part of
+			// this attempt stays on disk instead of being truncated away when the next
+			// attempt recreates the same file.
+			if ((try? file.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0) > 0 {
+				file = folder.appendingPathComponent(Recording.freeFileName(name, taken: taken))
+			}
 			try? await Task.sleep(nanoseconds: 3_000_000_000)
 		}
 		if !ok { try? fm.removeItem(at: file) }

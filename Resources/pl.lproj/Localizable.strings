@@ -10,6 +10,7 @@
 "account_info_none" = "Informacje o koncie mają tylko konta Xtream i Stalker.";
 "account_name" = "Nazwa";
 "account_never" = "Nigdy";
+"account_not_reported" = "Nie zgłoszono przez serwer";
 "account_plan" = "Plan";
 "account_status" = "Stan";
 "account_status_desc" = "Odczytuje, czy konto dostawcy jest aktywne i kiedy wygasa.";

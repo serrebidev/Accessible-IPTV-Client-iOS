@@ -112,8 +112,15 @@ public struct Channel: Hashable, Identifiable {
 	public var needsResolve: Bool { url.hasPrefix(Channel.stalkerScheme) }
 
 	public var catchupDays: Int {
+		// Saturate instead of trapping: `Int(Double.infinity)` traps, and a playlist may
+		// carry catchup-days="inf" (Python PR #54's window rules treat it as no limit).
 		guard let v = attrs["catchup-days"] ?? attrs["timeshift"], let d = Double(v.trimmingCharacters(in: .whitespaces)) else { return 0 }
-		return Int(d)
+		if d.isNaN { return 0 }
+		if d == .infinity { return Int.max }
+		if d == -.infinity { return Int.min }
+		// 9e18 sits safely inside Int's range (Double(Int.max) itself rounds to 2^63,
+		// which `Int()` would trap on).
+		return Int(min(max(d, -9.0e18), 9.0e18))
 	}
 
 	/// Dispatcharr marks its XC playlist with this header attribute, and buffers server-side.

@@ -197,6 +197,22 @@ final class ParsingTests: XCTestCase {
 		XCTAssertTrue(Catchup.withinWindow(ch("http://h/1.ts", [:]), 0, now: start))
 	}
 
+	func testCatchupWindowHandlesUnusableNumbers() {
+		// Python test_m3u_archive_window_handles_unusable_numbers (PR #54): a 3-day-old
+		// programme against each window; now is 3 days after the programme start.
+		let now = start + 3 * 86_400_000
+		func w(_ attrs: [String: String]) -> Bool { Catchup.withinWindow(ch("http://h/1.ts", attrs), start, now: now) }
+		XCTAssertTrue(w(["catchup-days": "inf"]))
+		XCTAssertFalse(w(["catchup-days": "inf", "timeshift": "2"]))
+		XCTAssertTrue(w(["catchup-days": "1000000000"]))
+		XCTAssertTrue(w(["catchup-days": "4"]))
+		XCTAssertFalse(w(["catchup-days": "0"]))
+		XCTAssertTrue(w(["timeshift": "inf"]))
+		XCTAssertTrue(w([:]))
+		// "inf" must not trap the Int conversion in `catchupDays` either (saturates).
+		XCTAssertEqual(ch("u", ["catchup-days": "inf"]).catchupDays, Int.max)
+	}
+
 	func testCatchupDaysFromTimeshiftAndDecimals() {
 		XCTAssertEqual(ch("u", ["timeshift": "3"]).catchupDays, 3)
 		XCTAssertEqual(ch("u", ["catchup-days": "7.0"]).catchupDays, 7)
@@ -341,6 +357,11 @@ final class ParsingTests: XCTestCase {
 		XCTAssertEqual(info[3].1, "1 of 2")
 		let never = try Xtream.parseAccount(Data(#"{"user_info":{"status":"Active","exp_date":null}}"#.utf8), now: now)
 		XCTAssertEqual(never[1].1, "Never")
+		XCTAssertEqual(try Xtream.parseAccount(Data(#"{"user_info":{"status":"Active","exp_date":""}}"#.utf8), now: now)[1].1, "Never")
+		XCTAssertEqual(try Xtream.parseAccount(Data(#"{"user_info":{"status":"Active","exp_date":"0"}}"#.utf8), now: now)[1].1, "Never")
+		XCTAssertEqual(try Xtream.parseAccount(Data(#"{"user_info":{"status":"Active","exp_date":0}}"#.utf8), now: now)[1].1, "Never")
+		// Python PR #53: an omitted field says nothing about expiry.
+		XCTAssertEqual(try Xtream.parseAccount(Data(#"{"user_info":{"status":"Active"}}"#.utf8), now: now)[1].1, "Not reported by the server")
 	}
 
 	func testXtreamGuideUrlIsEscaped() {
@@ -575,6 +596,16 @@ final class ParsingTests: XCTestCase {
 		XCTAssertEqual(SubtitleCues.started(cues, 5000), 1)
 		let vtt = SubtitleCues.parse("WEBVTT\n\n00:01.5 --> 00:02.000 align:start\nShort form")
 		XCTAssertEqual(vtt.first?.start, 1500)
+	}
+
+	func testHungarianLegacySubtitlesDecodeWindows1250() {
+		// Python PR #53, same approximation as the Rust and Android ports: a Hungarian UI
+		// plus a double-acute byte decodes as windows-1250; valid UTF-8 is untouched.
+		// "Ő is eljött." in windows-1250 bytes (Ő is 0xD5, ö is 0xF6).
+		let legacy = Data([0xD5, 0x20, 0x69, 0x73, 0x20, 0x65, 0x6C, 0x6A, 0xF6, 0x74, 0x74, 0x2E])
+		XCTAssertEqual(SubtitleCues.decode(legacy, language: "hu"), "Ő is eljött.")
+		XCTAssertEqual(SubtitleCues.decode(Data("Ő is eljött.".utf8), language: "hu"), "Ő is eljött.")
+		XCTAssertTrue(SubtitleCues.decode(legacy, language: "en").contains("�"))
 	}
 
 	func testChannelNumbers() {

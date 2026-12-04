@@ -50,6 +50,18 @@ public enum SubtitleCues {
 
 	public static let speakableExtensions: Set<String> = ["srt", "vtt"]
 
+	/// Bytes to text (Python PR #53, same approximation as the Rust and Android ports):
+	/// valid UTF-8 short-circuits; otherwise a Hungarian UI plus a double-acute byte
+	/// (0xD5/0xDB/0xF5/0xFB) decodes as windows-1250, and anything else falls back to
+	/// lossy UTF-8. [language] is the two-letter UI language, e.g. "hu".
+	public static func decode(_ data: Data, language: String) -> String {
+		if let text = String(data: data, encoding: .utf8) { return text }
+		let doubleAcute: Set<UInt8> = [0xD5, 0xDB, 0xF5, 0xFB]
+		if language == "hu", data.contains(where: { doubleAcute.contains($0) }),
+			let text = String(data: data, encoding: .windowsCP1250) { return text }
+		return String(decoding: data, as: UTF8.self)
+	}
+
 	/// Cues sorted by start time; blocks without a timing line are skipped.
 	public static func parse(_ raw: String) -> [Cue] {
 		let text = raw.replacingOccurrences(of: "\r\n", with: "\n").replacingOccurrences(of: "\r", with: "\n")

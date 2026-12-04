@@ -204,7 +204,11 @@ public enum Xtream {
 		func f(_ k: String) -> String { u[k]?.text ?? "" }
 		var out: [(String, String)] = []
 		out.append((T("account_status", "Status"), f("status")))
-		if let exp = Int64(f("exp_date")) {
+		// Python PR #53: a missing field says nothing about expiry — only an explicitly
+		// present one (null, empty or zero included) reads as no expiry.
+		if u["exp_date"] == nil {
+			out.append((T("account_expires", "Expires"), T("account_not_reported", "Not reported by the server")))
+		} else if let exp = Int64(f("exp_date")), exp != 0 {
 			let days = Int64((Double(exp * 1000 - now) / 86_400_000).rounded(.down))
 			let date = Format.date(exp * 1000)
 			out.append((T("account_expires", "Expires"), days < 0
