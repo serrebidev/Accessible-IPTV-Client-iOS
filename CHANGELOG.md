@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.12
+
+- Recording, subtitle, guide and account fixes from the Python client's PR #53, #54 and #55 (v1.152.11-v1.152.13): an Xtream account whose server reports no expiry date now says so instead of claiming it never expires; Hungarian subtitles in Windows-1250 files decode with the right accented letters when the app language is Hungarian; catch-up windows handle unusable day counts (including a crash on an infinite day count, now fixed); and a catch-up download that ends early and retries keeps the part it already downloaded, in its own file, instead of the retry erasing it.
+
 ## 0.8.10
 
 - Named saved playback queues: save the recording playback queue under a name, load a saved queue back (loading replaces the current queue), and delete a saved queue. Up to 30 saved queues, matching the desktop app.
