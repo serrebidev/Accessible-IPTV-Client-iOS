@@ -10,6 +10,7 @@
 "account_info_none" = "Hesap bilgisi yalnızca Xtream ve Stalker girişlerinde var.";
 "account_name" = "Ad";
 "account_never" = "Hiçbir zaman";
+"account_not_reported" = "Sunucu bildirmedi";
 "account_plan" = "Paket";
 "account_status" = "Durum";
 "account_status_desc" = "Sağlayıcı hesabının etkin olup olmadığını ve ne zaman biteceğini okur.";

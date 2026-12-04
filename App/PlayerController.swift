@@ -1250,7 +1250,7 @@ final class PlayerController: NSObject, ObservableObject {
 		cues = []
 		cueIndex = nil
 		if SubtitleCues.speakableExtensions.contains(copy.pathExtension.lowercased()), let raw = try? Data(contentsOf: copy) {
-			cues = SubtitleCues.parse(String(data: raw, encoding: .utf8) ?? String(decoding: raw, as: UTF8.self))
+			cues = SubtitleCues.parse(SubtitleCues.decode(raw, language: Locale.current.language.languageCode?.identifier ?? "en"))
 			if !cues.isEmpty && cueTimer == nil {
 				cueTimer = Timer.scheduledTimer(withTimeInterval: 0.15, repeats: true) { [weak self] _ in Task { @MainActor in self?.cueTick() } }
 			}

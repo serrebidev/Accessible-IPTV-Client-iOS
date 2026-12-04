@@ -10,6 +10,7 @@
 "account_info_none" = "खाते की जानकारी केवल Xtream और Stalker लॉगिन में है।";
 "account_name" = "नाम";
 "account_never" = "कभी नहीं";
+"account_not_reported" = "सर्वर ने नहीं बताया";
 "account_plan" = "प्लान";
 "account_status" = "स्थिति";
 "account_status_desc" = "बताता है कि प्रदाता खाता सक्रिय है या नहीं और कब समाप्त होगा।";

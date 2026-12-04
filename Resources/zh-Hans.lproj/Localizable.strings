@@ -10,6 +10,7 @@
 "account_info_none" = "只有 Xtream 和 Stalker 登录才有账户信息。";
 "account_name" = "名称";
 "account_never" = "永不";
+"account_not_reported" = "服务器未报告";
 "account_plan" = "套餐";
 "account_status" = "状态";
 "account_status_desc" = "读取提供商账户是否有效及到期时间。";

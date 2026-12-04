@@ -10,6 +10,7 @@
 "account_info_none" = "Fiókadatok csak Xtream és Stalker fiókhoz vannak.";
 "account_name" = "Név";
 "account_never" = "Soha";
+"account_not_reported" = "A kiszolgáló nem közölt adatot";
 "account_plan" = "Csomag";
 "account_status" = "Állapot";
 "account_status_desc" = "Felolvassa, hogy aktív-e a szolgáltatói fiók, és mikor jár le.";

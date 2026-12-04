@@ -10,6 +10,7 @@
 "account_info_none" = "Nur Xtream- und Stalker-Zugänge haben Kontoinfos.";
 "account_name" = "Name";
 "account_never" = "Nie";
+"account_not_reported" = "Vom Server nicht gemeldet";
 "account_plan" = "Tarif";
 "account_status" = "Status";
 "account_status_desc" = "Liest, ob das Anbieterkonto aktiv ist und wann es abläuft.";

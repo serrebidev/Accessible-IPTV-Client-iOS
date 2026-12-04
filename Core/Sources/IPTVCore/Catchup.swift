@@ -39,10 +39,24 @@ public enum Catchup {
 	]
 	private static let xtreamLive = try! NSRegularExpression(pattern: #"^/(?:live/)?([^/]+)/([^/]+)/(\d+)(?:\.[A-Za-z0-9]+)?$"#)
 
+	/// The largest archive window Python's `timedelta.max.days` allows.
+	public static let maxArchiveDays: Int64 = 999_999_999
+
+	/// Port of `_archive_window_days` (Python PR #54): a plain number of days, or nil when
+	/// the value is unusable — absent, non-numeric, non-finite (`inf`/`nan`), or too large
+	/// for the integer range. Negative counts clamp to 0 (outside for any past programme).
+	public static func archiveWindowDays(_ value: String?) -> Int64? {
+		guard let v = value?.trimmingCharacters(in: .whitespaces), let parsed = Double(v), parsed.isFinite else { return nil }
+		guard (-9_223_372_036_854_775_808.0..<9_223_372_036_854_775_808.0).contains(parsed) else { return nil }
+		return min(max(Int64(parsed), 0), maxArchiveDays)
+	}
+
 	/// True when [startMs] is inside the channel's archive window (no window = allowed).
+	/// `catchup-days` wins over `timeshift`; either one present but unusable means no
+	/// limit, while a present "0" means no archive at all (Python PR #54).
 	public static func withinWindow(_ ch: Channel, _ startMs: Int64, now: Int64 = nowMs()) -> Bool {
-		let days = ch.catchupDays
-		return days <= 0 || startMs >= now - Int64(days) * 86_400_000
+		guard let days = archiveWindowDays(ch.attrs["catchup-days"]) ?? archiveWindowDays(ch.attrs["timeshift"]) else { return true }
+		return startMs >= now - days * 86_400_000
 	}
 
 	/// The archive URL for a past programme, or nil when the channel cannot provide one.

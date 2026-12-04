@@ -10,6 +10,7 @@
 "account_info_none" = "Сведения об аккаунте есть только у Xtream и Stalker.";
 "account_name" = "Имя";
 "account_never" = "Никогда";
+"account_not_reported" = "Сервер не сообщил";
 "account_plan" = "Тариф";
 "account_status" = "Статус";
 "account_status_desc" = "Сообщает, активен ли аккаунт провайдера и когда он истекает.";

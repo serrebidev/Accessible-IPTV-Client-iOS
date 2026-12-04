@@ -10,6 +10,7 @@
 "account_info_none" = "Only Xtream and Stalker logins have account info.";
 "account_name" = "Name";
 "account_never" = "Never";
+"account_not_reported" = "Not reported by the server";
 "account_plan" = "Plan";
 "account_status" = "Status";
 "account_status_desc" = "Reads whether the provider account is active and when it expires.";
