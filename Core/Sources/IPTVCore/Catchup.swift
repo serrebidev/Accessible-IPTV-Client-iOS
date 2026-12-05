@@ -59,11 +59,24 @@ public enum Catchup {
 		return startMs >= now - days * 86_400_000
 	}
 
+	/// The window shifted by the archive offset (Python PR #56): the offset applies to
+	/// BOTH endpoints or not at all — a non-finite offset, one whose millisecond shift
+	/// leaves the Int64 range (converting it would trap), or a shift that overflows
+	/// either endpoint keeps the entire original window.
+	public static func shiftedWindow(_ startMs: Int64, _ endMs: Int64, _ offsetHours: Double) -> (Int64, Int64) {
+		guard offsetHours.isFinite else { return (startMs, endMs) }
+		let offsetDouble = offsetHours * 3_600_000.0
+		guard offsetDouble > -9_223_372_036_854_775_808.0, offsetDouble < 9_223_372_036_854_775_808.0 else { return (startMs, endMs) }
+		let offsetMs = Int64(offsetDouble)
+		let start = startMs.subtractingReportingOverflow(offsetMs)
+		let end = endMs.subtractingReportingOverflow(offsetMs)
+		guard !start.overflow, !end.overflow else { return (startMs, endMs) }
+		return (start.partialValue, end.partialValue)
+	}
+
 	/// The archive URL for a past programme, or nil when the channel cannot provide one.
 	public static func url(_ ch: Channel, _ startMs: Int64, _ endMs: Int64, zone: TimeZone = .current, now: Int64 = nowMs()) -> String? {
-		let offsetMs = Int64((Double(ch.attrs["catchup-offset"] ?? "") ?? 0) * 3_600_000)
-		let start = startMs - offsetMs
-		let end = endMs - offsetMs
+		let (start, end) = shiftedWindow(startMs, endMs, Double(ch.attrs["catchup-offset"] ?? "") ?? 0)
 		let durationMin = max(1, (endMs - startMs) / 60_000)
 		let source = (ch.attrs["catchup-source"] ?? "").trimmingCharacters(in: .whitespaces)
 		let base: String

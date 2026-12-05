@@ -59,7 +59,13 @@ public actor Stalker {
 		var out: [Channel] = []
 		for r in data {
 			func f(_ k: String) -> String { r[k]?.text ?? "" }
-			let name = f("name"), cmd = f("cmd")
+			// Python PR #56: the name is trimmed (a genre title stands in for a
+			// blank one), and the play command must be a non-blank STRING — a
+			// numeric or object cmd names nothing playable.
+			var name = f("name").trimmingCharacters(in: .whitespaces)
+			if name.isEmpty { name = f("tv_genre_title").trimmingCharacters(in: .whitespaces) }
+			guard case .string(let rawCmd)? = r["cmd"] else { continue }
+			let cmd = rawCmd.trimmingCharacters(in: .whitespaces)
 			if name.isEmpty || cmd.isEmpty { continue }
 			var attrs: [String: String] = [:]
 			if f("allow_timeshift") == "1" || f("archive") == "1" {
@@ -73,7 +79,7 @@ public actor Stalker {
 				sourceId: src.id,
 				itemId: f("id").isEmpty ? String(out.count) : f("id"),
 				name: name,
-				group: genres[f("tv_genre_id")] ?? (genre.isEmpty ? "Stalker" : genre),
+				group: genres[f("tv_genre_id")] ?? (genre.isEmpty ? (f("tv_genre_id").isEmpty ? "Stalker" : f("tv_genre_id")) : genre),
 				url: Channel.stalkerScheme + cmd,
 				tvgId: f("xmltv_id").isEmpty ? f("epg_id") : f("xmltv_id"),
 				logo: f("logo"),
