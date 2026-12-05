@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.13
+
+- Recording, playback, playlist and VOD fixes from the Python client's PR #56 (v1.152.14): a catch-up archive offset now shifts the whole window or not at all — an unusable offset (including one large enough to overflow, which could crash the app) keeps the unshifted window; and Stalker portal rows are read like the desktop (names trimmed, the play command must be a non-blank string, a numeric genre id becomes the group when nothing better exists).
 ## 0.8.12
 
 - Recording, subtitle, guide and account fixes from the Python client's PR #53, #54 and #55 (v1.152.11-v1.152.13): an Xtream account whose server reports no expiry date now says so instead of claiming it never expires; Hungarian subtitles in Windows-1250 files decode with the right accented letters when the app language is Hungarian; catch-up windows handle unusable day counts (including a crash on an infinite day count, now fixed); and a catch-up download that ends early and retries keeps the part it already downloaded, in its own file, instead of the retry erasing it.
