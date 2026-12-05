@@ -188,6 +188,22 @@ final class LibraryTests: XCTestCase {
 		XCTAssertNil(arena)
 	}
 
+	func testInvalidArchiveOffsetPreservesTheUnadjustedWindow() {
+		// Python PR #56 (test_invalid_archive_offset_preserves_the_unadjusted_window):
+		// a usable offset shifts both endpoints; an unusable one shifts neither —
+		// and never traps on conversion.
+		let start: Int64 = 1_760_000_400_000
+		let end = start + 1_800_000
+		let shifted = Catchup.shiftedWindow(start, end, 1.0)
+		XCTAssertEqual(shifted.0, start - 3_600_000)
+		XCTAssertEqual(shifted.1, end - 3_600_000)
+		for bad in [Double.infinity, -Double.infinity, Double.nan, 1e15, -1e15] {
+			let kept = Catchup.shiftedWindow(start, end, bad)
+			XCTAssertEqual(kept.0, start)
+			XCTAssertEqual(kept.1, end)
+		}
+	}
+
 	func testStalkerChannelWithoutItsPlaylistSaysSo() async {
 		let ch = Channel(sourceId: "gone", itemId: "1", name: "X", group: "G", url: Channel.stalkerScheme + "ffrt http://x")
 		do { _ = try await lib.resolveUrl(ch); XCTFail("resolved") } catch { XCTAssertEqual(error.localizedDescription, "Playlist removed") }
