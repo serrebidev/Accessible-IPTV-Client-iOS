@@ -3,7 +3,10 @@ import UIKit
 import IPTVCore
 
 /// "Play in another app": iOS has no "open with" chooser for a stream URL, so the players
-/// that take one by URL scheme are offered, those installed only.
+/// that take one by URL scheme are offered, those installed only. Every scheme
+/// probed here must also be in LSApplicationQueriesSchemes (project.yml), or
+/// canOpenURL always answers no and the player is never offered: the iOS form
+/// of the desktop's external-player discovery gap (Python PR #124).
 enum ExternalPlayers {
 	struct App {
 		let name: String
@@ -17,6 +20,8 @@ enum ExternalPlayers {
 		App(name: "Infuse") { "infuse://x-callback-url/play?url=\(enc($0))" },
 		App(name: "nPlayer") { "nplayer-\($0)" },
 		App(name: "Outplayer") { "outplayer://\($0)" },
+		App(name: "VidHub") { "open-vidhub://x-callback-url/play?url=\(enc($0))" },
+		App(name: "SenPlayer") { "senplayer://x-callback-url/play?url=\(enc($0))" },
 	]
 
 	/// Shows the installed players (one goes straight there); none: says so.

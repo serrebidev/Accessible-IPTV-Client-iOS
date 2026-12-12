@@ -82,6 +82,8 @@ final class PlayerController: NSObject, ObservableObject {
 	let localFile: Bool
 	private let reconnect = Reconnect(clock: nowMs)
 	private var hasPlayed = false
+	/// First Playing of this request announces at the important level (PlayingAnnouncer).
+	private var playingAnnouncer = PlayingAnnouncer()
 	private var buffering = false
 	private var stalls = 0
 	private var cacheSeconds = Cushion.quickStartSeconds
@@ -782,7 +784,7 @@ final class PlayerController: NSObject, ObservableObject {
 		let playing = s == .playing
 		if playing != isPlaying {
 			isPlaying = playing
-			if playing { say(L("playing"), 3) }
+			if playing { say(L("playing"), playingAnnouncer.priorityForPlayingTransition()) }
 			nowPlayingInfo()
 		}
 		switch s {

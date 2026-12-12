@@ -106,6 +106,25 @@ public enum Cushion {
 /// the fill because the server's own startup comes first (a failing-over Dispatcharr channel
 /// took 18 s before any data). Pure time arithmetic against an
 /// injected clock, so the rules are testable without a player.
+/// Which announcement priority a transition into Playing gets (Python PR #123's
+/// rule, applied natively): the first Playing of a request is an important event
+/// (priority 2, heard at the default Announcements level), so the user hears that
+/// playback actually started. Later Playing transitions in the same request -
+/// stall recoveries, reconnects - stay detailed status (priority 3), so a flaky
+/// stream does not repeat "Playing" at the default level.
+public struct PlayingAnnouncer {
+	public static let firstPriority = 2
+	public static let repeatPriority = 3
+	private var announced = false
+	public init() {}
+	/// The priority for this transition into Playing; call once per transition.
+	public mutating func priorityForPlayingTransition() -> Int {
+		if announced { return Self.repeatPriority }
+		announced = true
+		return Self.firstPriority
+	}
+}
+
 public struct StallTracker {
 	public enum Verdict: Equatable { case none, restart, restartGrown, giveUp }
 

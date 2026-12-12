@@ -403,6 +403,7 @@ struct MainView: View {
 							}
 							.row("\(groupLabel(g.name)), \(countText(g.count))", actions: [])
 							.accessibilityLabel("\(groupLabel(g.name)), \(countText(g.count))")
+							.accessibilityAddTraits(g.name == group ? .isSelected : [])
 						}
 					} header: { Text(L("groups")).accessibilityAddTraits(.isHeader) }
 				}

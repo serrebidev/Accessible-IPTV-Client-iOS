@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.14
+
+- Accessibility and external-player fixes from the Python client's PRs #121-#125, applied natively: the first "Playing" announcement of each request is now spoken at the important level (heard at the default Announcements setting) instead of only at the detailed level, and later Playing announcements in the same request stay detailed so stall recoveries do not repeat it; VidHub and SenPlayer join VLC, Infuse, nPlayer and Outplayer in Play in another app, with their URL schemes declared so installed copies are actually found; and the category (group) list on iPhone now marks the current category as selected for VoiceOver, matching the wide layout. HTTPS already used the system trust store with no custom certificates or pinning, and settings already lived in the app container (UserDefaults), outside the app bundle, so those two needed no change. VoiceOver behaviour cannot be proven by CI: the announcement and selected-trait changes are covered by unit tests for their decision logic and link/scheme checks, but a real VoiceOver pass on a device is still needed to confirm how they sound.
+
 ## 0.8.13
 
 - Recording, playback, playlist and VOD fixes from the Python client's PR #56 (v1.152.14): a catch-up archive offset now shifts the whole window or not at all — an unusable offset (including one large enough to overflow, which could crash the app) keeps the unshifted window; and Stalker portal rows are read like the desktop (names trimmed, the play command must be a non-blank string, a numeric genre id becomes the group when nothing better exists).
