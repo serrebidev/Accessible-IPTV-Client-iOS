@@ -36,6 +36,8 @@ final class RecorderCenter: ObservableObject {
 	weak var library: Library?
 	private let prefs: Prefs
 	private var tasks: [String: Task<Void, Never>] = [:]
+	/// When each running recording ends; the next programme's start can bring it forward.
+	private let ends = RecordingEnds()
 	private var ticker: Timer?
 	private let keepAlive = KeepAlive()
 
@@ -86,7 +88,7 @@ final class RecorderCenter: ObservableObject {
 	 */
 	@discardableResult
 	func schedule(_ ch: Channel, title: String, start: Int64, end: Int64) -> Bool {
-		let s = Recording.padded(id: Int(nowMs() % Int64(Int32.max)), channel: ch, title: title, start: start, end: end,
+		let s = Recording.padded(id: Recording.freeId(nowMs(), used: Set(scheduled.map(\.id))), channel: ch, title: title, start: start, end: end,
 			preMinutes: prefs.prePadMinutes, postMinutes: prefs.postPadMinutes)
 		if scheduled.contains(where: { $0.channelKey == s.channelKey && $0.start == s.start && $0.end == s.end }) { return true }
 		let limit = prefs.recordingLimit(ch.sourceId)
@@ -121,7 +123,9 @@ final class RecorderCenter: ObservableObject {
 			scheduled: scheduled,
 			recordingChannels: Set(active.values.map { $0.channelKey }),
 			recorded: Recording.recorded(),
-			now: now)
+			now: now,
+			prePadMs: Int64(prefs.prePadMinutes) * 60_000,
+			postPadMs: Int64(prefs.postPadMinutes) * 60_000)
 		var done = 0
 		for a in airings where schedule(ch, title: a.title, start: a.start, end: a.stop) { done += 1 }
 		return done
@@ -151,8 +155,28 @@ final class RecorderCenter: ObservableObject {
 				Notify.now(L("recording_failed", s.name))
 				return
 			}
+			await handOver(to: s)
 			if !start(ch, title: s.title, endMs: s.end, progStart: s.start) { Notify.now(L("recording_failed", s.name)) }
 		}
+	}
+
+	/// The scheduled recording before [s] still holds the one connection for its padding: it
+	/// gives that up at the next programme's start, and [s] waits for it to finish. Programmes
+	/// that overlap on one channel share the recording already running.
+	private func handOver(to s: Recording.Scheduled) async {
+		guard let running = active[s.channelKey] ?? active.values.first(where: { !$0.channelKey.isEmpty }) else { return }
+		let end = ends[running.key]
+		if let cut = Recording.handoverAt(runningEnd: end, nextStart: s.start, prePadMs: Int64(prefs.prePadMinutes) * 60_000, postPadMs: Int64(prefs.postPadMinutes) * 60_000) {
+			endAt(running.key, cut)
+			await tasks[running.key]?.value
+		} else if running.key == s.channelKey, end != 0, s.end > end {
+			endAt(running.key, s.end)
+		}
+	}
+
+	private func endAt(_ key: String, _ end: Int64) {
+		ends[key] = end
+		if let a = active[key] { active[key] = Active(key: key, label: a.label, channelKey: a.channelKey, started: a.started, end: end) }
 	}
 
 	// MARK: running
@@ -184,6 +208,8 @@ final class RecorderCenter: ObservableObject {
 		guard tasks[key] == nil else { return }
 		let label = [name, title].filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }.joined(separator: " - ")
 		active[key] = Active(key: key, label: label, channelKey: channel == nil ? "" : key, started: nowMs(), end: end)
+		ends[key] = end
+		let ends = ends
 		let lib = library
 		tasks[key] = Task {
 			let connectionID = UUID()
@@ -202,7 +228,7 @@ final class RecorderCenter: ObservableObject {
 			}
 			updateKeepAlive()
 			Notify.ask()
-			let msg = await Self.record(lib: lib, channel: channel, url: url, label: label, title: title, end: end, expect: expect, live: channel != nil, progStart: progStart)
+			let msg = await Self.record(lib: lib, channel: channel, url: url, label: label, title: title, end: end, expect: expect, live: channel != nil, progStart: progStart, endNow: { ends[key] })
 			MediaConnection.shared.release(connectionID)
 			active[key] = nil
 			tasks[key] = nil
@@ -212,7 +238,7 @@ final class RecorderCenter: ObservableObject {
 	}
 
 	/// Writes the stream to a file; returns the line to show when it is over.
-	private nonisolated static func record(lib: Library?, channel: Channel?, url: String, label: String, title: String, end: Int64, expect: Int64, live: Bool, progStart: Int64 = 0) async -> String {
+	private nonisolated static func record(lib: Library?, channel: Channel?, url: String, label: String, title: String, end: Int64, expect: Int64, live: Bool, progStart: Int64 = 0, endNow: @escaping @Sendable () -> Int64) async -> String {
 		var real = url
 		if let ch = channel, ch.needsResolve {
 			guard let r = try? await lib?.resolveUrl(ch) else { return L("recording_failed", label) }
@@ -228,7 +254,7 @@ final class RecorderCenter: ObservableObject {
 		var ok = false
 		var early = false
 		var reader: Recording.Reader?
-		let done = { Task.isCancelled || (end != 0 && nowMs() >= end) }
+		let done = { let at = endNow(); return Task.isCancelled || (at != 0 && nowMs() >= at) }
 		// A catch-up download that ends early is fetched again from the start, up to three times.
 		for _ in 1...3 {
 			let clock = TsClock()
@@ -290,6 +316,16 @@ final class RecorderCenter: ObservableObject {
 	}
 
 	var needsBackgroundAudio: Bool { !active.isEmpty || scheduled.contains { $0.start - nowMs() < 6 * 3_600_000 } }
+}
+
+/// End times read by a running copy loop off the main thread while the schedule may move them.
+final class RecordingEnds: @unchecked Sendable {
+	private let lock = NSLock()
+	private var ends: [String: Int64] = [:]
+	subscript(_ key: String) -> Int64 {
+		get { lock.withLock { ends[key] ?? 0 } }
+		set { lock.withLock { ends[key] = newValue } }
+	}
 }
 
 /// A looping silent sound: with the audio background mode, the app keeps running while it plays.

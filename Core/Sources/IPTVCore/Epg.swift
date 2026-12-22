@@ -62,6 +62,13 @@ public final class Epg {
 		if sqlite3_exec(db, sql, nil, nil, nil) != SQLITE_OK { throw DBError(errorDescription: String(cString: sqlite3_errmsg(db))) }
 	}
 
+	private func maxRowid(_ db: OpaquePointer?, _ table: String) -> Int64 {
+		var st: OpaquePointer?
+		defer { sqlite3_finalize(st) }
+		guard sqlite3_prepare_v2(db, "SELECT IFNULL(MAX(rowid), 0) FROM \(table)", -1, &st, nil) == SQLITE_OK, sqlite3_step(st) == SQLITE_ROW else { return 0 }
+		return sqlite3_column_int64(st, 0)
+	}
+
 	private static let transient = unsafeBitCast(-1, to: sqlite3_destructor_type.self)
 
 	/// Rows of [sql] on the reader connection; [row] reads columns from the statement.
@@ -270,8 +277,11 @@ public final class Epg {
 		var count = 0
 		do {
 			try exec(db, "BEGIN")
+			var failures = 0
 			for open in sources {
 				var kept = Set<String>()
+				let before = maxRowid(db, "gch_new")
+				do {
 				let p = XmlPull(try await open())
 				var ev = try p.next()
 				while ev != .eof {
@@ -328,7 +338,20 @@ public final class Epg {
 					}
 					ev = try p.next()
 				}
+				} catch {
+					// One dead address must not keep the other guides out. Only when all fail does the import.
+					failures += 1
+					if failures == sources.count { throw error }
+					try exec(db, "DELETE FROM prog_new WHERE ch IN (SELECT id FROM gch_new WHERE rowid > \(before))")
+					try exec(db, "DELETE FROM gch_new WHERE rowid > \(before)")
+					continue
+				}
 				taken.formUnion(kept)
+			}
+			// The guide that failed keeps what it had until it can be read again.
+			if failures > 0 {
+				try exec(db, "INSERT INTO prog_new SELECT ch, start, stop, title, descr FROM prog WHERE stop > \(fromMs) AND ch NOT IN (SELECT id FROM gch_new)")
+				try exec(db, "INSERT OR IGNORE INTO gch_new SELECT id, namekey, display FROM gch")
 			}
 			try exec(db, "COMMIT")
 		} catch {

@@ -103,9 +103,10 @@ public enum RecurringRules {
 	}
 
 	/// [airings] minus anything already scheduled, currently recording, or already recorded.
-	public static func unseen(_ airings: [Programme], scheduled: [Recording.Scheduled], recordingChannels: Set<String>, recorded: [RecordedEntry], now: Int64) -> [Programme] {
+	public static func unseen(_ airings: [Programme], scheduled: [Recording.Scheduled], recordingChannels: Set<String>, recorded: [RecordedEntry], now: Int64, prePadMs: Int64 = 0, postPadMs: Int64 = 0) -> [Programme] {
 		airings.filter { p in
-			!scheduled.contains { $0.channelKey == p.channelKey && $0.start < p.stop && $0.end > p.start } &&
+			// Without its padding: a schedule's extra minutes must not hide the episode right after it.
+			!scheduled.contains { $0.channelKey == p.channelKey && $0.start + prePadMs < p.stop && $0.end - postPadMs > p.start } &&
 				!(recordingChannels.contains(p.channelKey) && p.start <= now && p.stop > now) &&
 				!recorded.contains {
 					$0.channelKey == p.channelKey &&

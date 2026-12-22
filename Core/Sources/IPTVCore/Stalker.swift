@@ -31,7 +31,13 @@ public actor Stalker {
 			"Cookie": "stb_lang=en; timezone=UTC; mac=\(src.mac)",
 		]
 		if withToken && !token.isEmpty { h["Authorization"] = "Bearer \(token)" }
-		let body = try await Net.data("\(endpoint)?\(q)", headers: h)
+		let body: Data
+		do { body = try await Net.data("\(endpoint)?\(q)", headers: h) }
+		catch NetError.status(let code) {
+			// The portal dropped the token: keeping it would fail every call until it expires.
+			if code == 401 || code == 403 { token = "" }
+			throw NetError.status(code)
+		}
 		return try JSONDecoder().decode(JSONValue.self, from: body)
 	}
 

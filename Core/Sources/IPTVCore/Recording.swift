@@ -81,6 +81,22 @@ public enum Recording {
 		return out
 	}
 
+	/// When a running scheduled recording gives way to the next one: only its padding may be
+	/// cut, never the programme itself. Nil when the two programmes really overlap, or the
+	/// running one has no end time.
+	public static func handoverAt(runningEnd: Int64, nextStart: Int64, prePadMs: Int64, postPadMs: Int64) -> Int64? {
+		guard runningEnd != 0 else { return nil }
+		let programmeEnd = runningEnd - postPadMs
+		return programmeEnd > nextStart + prePadMs ? nil : max(programmeEnd, nextStart)
+	}
+
+	/// An id no other schedule has: a series schedules several in one millisecond.
+	public static func freeId(_ now: Int64, used: Set<Int>) -> Int {
+		var id = Int(now % Int64(Int32.max))
+		while used.contains(id) { id += 1 }
+		return id
+	}
+
 	/// Copies [open]'s stream through [write] until [done]. With [reconnect], a dropped or
 	/// ended stream is opened again after [pauseMs] and appended; [maxMisses] tries in a row
 	/// without a byte end it. True when anything was written.
@@ -119,25 +135,43 @@ public enum Recording {
 	/// A recording transport. Always await close(), even after cancellation or an early exit.
 	public final class Reader {
 		public let chunks: AsyncThrowingStream<Data, Error>
-		private let session: URLSession
-		private let delegate: ChunkDelegate
+		private var session: URLSession?
+		private var delegate: ChunkDelegate?
+		private var hls: Task<Void, Never>?
 
 		public init(_ url: String, headers: [String: String]) throws {
+			if Hls.isPlaylist(url) {
+				// The address of an HLS channel is a text list; the video is in the segments it names.
+				let (stream, cont) = AsyncThrowingStream<Data, Error>.makeStream()
+				chunks = stream
+				let task = Task {
+					do {
+						try await Hls.follow(url, fetch: { try await Net.fetch($0, headers: headers) }, write: { cont.yield($0) })
+						cont.finish()
+					} catch { cont.finish(throwing: error) }
+				}
+				hls = task
+				cont.onTermination = { _ in task.cancel() }
+				return
+			}
 			var r = try Net.request(url, headers: headers)
 			r.timeoutInterval = 30
 			let (stream, cont) = AsyncThrowingStream<Data, Error>.makeStream()
 			chunks = stream
-			delegate = ChunkDelegate(cont)
-			session = URLSession(configuration: .ephemeral, delegate: delegate, delegateQueue: nil)
-			let session = session
+			let delegate = ChunkDelegate(cont)
+			let session = URLSession(configuration: .ephemeral, delegate: delegate, delegateQueue: nil)
+			self.delegate = delegate
+			self.session = session
 			let task = session.dataTask(with: r)
 			cont.onTermination = { _ in task.cancel(); session.invalidateAndCancel() }
 			task.resume()
 		}
 
 		public func close() async {
-			session.invalidateAndCancel()
-			await delegate.waitForClose()
+			hls?.cancel()
+			await hls?.value
+			session?.invalidateAndCancel()
+			await delegate?.waitForClose()
 		}
 	}
 

@@ -145,9 +145,16 @@ final class GuideTests: XCTestCase {
 	func testAFailedImportKeepsTheOldGuide() async throws {
 		try await load([xml(standard, ab)])
 		do {
-			_ = try await epg.importGuide([{ DataSource(Data(self.xml(self.standard, self.ab).utf8)) }, { throw NetError.status(404) }], channels: [bbc], fromMs: now - 24 * h, toMs: now + 48 * h)
+			_ = try await epg.importGuide([{ throw NetError.status(404) }], channels: [bbc], fromMs: now - 24 * h, toMs: now + 48 * h)
 			XCTFail("missing guide imported")
 		} catch {}
+		XCTAssertEqual(epg.nowNext(bbc, now: now).now?.title, "A")
+	}
+
+	func testOneDeadGuideAddressDoesNotKeepTheOthersOut() async throws {
+		let good: () async throws -> ByteSource = { DataSource(Data(self.xml(self.standard, self.ab).utf8)) }
+		let n = try await epg.importGuide([{ throw NetError.status(404) }, good], channels: [bbc], fromMs: now - 24 * h, toMs: now + 48 * h)
+		XCTAssertGreaterThan(n, 0)
 		XCTAssertEqual(epg.nowNext(bbc, now: now).now?.title, "A")
 	}
 

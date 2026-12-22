@@ -44,6 +44,22 @@ final class RecurringRulesTests: XCTestCase {
 		XCTAssertEqual(left.map { $0.start }, [s + 7 * day, s + 7 * day + 3_600_000])
 	}
 
+	func testPaddingDoesNotHideTheEpisodeRightAfterAScheduledOne() {
+		let s = seedStart, next = p(s + 1_800_000)
+		let padded = [Recording.Scheduled(id: 1, channelKey: "s:1", name: "Ch", title: "News", start: s, end: s + 1_800_000 + 120_000)]
+		XCTAssertEqual(RecurringRules.unseen([p(s), next], scheduled: padded, recordingChannels: [], recorded: [], now: s - day, postPadMs: 120_000).map { $0.start }, [next.start])
+	}
+
+	func testARunningRecordingGivesUpOnlyItsPaddingToTheNextOne() {
+		let min: Int64 = 60_000
+		XCTAssertEqual(Recording.handoverAt(runningEnd: 102 * min, nextStart: 100 * min, prePadMs: 0, postPadMs: 2 * min), 100 * min)
+		XCTAssertEqual(Recording.handoverAt(runningEnd: 102 * min, nextStart: 101 * min, prePadMs: 0, postPadMs: 2 * min), 101 * min)
+		XCTAssertEqual(Recording.handoverAt(runningEnd: 102 * min, nextStart: 95 * min, prePadMs: 5 * min, postPadMs: 2 * min), 100 * min)
+		XCTAssertNil(Recording.handoverAt(runningEnd: 102 * min, nextStart: 90 * min, prePadMs: 0, postPadMs: 2 * min))
+		XCTAssertNil(Recording.handoverAt(runningEnd: 0, nextStart: 100 * min, prePadMs: 0, postPadMs: 2 * min))
+		XCTAssertEqual(Recording.freeId(5, used: [5, 6]), 7)
+	}
+
 	func testRecordedHistoryRoundTrips() {
 		UserDefaults.standard.removeObject(forKey: "recordings.done")
 		Recording.noteRecorded(channelKey: "s:1", title: "News", start: seedStart, end: seedStart + 1_800_000)
