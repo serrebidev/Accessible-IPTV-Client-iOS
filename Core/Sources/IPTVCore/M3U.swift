@@ -154,7 +154,7 @@ public enum M3U {
 	public static func splitHeaders(_ url: String) -> (String, [String: String]) {
 		guard let bar = url.firstIndex(of: "|") else { return (url, [:]) }
 		var headers: [String: String] = [:]
-		for part in url[url.index(after: bar)...].split(separator: "&", omittingEmptySubsequences: false) {
+		for part in url[url.index(after: bar)...].split(omittingEmptySubsequences: false, whereSeparator: { $0 == "&" || $0 == "|" }) {
 			guard let eq = part.firstIndex(of: "="), eq != part.startIndex else { continue }
 			var k = part[..<eq].trimmingCharacters(in: .whitespaces)
 			if k.caseInsensitiveCompare("UA") == .orderedSame { k = "User-Agent" }

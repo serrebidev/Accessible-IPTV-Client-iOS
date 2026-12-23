@@ -160,6 +160,15 @@ final class RecorderCenter: ObservableObject {
 		}
 	}
 
+	/// Schedules follow their channel when its provider renumbered the list.
+	func remap(_ moved: [String: String]) {
+		guard scheduled.contains(where: { moved[$0.channelKey] != nil }) else { return }
+		scheduled = scheduled.map {
+			Recording.Scheduled(id: $0.id, channelKey: moved[$0.channelKey] ?? $0.channelKey, name: $0.name, title: $0.title, start: $0.start, end: $0.end)
+		}
+		persist()
+	}
+
 	/// The scheduled recording before [s] still holds the one connection for its padding: it
 	/// gives that up at the next programme's start, and [s] waits for it to finish. Programmes
 	/// that overlap on one channel share the recording already running.

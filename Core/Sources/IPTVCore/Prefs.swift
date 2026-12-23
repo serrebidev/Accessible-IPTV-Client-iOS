@@ -199,6 +199,25 @@ public final class Prefs {
 	public func rememberedTrack(_ channelKey: String) -> String? { tracks[channelKey].flatMap { $0.isEmpty ? nil : $0 } }
 	public func rememberTrack(_ channelKey: String, _ name: String) { tracks[channelKey] = name }
 
+	/// Moves what is saved per channel after the channel ids changed. [moved] maps channel keys,
+	/// [guide] maps [GuideAssign.key]s (favourite lists and guide assignments).
+	func remapChannelKeys(_ moved: [String: String], _ guide: [String: String]) {
+		if !guide.isEmpty {
+			favouriteLists = favouriteLists.map { l in
+				var l = l
+				l.entries = l.entries.map { var e = $0; e.key = guide[e.key] ?? e.key; return e }
+				return l
+			}
+			epgOverrides = Dictionary(epgOverrides.map { (guide[$0.key] ?? $0.key, $0.value) }, uniquingKeysWith: { a, _ in a })
+		}
+		guard !moved.isEmpty else { return }
+		favorites = Set(favorites.map { moved[$0] ?? $0 })
+		recent = recent.map { moved[$0] ?? $0 }
+		tracks = Dictionary(tracks.map { (moved[$0.key] ?? $0.key, $0.value) }, uniquingKeysWith: { a, _ in a })
+		resume = resume.map { (key: moved[$0.key] ?? $0.key, ms: $0.ms) }
+		savedSearches = savedSearches.map { var s = $0; s.channelKeys = Set(s.channelKeys.map { moved[$0] ?? $0 }); return s }
+	}
+
 	/// Every key with its Android type: s string, b boolean, i int, l long, f float, set string set.
 	private static let schema: [String: String] = [
 		"sources": "s", "favorites": "set", "preferAd": "b", "audioKeywords": "s", "externalPlayer": "b",

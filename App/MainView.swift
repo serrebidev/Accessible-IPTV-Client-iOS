@@ -137,8 +137,7 @@ struct MainView: View {
 	}
 
 	private var content: some View {
-		let _ = SwitchTiming.body()
-		return VStack(alignment: .leading, spacing: 8) {
+		VStack(alignment: .leading, spacing: 8) {
 			#if !os(iOS)
 			searchBar
 			#endif
@@ -591,11 +590,9 @@ struct MainView: View {
 			heading = ""
 			return
 		}
-		SwitchTiming.begin(sectionName())
 		model.setStatus(L(force ? "refreshing" : "loading"))
 		let current = section
 		Task {
-			let t0 = nowMs()
 			// Live always loads (the guide needs it); the other sections only once they are opened.
 			let sections = all ? Library.sections.filter { $0 == Library.live || $0 == current || library.isLoaded($0) }
 				: (current == Library.live ? [current] : [Library.live, current])
@@ -607,13 +604,10 @@ struct MainView: View {
 			// Warm the stream hosts while the user browses: picking a channel then
 			// starts nearer the first byte, not at a DNS lookup and a handshake.
 			Net.warmUp(library.list(Library.live).map { $0.url })
-			SwitchTiming.before(nowMs() - t0)
 			if force && errors.isEmpty { prefs.lastPlaylistRefresh = nowMs() }
 			model.setStatus(errors.isEmpty ? countText(library.list(section).count) : L("load_errors", errors.joined(separator: "; ")))
 			// Guide older than a day, or built for a different channel list: fetch it now.
 			if section == Library.live && library.guideStale() { importGuide() }
-			try? await Task.sleep(nanoseconds: 1_000_000_000)
-			SwitchTiming.report()
 		}
 	}
 
@@ -644,7 +638,6 @@ struct MainView: View {
 	}
 
 	private func selectGroup(_ name: String) {
-		SwitchTiming.begin(groupLabel(name))
 		group = name
 		groupSelected = true
 		#if os(iOS)
@@ -652,13 +645,9 @@ struct MainView: View {
 		#endif
 		if section == Library.live { prefs.lastGroup = name }
 		Task {
-			let t0 = nowMs()
 			await showChannels()
-			SwitchTiming.before(nowMs() - t0)
 			// Move VoiceOver to the list heading so the result is heard straight away.
 			headingFocused = true
-			try? await Task.sleep(nanoseconds: 1_000_000_000)
-			SwitchTiming.report()
 		}
 	}
 
@@ -882,7 +871,6 @@ private struct ChannelRows: View, Equatable {
 	}
 
 	private func row(_ ch: Channel) -> some View {
-		let _ = SwitchTiming.row()
 		let model = AppModel.shared
 		let fav = favs.contains(ch.key)
 		let nn = ch.isLive ? model.library.epg.nowNext(ch) : nil

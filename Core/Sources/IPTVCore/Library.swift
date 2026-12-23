@@ -130,7 +130,7 @@ public final class Library {
 			let s = c.kind == Channel.kindLive ? Library.live : c.kind == Channel.kindMovie ? Library.movies : Library.series
 			bySection[s, default: []].append(c)
 		}
-		keepFavorites(src, bySection[Library.live] ?? [])
+		keepKeys(src, bySection[Library.live] ?? [])
 		for s in Library.sections { try writeCache(src, s, bySection[s] ?? []) }
 		// A playlist that names its own guide (x-tvg-url) needs no guide URL typed in.
 		if src.epgUrl.trimmingCharacters(in: .whitespaces).isEmpty, let g = M3U.headerGuides(text).first {
@@ -145,21 +145,30 @@ public final class Library {
 		return bySection[section] ?? []
 	}
 
-	/// Channel ids changed (0.2.5 and older Android used list position for M3U). Favourites
-	/// follow their channel by stream URL, so nobody has to mark them again.
-	private func keepFavorites(_ source: Source, _ fresh: [Channel]) {
-		let favs = prefs.favorites
-		guard !favs.isEmpty, let old = try? readCache(cacheFile(source, Library.live)) else { return }
-		var byUrl: [String: Channel] = [:]
-		for c in fresh where byUrl[c.url] == nil { byUrl[c.url] = c }
-		var moved: [String: String] = [:]
-		for o in old where favs.contains(o.key) { if let n = byUrl[o.url] { moved[o.key] = n.key } }
-		if moved.contains(where: { $0.key != $0.value }) {
-			lock.withLock {
-				guard prefs.sources.contains(where: { $0.refersToSamePlaylist(as: source) }) else { return }
-				prefs.favorites = Set(prefs.favorites.map { moved[$0] ?? $0 })
-			}
+	/// Channel ids changed (a provider renumbered; 0.2.5 and older Android used list position).
+	/// Everything saved per channel follows its channel by stream URL, so nobody has to set it again.
+	private func keepKeys(_ source: Source, _ fresh: [Channel]) {
+		guard !fresh.isEmpty, let old = try? readCache(cacheFile(source, Library.live)) else { return }
+		// An entry that is still there keeps its keys. Else the first with its URL takes them:
+		// two entries sharing a URL must not steal the move.
+		var byUrl: [String: Channel] = [:], same: [String: Channel] = [:]
+		for c in fresh {
+			if byUrl[c.url] == nil { byUrl[c.url] = c }
+			same[c.key + "\n" + c.url] = c
 		}
+		var moved: [String: String] = [:], guide: [String: String] = [:]
+		for o in old {
+			guard let n = same[o.key + "\n" + o.url] ?? byUrl[o.url] else { continue }
+			if o.key != n.key { moved[o.key] = n.key }
+			if o.itemId != n.itemId || o.tvgId != n.tvgId || o.name != n.name { guide[GuideAssign.key(o)] = GuideAssign.key(n) }
+		}
+		guard !moved.isEmpty || !guide.isEmpty else { return }
+		let current = lock.withLock { () -> Bool in
+			guard prefs.sources.contains(where: { $0.refersToSamePlaylist(as: source) }) else { return false }
+			prefs.remapChannelKeys(moved, guide)
+			return true
+		}
+		if current && !moved.isEmpty { keysMoved?(moved) }
 	}
 
 	/// Playlist text from a URL or from a file the user picked.
@@ -233,6 +242,9 @@ public final class Library {
 		stalkers[src.id] = (src, s)
 		return s
 	}
+
+	/// Told which channel keys moved, for what the app itself saves per channel (schedules).
+	public var keysMoved: (@Sendable ([String: String]) -> Void)?
 
 	public struct PlaylistRemoved: LocalizedError { public var errorDescription: String? { T("playlist_removed", "Playlist removed") } }
 

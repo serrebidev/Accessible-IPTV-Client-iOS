@@ -78,7 +78,8 @@ public enum Catchup {
 	public static func url(_ ch: Channel, _ startMs: Int64, _ endMs: Int64, zone: TimeZone = .current, now: Int64 = nowMs()) -> String? {
 		let (start, end) = shiftedWindow(startMs, endMs, Double(ch.attrs["catchup-offset"] ?? "") ?? 0)
 		let durationMin = max(1, (endMs - startMs) / 60_000)
-		let source = (ch.attrs["catchup-source"] ?? "").trimmingCharacters(in: .whitespaces)
+		var source = (ch.attrs["catchup-source"] ?? "").trimmingCharacters(in: .whitespaces)
+		if source.isEmpty { source = implicitSource(ch) }
 		let base: String
 		let headerTail: String
 		if let bar = ch.url.firstIndex(of: "|") { base = String(ch.url[..<bar]); headerTail = String(ch.url[bar...]) } else { base = ch.url; headerTail = "" }
@@ -95,7 +96,7 @@ public enum Catchup {
 
 		if tokens.contains(where: { source.contains($0.0) }) {
 			var expanded = source
-			for (t, kind) in tokens { expanded = expanded.replacingOccurrences(of: t, with: value(kind, start, end, now, zone)) }
+			for (t, kind) in tokens { expanded = expanded.replacingOccurrences(of: t, with: value(kind, start, end, now, wallClock(start, ch, zone), wallClock(end, ch, zone))) }
 			// catchup="default": the template is the whole archive URL, not a tail for the live one.
 			if expanded.hasPrefixCI("http://") || expanded.hasPrefixCI("https://") { return expanded + headerTail }
 			if base.contains("?") && expanded.hasPrefix("?") { expanded = "&" + expanded.dropFirst() }
@@ -134,6 +135,14 @@ public enum Catchup {
 		String(format: "%04d-%02d-%02d:%02d-%02d", w.year, w.month, w.day, w.hour, w.minute)
 	}
 
+	/// The template of a known provider that only sends `timeshift` (Python
+	/// `_implicit_catchup_source`): teleelevidenie leaves catchup-source out of its newer playlists.
+	private static func implicitSource(_ ch: Channel) -> String {
+		guard (ch.attrs["catchup"] ?? "").trimmingCharacters(in: .whitespaces).isEmpty, (archiveWindowDays(ch.attrs["timeshift"]) ?? 0) > 0 else { return "" }
+		let host = (URLComponents(string: ch.url.before("|").trimmingCharacters(in: .whitespaces))?.host ?? "").lowercased().trimmingSuffix(".")
+		return host == "teleelevidenie.com" || host.hasSuffix(".teleelevidenie.com") ? "?utc=${start}&lutc=${timestamp}" : ""
+	}
+
 	/// Archive start on the provider's clock: "UTC" (Dispatcharr), an IANA zone, else local.
 	private static func wallClock(_ ms: Int64, _ ch: Channel, _ zone: TimeZone) -> Wall {
 		let tz = (ch.attrs["catchup-timezone"] ?? "").trimmingCharacters(in: .whitespaces)
@@ -146,8 +155,7 @@ public enum Catchup {
 		return wall(ms, z)
 	}
 
-	private static func value(_ kind: String, _ start: Int64, _ end: Int64, _ now: Int64, _ zone: TimeZone) -> String {
-		let s = wall(start, zone), e = wall(end, zone)
+	private static func value(_ kind: String, _ start: Int64, _ end: Int64, _ now: Int64, _ s: Wall, _ e: Wall) -> String {
 		switch kind {
 		case "start": return String(start / 1000)
 		case "end": return String(end / 1000)

@@ -133,6 +133,40 @@ final class LibraryTests: XCTestCase {
 		XCTAssertTrue(prefs.favorites.contains("other:5"), "other sources' favourites are left alone")
 	}
 
+	func testEverythingSavedPerChannelFollowsARenumberedList() async throws {
+		playlist = "#EXTM3U\n#EXTINF:-1 tvg-id=\"a\",One\nhttp://h/1.ts\n#EXTINF:-1 tvg-id=\"b\",Two\nhttp://h/2.ts"
+		_ = await lib.load(Library.live, force: true)
+		let old = lib.channels.first { $0.name == "Two" }!
+		prefs.toggleFavorite(old.key); prefs.addRecent(old.key); prefs.rememberTrack(old.key, "English")
+		prefs.setEpgOverride(old, "guide.two")
+		prefs.savedSearches = [SavedSearches.Search(id: "1", query: "news", description: false, channelKeys: [old.key])]
+		prefs.favouriteLists = [FavouriteLists.FavList(id: String(repeating: "a", count: 32), name: "Mine", entries: [FavouriteLists.Entry(key: GuideAssign.key(old), name: "Two")])]
+		let told = Told()
+		lib.keysMoved = { told.moved = $0 }
+		playlist = playlist.replacingOccurrences(of: "\"b\"", with: "\"new\"")
+		_ = await lib.load(Library.live, force: true)
+		let new = lib.channels.first { $0.name == "Two" }!
+		XCTAssertNotEqual(old.key, new.key)
+		XCTAssertEqual(prefs.favorites, [new.key])
+		XCTAssertEqual(prefs.recent.first, new.key)
+		XCTAssertEqual(prefs.rememberedTrack(new.key), "English")
+		XCTAssertEqual(prefs.epgOverrides[GuideAssign.key(new)], "guide.two")
+		XCTAssertEqual(prefs.savedSearches.first?.channelKeys, [new.key])
+		XCTAssertEqual(prefs.favouriteLists.first?.entries.first?.key, GuideAssign.key(new))
+		XCTAssertEqual(told.moved, [old.key: new.key])
+	}
+
+	private final class Told: @unchecked Sendable { var moved: [String: String] = [:] }
+
+	func testAFavouriteStaysOnItsEntryWhenAnotherSharesTheStream() async {
+		playlist = "#EXTM3U\n#EXTINF:-1 tvg-id=\"a\",One\nhttp://h/1.ts\n#EXTINF:-1 tvg-id=\"b\",Two\nhttp://h/1.ts"
+		_ = await lib.load(Library.live, force: true)
+		let two = lib.channels.first { $0.name == "Two" }!
+		prefs.toggleFavorite(two.key)
+		_ = await lib.load(Library.live, force: true)
+		XCTAssertEqual(prefs.favorites, [two.key])
+	}
+
 	func testAPlaylistsOwnGuideIsUsedButATypedOneWins() async {
 		_ = await lib.load(Library.live, force: false)
 		XCTAssertEqual(prefs.sources[0].effectiveEpgUrl, "http://g/guide.xml")

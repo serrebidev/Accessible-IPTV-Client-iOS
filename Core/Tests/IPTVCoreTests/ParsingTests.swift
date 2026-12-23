@@ -161,6 +161,24 @@ final class ParsingTests: XCTestCase {
 		XCTAssertEqual(Catchup.url(c, start, start + 1_800_000, zone: utc), "http://h/timeshift/u/p/30/2025-10-09:08-00/42.ts")
 	}
 
+	func testATimeshiftOnlyTeleelevidenieChannelHasCatchup() {
+		let u = "http://a.teleelevidenie.com/x.m3u8?t=1|User-Agent=X"
+		XCTAssertEqual(Catchup.url(ch(u, ["timeshift": "3"]), start, start + 60_000, zone: utc, now: 5_000), "http://a.teleelevidenie.com/x.m3u8?t=1&utc=\(start / 1000)&lutc=5|User-Agent=X")
+		XCTAssertNil(Catchup.url(ch(u, ["timeshift": "0"]), start, start + 60_000))
+		XCTAssertNil(Catchup.url(ch("http://notteleelevidenie.com/x.m3u8", ["timeshift": "3"]), start, start + 60_000))
+	}
+
+	func testDateTokensUseTheProvidersClock() {
+		let c = ch("http://h/s.m3u8", ["catchup-source": "http://a/{H}{M}?s={utc}", "catchup-timezone": "UTC"])
+		XCTAssertEqual(Catchup.url(c, start, start + 60_000, zone: TimeZone(identifier: "America/New_York")!), "http://a/0900?s=\(start / 1000)")
+	}
+
+	func testHeadersSeparatedByBarsAreSeparateHeaders() {
+		let h = M3U.splitHeaders("http://a/b.ts|User-Agent=VLC|Referer=http://x").1
+		XCTAssertEqual(h["User-Agent"], "VLC")
+		XCTAssertEqual(h["Referer"], "http://x")
+	}
+
 	func testTemplateTokens() {
 		let c = ch("http://h/s.m3u8", ["catchup-source": "http://a/{Y}/{m}/{d}/{H}{M}?d={duration}&e={utcend}"])
 		// A full URL template replaces the live URL (Kodi catchup="default"); it is never glued onto it.
