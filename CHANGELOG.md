@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.8.15
+## 0.8.16
 
 - Two recordings back to back on an account with one connection are both kept: the first gives up its closing padding instead of making the second fail.
 - HLS recordings retry after a dropped connection.

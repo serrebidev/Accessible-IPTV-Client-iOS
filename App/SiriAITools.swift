@@ -1,4 +1,6 @@
-#if os(iOS) && SIRI_AI_SDK
+// Off: iOS 27.3 allows 40 tools and this file declares 49, and none has run on a device yet.
+// To turn on: cut the list to 40, test on a device, then drop SIRI_AI_TOOLS_READY.
+#if os(iOS) && SIRI_AI_SDK && SIRI_AI_TOOLS_READY
 import AppIntents
 
 // The iOS 27.3 Siri AI Developer Preview: a ToolIntent is an action Siri can call by itself from a
