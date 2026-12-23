@@ -228,18 +228,36 @@ struct PictureInPictureIntent: AppIntent {
 	}
 }
 
+enum CastAction: String, AppEnum {
+	case cast, stop
+
+	static var typeDisplayRepresentation: TypeDisplayRepresentation = "cast"
+	static var caseDisplayRepresentations: [CastAction: DisplayRepresentation] = [
+		.cast: "cast",
+		.stop: "stop_casting"
+	]
+}
+
+/// Sending playback to a cast device and bringing it back are one action with a choice.
 struct CastIntent: AppIntent {
 	static var title: LocalizedStringResource = "cast"
 	static var description: IntentDescription? = IntentDescription("cast_intent_desc")
+	@Parameter(title: "cast", description: "action_desc", default: .cast) var action: CastAction
 	@Parameter(title: "cast", description: "name_search_desc") var device: String?
 	static var parameterSummary: some ParameterSummary {
 		Summary("cast") {
+			\.$action
 			\.$device
 		}
 	}
 
 	@MainActor func perform() async throws -> some IntentResult & ProvidesDialog {
 		let player = try SiriLibrary.player()
+		if action == .stop {
+			if player.casting != nil || player.isRelayingVideo { player.cast(to: nil) }
+			let text = L("cast_stopped")
+			return .result(dialog: "\(text)")
+		}
 		let found = player.renderers()
 		if let device, let match = found.first(where: { $0.name.localizedCaseInsensitiveContains(device) }) {
 			player.cast(to: match)
@@ -248,17 +266,6 @@ struct CastIntent: AppIntent {
 		}
 		let text = found.isEmpty ? L("cast_none") : spokenList(found.map(\.name))
 		return .result(dialog: "\(text)")
-	}
-}
-
-struct StopCastingIntent: AppIntent {
-	static var title: LocalizedStringResource = "stop_casting"
-	static var description: IntentDescription? = IntentDescription("stop_casting_desc")
-
-	@MainActor func perform() async throws -> some IntentResult {
-		let player = try SiriLibrary.player()
-		if player.casting != nil || player.isRelayingVideo { player.cast(to: nil) }
-		return .result()
 	}
 }
 
@@ -310,46 +317,85 @@ struct SetPlaybackPreferenceIntent: AppIntent {
 	}
 }
 
-/// Tunes first when a channel is named, then starts the same activity as the player's button.
-/// iOS shows its own sheet when there is no call to share into.
-struct StartSharePlayIntent: AppIntent {
-	static var title: LocalizedStringResource = "shareplay_start"
-	static var description: IntentDescription? = IntentDescription("shareplay_start_desc")
+enum SharePlayAction: String, AppEnum {
+	case start, leave
+
+	static var typeDisplayRepresentation: TypeDisplayRepresentation = "shareplay"
+	static var caseDisplayRepresentations: [SharePlayAction: DisplayRepresentation] = [
+		.start: "shareplay_start",
+		.leave: "shareplay_leave"
+	]
+}
+
+/// Starting and leaving SharePlay are one action with a choice.
+/// Starting tunes first when a channel is named, then starts the same activity as the player's
+/// button. iOS shows its own sheet when there is no call to share into.
+struct SharePlayIntent: AppIntent {
+	static var title: LocalizedStringResource = "shareplay"
+	static var description: IntentDescription? = IntentDescription("shareplay_desc")
 	static var openAppWhenRun = true
+	@Parameter(title: "shareplay", description: "action_desc", default: .start) var action: SharePlayAction
 	@Parameter(title: "channel", description: "channel_parameter_desc") var channel: TVChannelEntity?
 	static var parameterSummary: some ParameterSummary {
-		Summary("shareplay_start") {
+		Summary("shareplay") {
+			\.$action
 			\.$channel
 		}
 	}
 
 	@MainActor func perform() async throws -> some IntentResult {
+		if action == .leave {
+			SharePlayCenter.shared.leave()
+			return .result()
+		}
 		if let channel { _ = try await SiriLibrary.tune(channel) }
 		SharePlayCenter.shared.start(try SiriLibrary.player())
 		return .result()
 	}
 }
 
-struct LeaveSharePlayIntent: AppIntent {
-	static var title: LocalizedStringResource = "shareplay_leave"
-	static var description: IntentDescription? = IntentDescription("shareplay_leave_desc")
+enum ShareSource: String, AppEnum {
+	case nowWatching, programme, recording
 
-	@MainActor func perform() async throws -> some IntentResult {
-		SharePlayCenter.shared.leave()
-		return .result()
-	}
+	static var typeDisplayRepresentation: TypeDisplayRepresentation = "share"
+	static var caseDisplayRepresentations: [ShareSource: DisplayRepresentation] = [
+		.nowWatching: "share_now_watching",
+		.programme: "share_programme",
+		.recording: "share_recording"
+	]
 }
 
+/// One share action: what is playing, a programme, or a saved recording.
 /// Channel and programme names only: stream addresses carry logins and never leave the app.
-struct ShareNowWatchingIntent: AppIntent {
-	static var title: LocalizedStringResource = "share_now_watching"
-	static var description: IntentDescription? = IntentDescription("share_now_watching_desc")
+struct ShareIntent: AppIntent {
+	static var title: LocalizedStringResource = "share"
+	static var description: IntentDescription? = IntentDescription("share_desc")
 	static var openAppWhenRun = true
+	@Parameter(title: "share", description: "action_desc", default: .nowWatching) var source: ShareSource
+	@Parameter(title: "programme", description: "programme_parameter_desc") var programme: ProgrammeEntity?
+	@Parameter(title: "recordings", description: "recording_parameter_desc") var recording: SavedRecordingEntity?
+	static var parameterSummary: some ParameterSummary {
+		Summary("share") {
+			\.$source
+			\.$programme
+			\.$recording
+		}
+	}
 
 	@MainActor func perform() async throws -> some IntentResult {
-		let player = try SiriLibrary.player()
-		let text = player.nowPlaying.isEmpty ? player.request.title : player.nowPlaying
-		guard ExternalPlayers.share(items: [ChannelDiscovery.publicText(text)]) else { throw SiriLibrary.ActionError.message(L("siri_failed")) }
+		switch source {
+		case .nowWatching:
+			let player = try SiriLibrary.player()
+			let text = player.nowPlaying.isEmpty ? player.request.title : player.nowPlaying
+			guard ExternalPlayers.share(items: [ChannelDiscovery.publicText(text)]) else { throw SiriLibrary.ActionError.message(L("siri_failed")) }
+		case .programme:
+			guard let programme else { throw SiriLibrary.ActionError.message(L("no_matches")) }
+			let (p, ch) = try await SiriLibrary.programme(programme)
+			guard ExternalPlayers.share(items: [ProgrammeEntity(p, ch).shareText]) else { throw SiriLibrary.ActionError.message(L("siri_failed")) }
+		case .recording:
+			guard let recording else { throw SiriLibrary.ActionError.message(L("recording_missing")) }
+			guard ExternalPlayers.share(items: [try SiriLibrary.file(recording).url]) else { throw SiriLibrary.ActionError.message(L("siri_failed")) }
+		}
 		return .result()
 	}
 }

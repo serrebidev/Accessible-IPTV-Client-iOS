@@ -249,16 +249,4 @@ struct DeleteSavedRecordingIntent: AppIntent {
 	}
 }
 
-struct ShareSavedRecordingIntent: AppIntent {
-	static var title: LocalizedStringResource = "share_recording"
-	static var description: IntentDescription? = IntentDescription("share_recording_desc")
-	static var openAppWhenRun = true
-	@Parameter(title: "recordings", description: "recording_parameter_desc") var recording: SavedRecordingEntity
-	static var parameterSummary: some ParameterSummary { Summary("\(\.$recording)") }
-
-	@MainActor func perform() async throws -> some IntentResult {
-		guard ExternalPlayers.share(items: [try SiriLibrary.file(recording).url]) else { throw SiriLibrary.ActionError.message(L("siri_failed")) }
-		return .result()
-	}
-}
 #endif

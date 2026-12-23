@@ -120,104 +120,93 @@ struct ProgrammeDetailsIntent: AppIntent {
 	}
 }
 
+enum ProgrammeAction: String, AppEnum {
+	case watch, download
+
+	static var typeDisplayRepresentation: TypeDisplayRepresentation = "watch_programme"
+	static var caseDisplayRepresentations: [ProgrammeAction: DisplayRepresentation] = [
+		.watch: "watch_programme",
+		.download: "download"
+	]
+}
+
+/// Watching a programme and saving it from the archive are one action with a
+/// choice: both start from the same guide entry.
 /// Live when it is on now, from the archive when it has ended. Not started yet is an answer.
 struct WatchProgrammeIntent: AppIntent {
 	static var title: LocalizedStringResource = "watch_programme"
 	static var description: IntentDescription? = IntentDescription("watch_programme_desc")
 	static var openAppWhenRun = true
 	@Parameter(title: "programme", description: "programme_parameter_desc") var programme: ProgrammeEntity
-	static var parameterSummary: some ParameterSummary { Summary("\(\.$programme)") }
+	@Parameter(title: "watch_programme", description: "action_desc", default: .watch) var action: ProgrammeAction
+	static var parameterSummary: some ParameterSummary {
+		Summary("\(\.$programme)") {
+			\.$action
+		}
+	}
 
-	@MainActor func perform() async throws -> some IntentResult {
+	@MainActor func perform() async throws -> some IntentResult & ProvidesDialog {
 		let (p, ch) = try await SiriLibrary.programme(programme)
+		if action == .download {
+			let url = try await SiriLibrary.catchupUrl(p, ch)
+			AppModel.shared.recorder.download(url, name: ch.name, title: p.title, expectMs: p.stop - p.start)
+			let text = L("downloading", p.title)
+			return .result(dialog: "\(text)")
+		}
 		let model = AppModel.shared
 		if p.start > nowMs() { throw SiriLibrary.ActionError.message(L("programme_not_started", p.title, GuideSpeech.when(p.start))) }
+		let text = L("now_programme", Format.programme(p))
 		if p.stop > nowMs() {
 			_ = try await SiriLibrary.tune(TVChannelEntity(ch))
-			return .result()
+			return .result(dialog: "\(text)")
 		}
 		let url = try await SiriLibrary.catchupUrl(p, ch)
 		model.play(url, title: "\(ch.name): \(p.title)", key: ch.key, catchup: true, channel: ch, archiveStart: p.start, archiveStop: p.stop)
-		return .result()
-	}
-}
-
-struct DownloadProgrammeIntent: AppIntent {
-	static var title: LocalizedStringResource = "download"
-	static var description: IntentDescription? = IntentDescription("download_programme_desc")
-	static var openAppWhenRun = true
-	@Parameter(title: "programme", description: "programme_parameter_desc") var programme: ProgrammeEntity
-	static var parameterSummary: some ParameterSummary { Summary("\(\.$programme)") }
-
-	@MainActor func perform() async throws -> some IntentResult & ProvidesDialog {
-		let (p, ch) = try await SiriLibrary.programme(programme)
-		let url = try await SiriLibrary.catchupUrl(p, ch)
-		AppModel.shared.recorder.download(url, name: ch.name, title: p.title, expectMs: p.stop - p.start)
-		let text = L("downloading", p.title)
 		return .result(dialog: "\(text)")
 	}
 }
 
-struct CancelReminderIntent: AppIntent {
-	static var title: LocalizedStringResource = "cancel_reminder"
-	static var description: IntentDescription? = IntentDescription("cancel_reminder_desc")
-	@Parameter(title: "programme", description: "programme_parameter_desc") var programme: ProgrammeEntity
-	static var parameterSummary: some ParameterSummary { Summary("\(\.$programme)") }
+enum RefreshTarget: String, AppEnum {
+	case guide, channels
 
-	@MainActor func perform() async throws -> some IntentResult & ProvidesDialog {
-		let (p, _) = try await SiriLibrary.programme(programme)
-		UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [RemindProgrammeIntent.notificationID(p)])
-		let text = L("reminder_cancelled", p.title)
-		return .result(dialog: "\(text)")
-	}
+	static var typeDisplayRepresentation: TypeDisplayRepresentation = "refresh"
+	static var caseDisplayRepresentations: [RefreshTarget: DisplayRepresentation] = [
+		.guide: "import_guide",
+		.channels: "refresh_playlists"
+	]
 }
 
-struct ShareProgrammeIntent: AppIntent {
-	static var title: LocalizedStringResource = "share_programme"
-	static var description: IntentDescription? = IntentDescription("share_programme_desc")
+/// The guide and the channel lists are both downloads from the sources, so one
+/// refresh action takes what to fetch again as a choice.
+struct RefreshIntent: AppIntent {
+	static var title: LocalizedStringResource = "refresh"
+	static var description: IntentDescription? = IntentDescription("refresh_desc")
 	static var openAppWhenRun = true
-	@Parameter(title: "programme", description: "programme_parameter_desc") var programme: ProgrammeEntity
-	static var parameterSummary: some ParameterSummary { Summary("\(\.$programme)") }
-
-	@MainActor func perform() async throws -> some IntentResult {
-		let (p, ch) = try await SiriLibrary.programme(programme)
-		guard ExternalPlayers.share(items: [ProgrammeEntity(p, ch).shareText]) else { throw SiriLibrary.ActionError.message(L("siri_failed")) }
-		return .result()
-	}
-}
-
-struct RefreshGuideIntent: AppIntent {
-	static var title: LocalizedStringResource = "import_guide"
-	static var description: IntentDescription? = IntentDescription("refresh_guide_desc")
-	static var openAppWhenRun = true
+	@Parameter(title: "refresh", description: "action_desc", default: .guide) var target: RefreshTarget
+	static var parameterSummary: some ParameterSummary { Summary("\(\.$target)") }
 
 	@MainActor func perform() async throws -> some IntentResult & ProvidesDialog {
-		_ = try await SiriLibrary.live()
-		let model = AppModel.shared
-		do {
-			_ = try await model.library.importGuide()
-		} catch {
-			throw SiriLibrary.ActionError.message(L("guide_failed", error.localizedDescription))
+		switch target {
+		case .guide:
+			_ = try await SiriLibrary.live()
+			let model = AppModel.shared
+			do {
+				_ = try await model.library.importGuide()
+			} catch {
+				throw SiriLibrary.ActionError.message(L("guide_failed", error.localizedDescription))
+			}
+			model.refresh()
+			let text = L("guide_imported")
+			return .result(dialog: "\(text)")
+		case .channels:
+			let model = AppModel.shared
+			guard !model.prefs.sources.isEmpty else { throw SiriLibrary.ActionError.message(L("no_sources")) }
+			let errors = await model.library.load(Library.live, force: true)
+			if let first = errors.first, model.library.channels.isEmpty { throw SiriLibrary.ActionError.message(first) }
+			model.refresh()
+			let text = P("channel_count", model.library.channels.count)
+			return .result(dialog: "\(text)")
 		}
-		model.refresh()
-		let text = L("guide_imported")
-		return .result(dialog: "\(text)")
-	}
-}
-
-struct RefreshChannelsIntent: AppIntent {
-	static var title: LocalizedStringResource = "refresh_playlists"
-	static var description: IntentDescription? = IntentDescription("refresh_channels_desc")
-	static var openAppWhenRun = true
-
-	@MainActor func perform() async throws -> some IntentResult & ProvidesDialog {
-		let model = AppModel.shared
-		guard !model.prefs.sources.isEmpty else { throw SiriLibrary.ActionError.message(L("no_sources")) }
-		let errors = await model.library.load(Library.live, force: true)
-		if let first = errors.first, model.library.channels.isEmpty { throw SiriLibrary.ActionError.message(first) }
-		model.refresh()
-		let text = P("channel_count", model.library.channels.count)
-		return .result(dialog: "\(text)")
 	}
 }
 

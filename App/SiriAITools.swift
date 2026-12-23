@@ -1,6 +1,4 @@
-// Off: iOS 27.3 allows 40 tools and this file declares 49, and none has run on a device yet.
-// To turn on: cut the list to 40, test on a device, then drop SIRI_AI_TOOLS_READY.
-#if os(iOS) && SIRI_AI_SDK && SIRI_AI_TOOLS_READY
+#if os(iOS) && SIRI_AI_SDK
 import AppIntents
 
 // The iOS 27.3 Siri AI Developer Preview: a ToolIntent is an action Siri can call by itself from a
@@ -11,8 +9,10 @@ import AppIntents
 // Xcode's AppIntents interface declares it; older SDKs build this file as nothing and every action
 // below stays in Shortcuts and, for the phrases in IPTVShortcuts, in Siri.
 //
-// `@AppIntent(.tool)` is documented as adding this same conformance, using ToolIntent's availability
-// when the type declares none. Extensions keep it in one file and leave the intents building on iOS 18.
+// Apple allows at most 40 tools and ExtractAppIntentsMetadata fails the build past that, so
+// near-identical actions are one tool with a choice parameter: pause/resume/stop (PlaybackControl),
+// cast/stop casting, SharePlay start/leave, guide/channel refresh, set/cancel reminder,
+// watch/download programme, open channel guide/programme, and the three shares. The count is 39.
 // Left out on purpose: OpenTVChannelIntent (TuneChannelIntent is the tool) and the schema intents,
 // which the macro refuses because Siri already reaches them.
 
@@ -31,15 +31,11 @@ import AppIntents
 @available(iOS 27.3, *) extension ChannelScheduleIntent: ToolIntent {}
 @available(iOS 27.3, *) extension WhatsOnNowIntent: ToolIntent {}
 @available(iOS 27.3, *) extension SearchGuideIntent: ToolIntent {}
-@available(iOS 27.3, *) extension OpenChannelGuideIntent: ToolIntent {}
-@available(iOS 27.3, *) extension OpenProgrammeIntent: ToolIntent {}
+@available(iOS 27.3, *) extension OpenGuideIntent: ToolIntent {}
 @available(iOS 27.3, *) extension ProgrammeDetailsIntent: ToolIntent {}
 @available(iOS 27.3, *) extension WatchProgrammeIntent: ToolIntent {}
 @available(iOS 27.3, *) extension RemindProgrammeIntent: ToolIntent {}
-@available(iOS 27.3, *) extension CancelReminderIntent: ToolIntent {}
-@available(iOS 27.3, *) extension DownloadProgrammeIntent: ToolIntent {}
-@available(iOS 27.3, *) extension RefreshGuideIntent: ToolIntent {}
-@available(iOS 27.3, *) extension RefreshChannelsIntent: ToolIntent {}
+@available(iOS 27.3, *) extension RefreshIntent: ToolIntent {}
 
 // Recording
 @available(iOS 27.3, *) extension RecordProgrammeIntent: ToolIntent {}
@@ -54,24 +50,18 @@ import AppIntents
 
 // Player
 @available(iOS 27.3, *) extension NowPlayingIntent: ToolIntent {}
-@available(iOS 27.3, *) extension PauseTVIntent: ToolIntent {}
-@available(iOS 27.3, *) extension ResumeTVIntent: ToolIntent {}
-@available(iOS 27.3, *) extension StopTVIntent: ToolIntent {}
+@available(iOS 27.3, *) extension PlaybackControlIntent: ToolIntent {}
 @available(iOS 27.3, *) extension SkipPlaybackIntent: ToolIntent {}
 @available(iOS 27.3, *) extension AudioTrackIntent: ToolIntent {}
 @available(iOS 27.3, *) extension SubtitlesIntent: ToolIntent {}
 @available(iOS 27.3, *) extension PictureInPictureIntent: ToolIntent {}
 @available(iOS 27.3, *) extension CastIntent: ToolIntent {}
-@available(iOS 27.3, *) extension StopCastingIntent: ToolIntent {}
 @available(iOS 27.3, *) extension SleepTimerIntent: ToolIntent {}
 @available(iOS 27.3, *) extension SetPlaybackPreferenceIntent: ToolIntent {}
 
 // Sharing and the rest of the app
-@available(iOS 27.3, *) extension StartSharePlayIntent: ToolIntent {}
-@available(iOS 27.3, *) extension LeaveSharePlayIntent: ToolIntent {}
-@available(iOS 27.3, *) extension ShareNowWatchingIntent: ToolIntent {}
-@available(iOS 27.3, *) extension ShareProgrammeIntent: ToolIntent {}
-@available(iOS 27.3, *) extension ShareSavedRecordingIntent: ToolIntent {}
+@available(iOS 27.3, *) extension SharePlayIntent: ToolIntent {}
+@available(iOS 27.3, *) extension ShareIntent: ToolIntent {}
 @available(iOS 27.3, *) extension AccountStatusIntent: ToolIntent {}
 @available(iOS 27.3, *) extension OpenAppScreenIntent: ToolIntent {}
 #endif

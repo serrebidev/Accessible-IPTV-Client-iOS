@@ -258,14 +258,28 @@ struct SearchGuideIntent: AppIntent {
 	}
 }
 
-struct OpenChannelGuideIntent: AppIntent {
-	static var title: LocalizedStringResource = "channel_guide"
-	static var description: IntentDescription? = IntentDescription("channel_guide_desc")
+/// Opening a channel's guide and opening one programme in it are one action with
+/// two possible targets, so the tool list holds one opener, not two.
+struct OpenGuideIntent: AppIntent {
+	static var title: LocalizedStringResource = "open_guide"
+	static var description: IntentDescription? = IntentDescription("open_guide_desc")
 	static var openAppWhenRun = true
-	@Parameter(title: "channel", description: "channel_parameter_desc") var channel: TVChannelEntity
-	static var parameterSummary: some ParameterSummary { Summary("\(\.$channel)") }
+	@Parameter(title: "channel", description: "channel_parameter_desc") var channel: TVChannelEntity?
+	@Parameter(title: "programme", description: "programme_parameter_desc") var programme: ProgrammeEntity?
+	static var parameterSummary: some ParameterSummary {
+		Summary("open_guide") {
+			\.$channel
+			\.$programme
+		}
+	}
 
 	@MainActor func perform() async throws -> some IntentResult {
+		if let programme {
+			let (_, ch) = try await SiriLibrary.programme(programme)
+			AppModel.shared.openProgramme(ch.key, startMs: programme.startMs)
+			return .result()
+		}
+		guard let channel else { throw SiriLibrary.ActionError.message(L("no_matches")) }
 		let ch = try await SiriLibrary.channel(channel)
 		let model = AppModel.shared
 		model.minimizePlayer()
@@ -276,28 +290,49 @@ struct OpenChannelGuideIntent: AppIntent {
 	}
 }
 
-struct PauseTVIntent: AudioPlaybackIntent {
-	static var title: LocalizedStringResource = "pause"
-	@MainActor func perform() async throws -> some IntentResult {
-		guard let player = AppModel.shared.player else { throw SiriLibrary.ActionError.message(L("playback_unavailable")) }
-		player.pause()
-		return .result()
-	}
+enum PlaybackAction: String, AppEnum {
+	case pause, resume, stop
+
+	static var typeDisplayRepresentation: TypeDisplayRepresentation = "playback_control"
+	static var caseDisplayRepresentations: [PlaybackAction: DisplayRepresentation] = [
+		.pause: "pause",
+		.resume: "play",
+		.stop: "stop_playback"
+	]
 }
 
-struct ResumeTVIntent: AudioPlaybackIntent {
-	static var title: LocalizedStringResource = "play"
-	@MainActor func perform() async throws -> some IntentResult {
-		guard let player = AppModel.shared.player else { throw SiriLibrary.ActionError.message(L("playback_unavailable")) }
-		player.resume()
-		return .result()
-	}
-}
-
+/// Stop on its own, kept for the Stop playback App Shortcut phrase: an App Shortcut's
+/// intent must be a plain initialization, so it cannot preset PlaybackControlIntent's
+/// choice. It is not a Siri AI tool (PlaybackControlIntent is); the two overlap on
+/// purpose, so existing shortcuts and the phrase keep working exactly as before.
 struct StopTVIntent: AudioPlaybackIntent {
 	static var title: LocalizedStringResource = "stop_playback"
 	@MainActor func perform() async throws -> some IntentResult {
 		AppModel.shared.stopPlayback()
+		return .result()
+	}
+}
+
+/// Pause, resume and stop are one action with a choice: all three set the player's
+/// transport state, and the Siri AI tool list (40 at most) has no room for three
+/// near-identical tools.
+struct PlaybackControlIntent: AudioPlaybackIntent {
+	static var title: LocalizedStringResource = "playback_control"
+	static var description: IntentDescription? = IntentDescription("playback_control_desc")
+	@Parameter(title: "playback_control", description: "action_desc", default: .pause) var action: PlaybackAction
+	static var parameterSummary: some ParameterSummary { Summary("\(\.$action)") }
+
+	@MainActor func perform() async throws -> some IntentResult {
+		switch action {
+		case .pause:
+			guard let player = AppModel.shared.player else { throw SiriLibrary.ActionError.message(L("playback_unavailable")) }
+			player.pause()
+		case .resume:
+			guard let player = AppModel.shared.player else { throw SiriLibrary.ActionError.message(L("playback_unavailable")) }
+			player.resume()
+		case .stop:
+			AppModel.shared.stopPlayback()
+		}
 		return .result()
 	}
 }
@@ -329,7 +364,7 @@ struct IPTVShortcuts: AppShortcutsProvider {
 			"Search the guide in \(.applicationName)",
 			"Search the TV guide in \(.applicationName)"
 		], shortTitle: "search_guide", systemImageName: "magnifyingglass")
-		AppShortcut(intent: OpenChannelGuideIntent(), phrases: [
+		AppShortcut(intent: OpenGuideIntent(), phrases: [
 			"Show the guide for \(\.$channel) in \(.applicationName)",
 			"Open the guide for \(\.$channel) in \(.applicationName)"
 		], shortTitle: "channel_guide", systemImageName: "calendar")

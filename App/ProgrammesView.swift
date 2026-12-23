@@ -242,7 +242,7 @@ struct ProgrammesView: View {
 		}
 	}
 
-	/// Lands on the programme an OpenProgrammeIntent named: widens the shown
+	/// Lands on the programme an OpenGuideIntent named: widens the shown
 	/// window if needed, then scrolls and puts VoiceOver focus on the row.
 	private func focusProgramme(_ target: ProgrammeFocus, _ proxy: ScrollViewProxy) {
 		model.programmeFocus = nil

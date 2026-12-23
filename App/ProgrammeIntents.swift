@@ -153,7 +153,7 @@ enum Donations {
 	}
 
 	static func guideOpened(_ channel: Channel) {
-		var intent = OpenChannelGuideIntent()
+		var intent = OpenGuideIntent()
 		intent.channel = TVChannelEntity(channel)
 		Task { try? await IntentDonationManager.shared.donate(intent: intent) }
 	}
@@ -178,20 +178,6 @@ enum Donations {
 	}
 }
 
-struct OpenProgrammeIntent: OpenIntent {
-	static var title: LocalizedStringResource = "open_programme"
-	static var description: IntentDescription? = IntentDescription("open_programme_desc")
-	static var openAppWhenRun = true
-	@Parameter(title: "programme", description: "programme_parameter_desc") var target: ProgrammeEntity
-	static var parameterSummary: some ParameterSummary { Summary("\(\.$target)") }
-
-	@MainActor func perform() async throws -> some IntentResult {
-		let (_, ch) = try await SiriLibrary.programme(target)
-		AppModel.shared.openProgramme(ch.key, startMs: target.startMs)
-		return .result()
-	}
-}
-
 struct RecordProgrammeIntent: AppIntent {
 	static var title: LocalizedStringResource = "record_programme"
 	static var description: IntentDescription? = IntentDescription("record_programme_desc")
@@ -211,16 +197,38 @@ struct RecordProgrammeIntent: AppIntent {
 	}
 }
 
+enum ReminderAction: String, AppEnum {
+	case set, cancel
+
+	static var typeDisplayRepresentation: TypeDisplayRepresentation = "remind_programme"
+	static var caseDisplayRepresentations: [ReminderAction: DisplayRepresentation] = [
+		.set: "remind_programme",
+		.cancel: "cancel_reminder"
+	]
+}
+
+/// Setting and cancelling a programme reminder are one action with a choice:
+/// both name the programme whose notification changes.
 struct RemindProgrammeIntent: AppIntent {
 	static var title: LocalizedStringResource = "remind_programme"
 	static var description: IntentDescription? = IntentDescription("remind_programme_desc")
 	@Parameter(title: "programme", description: "programme_parameter_desc") var programme: ProgrammeEntity
-	static var parameterSummary: some ParameterSummary { Summary("\(\.$programme)") }
+	@Parameter(title: "remind_programme", description: "action_desc", default: .set) var action: ReminderAction
+	static var parameterSummary: some ParameterSummary {
+		Summary("\(\.$programme)") {
+			\.$action
+		}
+	}
 
 	static func notificationID(_ p: Programme) -> String { "programme-\(p.channelKey)-\(p.start)" }
 
 	@MainActor func perform() async throws -> some IntentResult & ProvidesDialog {
 		let (p, ch) = try await SiriLibrary.programme(programme)
+		if action == .cancel {
+			UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [Self.notificationID(p)])
+			let text = L("reminder_cancelled", p.title)
+			return .result(dialog: "\(text)")
+		}
 		guard p.start > nowMs() else { throw SiriLibrary.ActionError.message(L("programme_started")) }
 		let center = UNUserNotificationCenter.current()
 		_ = try? await center.requestAuthorization(options: [.alert, .sound])
