@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.17
+
+- The Siri AI tools are on. On iOS 27.3, Siri can run the app's actions from a natural request (what is on BBC One later, record the football tonight) instead of only the fixed App Shortcut phrases. Apple allows 40 tools, so near-identical actions are merged into one tool with a choice: pause, resume or stop; send to a cast device or stop sending; start or leave SharePlay; refresh the guide or the channel lists; set or cancel a reminder; watch or download a programme; open a channel guide or a programme; and share what is playing, a programme or a recording. Every action is still in Shortcuts, and the Stop playback phrase keeps its own action.
+
 ## 0.8.16
 
 - Two recordings back to back on an account with one connection are both kept: the first gives up its closing padding instead of making the second fail.
