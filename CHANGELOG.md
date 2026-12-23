@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.8.15
+
+- Two recordings back to back on an account with one connection are both kept: the first gives up its closing padding instead of making the second fail.
+- HLS recordings retry after a dropped connection.
+- A guide address that fails no longer throws away the programmes from the guides that worked.
+- Favorite lists, guide assignments, saved searches, reminders and resume positions follow a channel when the provider renumbers it.
+- More channels have catch-up, and catch-up times use the provider's clock.
+- Stream headers separated by "|" work.
+
 ## 0.8.14
 
 - Accessibility and external-player fixes from the Python client's PRs #121-#125, applied natively: the first "Playing" announcement of each request is now spoken at the important level (heard at the default Announcements setting) instead of only at the detailed level, and later Playing announcements in the same request stay detailed so stall recoveries do not repeat it; VidHub and SenPlayer join VLC, Infuse, nPlayer and Outplayer in Play in another app, with their URL schemes declared so installed copies are actually found; and the category (group) list on iPhone now marks the current category as selected for VoiceOver, matching the wide layout. HTTPS already used the system trust store with no custom certificates or pinning, and settings already lived in the app container (UserDefaults), outside the app bundle, so those two needed no change. VoiceOver behaviour cannot be proven by CI: the announcement and selected-trait changes are covered by unit tests for their decision logic and link/scheme checks, but a real VoiceOver pass on a device is still needed to confirm how they sound.
