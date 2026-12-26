@@ -603,6 +603,17 @@ final class ParsingTests: XCTestCase {
 		XCTAssertFalse(Updater.isNewer("0.1.9", "0.2"))
 	}
 
+	func testStoreLinkAvoidsAltStorePAL() {
+		func scheme(_ installed: String...) -> String? { Updater.storeLink { installed.contains($0.scheme ?? "") }?.scheme }
+		XCTAssertNil(scheme("altstore", "altstore-pal"))
+		XCTAssertEqual(scheme("altstore", "altstore-pal", "altstore-classic"), "altstore-classic")
+		XCTAssertEqual(scheme("altstore", "altstore-pal", "sidestore"), "sidestore")
+		XCTAssertEqual(scheme("altstore"), "altstore")
+		XCTAssertNil(scheme())
+		XCTAssertEqual(Updater.storeLink { _ in true }?.absoluteString,
+			"altstore-classic://source?url=https%3A%2F%2Faltstore%2Eserrebiradio%2Ecom%2Fapps%2Ejson")
+	}
+
 	func testSubtitleCues() {
 		let srt = "1\r\n00:00:01,000 --> 00:00:02,500\r\n<i>Hello</i> &amp;\r\nthere\r\n\r\n2\r\n00:00:02,000 --> 00:00:04,000\r\nSecond\r\n\r\nno timing here\r\n"
 		let cues = SubtitleCues.parse(srt)

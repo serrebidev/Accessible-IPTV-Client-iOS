@@ -86,7 +86,7 @@ A Beállítások exportálása fájlba menti a forrásokat, fiókokat, kedvencek
 
 # Frissítések
 
-Az alkalmazás naponta egyszer keres új verziót. A Továbbiak, Frissítések keresése azonnal ellenőriz. A Telepítés megnyitja az AltStore-t, amely telepíti.
+Az alkalmazás naponta egyszer keres új verziót. A Továbbiak, Frissítések keresése azonnal ellenőriz. A Telepítés megnyitja az AltStore-t, amely telepíti. Az AltStore PAL nem tudja telepíteni ezt az alkalmazást. Ha csak AltStore PAL van, vagy nincs AltStore, a Telepítés a letöltési oldalt nyitja meg.
 
 # CarPlay
 

@@ -86,7 +86,7 @@ Einstellungen exportieren speichert Quellen, Zugangsdaten, Favoriten und Optione
 
 # Updates
 
-Die App sucht einmal am Tag nach einer neuen Version. Mehr, Nach Updates suchen prüft sofort. Installieren öffnet AltStore, das sie installiert.
+Die App sucht einmal am Tag nach einer neuen Version. Mehr, Nach Updates suchen prüft sofort. Installieren öffnet AltStore, das sie installiert. AltStore PAL kann diese App nicht installieren. Wenn du nur AltStore PAL oder gar kein AltStore hast, öffnet Installieren die Download-Seite.
 
 # CarPlay
 

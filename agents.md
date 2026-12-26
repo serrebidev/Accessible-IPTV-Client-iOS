@@ -114,6 +114,8 @@ plus a CarPlay audio scene. iOS 18 / tvOS 18 / visionOS 2 (SwiftVLC's minimum).
 2. The Build workflow (macos runner) publishes `AccessibleIPTV-X.Y.Z-{iOS,tvOS,visionOS}.ipa` to the release.
 3. In `../serrebiALT`: `python add_app.py AccessibleIPTV-X.Y.Z-iOS.ipa --url <release asset url> --notes "..."`,
    commit and push apps.json. AltStore re-signs the .ipa with the user’s own profile on install.
+   AltStore PAL refuses the source (no `marketplaceID`: the apps are not notarized) and also answers `altstore://`,
+   so the app opens stores through `Updater.storeLink` only. Never invent a `marketplaceID`: Classic then refuses the source.
 
 ## Agent skills
 

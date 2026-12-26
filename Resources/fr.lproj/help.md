@@ -86,7 +86,7 @@ Exporter les réglages enregistre sources, identifiants, favoris et options dans
 
 # Mises à jour
 
-L’app cherche une nouvelle version une fois par jour. Plus, Rechercher des mises à jour le fait tout de suite. Installer ouvre AltStore, qui l’installe.
+L’app cherche une nouvelle version une fois par jour. Plus, Rechercher des mises à jour le fait tout de suite. Installer ouvre AltStore, qui l’installe. AltStore PAL ne peut pas installer cette app. Si vous n’avez qu’AltStore PAL, ou pas d’AltStore, Installer ouvre la page de téléchargement.
 
 # CarPlay
 

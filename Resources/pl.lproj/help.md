@@ -86,7 +86,7 @@ Eksportuj ustawienia zapisuje źródła, loginy, ulubione i opcje do pliku. Impo
 
 # Aktualizacje
 
-Aplikacja sprawdza nową wersję raz dziennie. Więcej, Sprawdź aktualizacje sprawdza od razu. Zainstaluj otwiera AltStore, który ją instaluje.
+Aplikacja sprawdza nową wersję raz dziennie. Więcej, Sprawdź aktualizacje sprawdza od razu. Zainstaluj otwiera AltStore, który ją instaluje. AltStore PAL nie może zainstalować tej aplikacji. Jeśli masz tylko AltStore PAL albo nie masz AltStore, Zainstaluj otwiera stronę pobierania.
 
 # CarPlay
 

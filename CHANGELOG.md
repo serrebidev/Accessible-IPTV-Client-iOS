@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.19
+
+- Installing an update no longer opens AltStore PAL, which refused the serrebiALT source ("missing a marketplaceID"). AltStore PAL only takes apps notarized by Apple, and this one is not. Install now opens AltStore Classic or SideStore. If you have neither, it opens the download page.
+
 ## 0.8.18
 
 - Settings: VoiceOver reads each announcement level by its own name. All four options used to read as "Announcements".

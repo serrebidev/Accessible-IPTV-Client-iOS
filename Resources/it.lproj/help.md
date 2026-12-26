@@ -86,7 +86,7 @@ Esporta impostazioni salva sorgenti, accessi, preferiti e opzioni in un file. Im
 
 # Aggiornamenti
 
-L’app cerca una nuova versione una volta al giorno. Altro, Cerca aggiornamenti controlla subito. Installa apre AltStore, che la installa.
+L’app cerca una nuova versione una volta al giorno. Altro, Cerca aggiornamenti controlla subito. Installa apre AltStore, che la installa. AltStore PAL non può installare questa app. Se hai solo AltStore PAL, o non hai AltStore, Installa apre la pagina di download.
 
 # CarPlay
 

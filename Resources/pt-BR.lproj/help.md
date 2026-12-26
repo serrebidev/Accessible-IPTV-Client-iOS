@@ -86,7 +86,7 @@ Exportar configurações salva fontes, logins, favoritos e opções em um arquiv
 
 # Atualizações
 
-O app procura uma nova versão uma vez por dia. Mais, Procurar atualizações verifica agora. Instalar abre o AltStore, que faz a instalação.
+O app procura uma nova versão uma vez por dia. Mais, Procurar atualizações verifica agora. Instalar abre o AltStore, que faz a instalação. O AltStore PAL não consegue instalar este app. Se você só tem o AltStore PAL, ou não tem o AltStore, Instalar abre a página de download.
 
 # CarPlay
 

@@ -13,6 +13,17 @@ public enum Updater {
 		public let page: String
 	}
 
+	/// The link that opens this app's source in the installed store, or nil for the release page.
+	/// AltStore PAL answers altstore:// too, but refuses every source whose apps are not notarized by Apple.
+	/// AltStore Classic has its own scheme since 2.2; plain altstore:// is for older ones, without PAL around.
+	public static func storeLink(canOpen: (URL) -> Bool) -> URL? {
+		func link(_ scheme: String) -> URL? {
+			let source = altSource.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? altSource
+			return URL(string: "\(scheme)://source?url=\(source)").flatMap { canOpen($0) ? $0 : nil }
+		}
+		return link("altstore-classic") ?? link("sidestore") ?? (link("altstore-pal") == nil ? link("altstore") : nil)
+	}
+
 	/// The newer release, or nil when this build is current.
 	public static func check(current: String) async throws -> Release? {
 		let o = try JSONDecoder().decode(JSONValue.self, from: try await Net.data("https://api.github.com/repos/\(repo)/releases/latest"))

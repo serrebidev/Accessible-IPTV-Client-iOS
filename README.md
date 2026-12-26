@@ -90,11 +90,11 @@ Built for VoiceOver following the [CVS Health iOS SwiftUI accessibility techniqu
 
 ## Install
 
-Add the serrebiALT source to AltStore:
+Add the serrebiALT source to AltStore Classic or SideStore:
 
 https://altstore.serrebiradio.com/apps.json
 
-then install Accessible IPTV from it. AltStore keeps it updated. The `.ipa` files for iPhone and iPad, Apple TV and Vision Pro are also on the [Releases page](https://git.serrebiradio.com/serrebi/Accessible-IPTV-Client-iOS/releases) for other sideloading tools. Needs iOS 18, tvOS 18 or visionOS 2 or later.
+then install Accessible IPTV from it. The store keeps it updated. AltStore PAL cannot add this source: it only takes apps notarized by Apple, and this one is not. The `.ipa` files for iPhone and iPad, Apple TV and Vision Pro are also on the [Releases page](https://git.serrebiradio.com/serrebi/Accessible-IPTV-Client-iOS/releases) for other sideloading tools. Needs iOS 18, tvOS 18 or visionOS 2 or later.
 
 ## Getting started
 

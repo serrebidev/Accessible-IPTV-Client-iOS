@@ -760,17 +760,10 @@ struct MainView: View {
 		}
 	}
 
-	/// AltStore installs the update from the source this app came from; without it, the release page.
+	/// AltStore Classic or SideStore installs the update from this app's source; without them, the release page.
 	private func install(_ r: Updater.Release) {
 		#if os(iOS)
-		let source = Updater.altSource.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? Updater.altSource
-		for scheme in ["altstore", "sidestore"] {
-			if let u = URL(string: "\(scheme)://source?url=\(source)"), UIApplication.shared.canOpenURL(u) {
-				UIApplication.shared.open(u)
-				return
-			}
-		}
-		if let page = URL(string: r.page) { openURL(page) }
+		if let link = Updater.storeLink(canOpen: { UIApplication.shared.canOpenURL($0) }) ?? URL(string: r.page) { openURL(link) }
 		#endif
 	}
 

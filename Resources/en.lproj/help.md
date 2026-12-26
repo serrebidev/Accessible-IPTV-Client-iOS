@@ -86,7 +86,7 @@ Export settings saves sources, logins, favourites and options to a file. Import 
 
 # Updates
 
-The app checks for a new version once a day. More, Check for updates checks now. Install opens AltStore, which installs it.
+The app checks for a new version once a day. More, Check for updates checks now. Install opens AltStore, which installs it. AltStore PAL cannot install this app. If you only have AltStore PAL, or no AltStore, Install opens the download page.
 
 # CarPlay
 

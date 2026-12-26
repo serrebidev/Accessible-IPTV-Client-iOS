@@ -26,8 +26,8 @@ packages:
     revision: 263dc11579274e83458bd3839715caf99f3d8969
 settings:
   base:
-    MARKETING_VERSION: 0.8.18
-    CURRENT_PROJECT_VERSION: 55
+    MARKETING_VERSION: 0.8.19
+    CURRENT_PROJECT_VERSION: 56
     SWIFT_VERSION: "5.0"
 targets:
   AccessibleIPTV:
@@ -89,7 +89,7 @@ targets:
         # Recordings appear in the Files app under On My iPhone.
         UIFileSharingEnabled: true
         LSSupportsOpeningDocumentsInPlace: true
-        LSApplicationQueriesSchemes: [vlc-x-callback, infuse, nplayer-http, nplayer-https, outplayer, open-vidhub, senplayer, altstore, sidestore]
+        LSApplicationQueriesSchemes: [vlc-x-callback, infuse, nplayer-http, nplayer-https, outplayer, open-vidhub, senplayer, altstore, altstore-classic, altstore-pal, sidestore]
   PlaybackTests:
     type: bundle.unit-test
     platform: iOS

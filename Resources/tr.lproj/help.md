@@ -86,7 +86,7 @@ Ayarları dışa aktar; kaynakları, girişleri, favorileri ve seçenekleri bir 
 
 # Güncellemeler
 
-Uygulama günde bir kez yeni sürüm arar. Diğer, Güncellemeleri denetle hemen denetler. Yükle, onu yükleyen AltStore’u açar.
+Uygulama günde bir kez yeni sürüm arar. Diğer, Güncellemeleri denetle hemen denetler. Yükle, onu yükleyen AltStore’u açar. AltStore PAL bu uygulamayı yükleyemez. Yalnızca AltStore PAL varsa veya AltStore yoksa Yükle, indirme sayfasını açar.
 
 # CarPlay
 
