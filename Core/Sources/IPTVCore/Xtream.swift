@@ -75,32 +75,41 @@ public enum Xtream {
 		/// and XUI panels always send (Dispatcharr apps/output/views.py _build_xc_server_info).
 		/// Its playlist header marks M3U channels (catchup-timezone); an Xtream login has no header.
 		var dispatcharr: Bool
+		/// The account lists m3u8 but not ts as an output (teleelevidenie): its ".ts" address
+		/// answers with an HLS playlist, which the transport-stream player cannot open.
+		var hlsOnly = false
 	}
 
 	static func panel(_ src: Source, body: Data, finalURL: URL?) -> Panel {
-		var dispatcharr = false
-		if case .object(let root)? = try? JSONDecoder().decode(JSONValue.self, from: body), case .object(let info)? = root["server_info"] {
-			dispatcharr = info["https_port"] == nil && info["rtmp_port"] == nil
+		var dispatcharr = false, hlsOnly = false
+		if case .object(let root)? = try? JSONDecoder().decode(JSONValue.self, from: body) {
+			if case .object(let info)? = root["server_info"] { dispatcharr = info["https_port"] == nil && info["rtmp_port"] == nil }
+			if case .object(let user)? = root["user_info"], case .array(let list)? = user["allowed_output_formats"] {
+				let formats = list.map { $0.text.lowercased() }
+				hlsOnly = formats.contains("m3u8") && !formats.contains("ts")
+			}
 		}
 		var base = src.url
 		if let final = finalURL, final.scheme == "https", let from = URL(string: src.url), from.scheme == "http",
 			from.host == final.host, let cut = final.absoluteString.range(of: "/player_api.php") {
 			base = String(final.absoluteString[..<cut.lowerBound])
 		}
-		return Panel(base: base, dispatcharr: dispatcharr)
+		return Panel(base: base, dispatcharr: dispatcharr, hlsOnly: hlsOnly)
 	}
 
-	/// One get_live_streams entry. TS, not m3u8: some servers (Dispatcharr) answer m3u8 with HTTP 500.
+	/// One get_live_streams entry. TS unless the panel has none: some servers (Dispatcharr) answer m3u8 with HTTP 500.
 	static func live(_ src: Source, _ o: [String: String], _ cats: [String: String], _ panel: Panel? = nil) -> Channel {
 		let id = o["stream_id"] ?? ""
 		var attrs: [String: String] = [:]
 		if panel?.dispatcharr == true { attrs[Channel.dispatcharrAttr] = "1" }
 		if o["tv_archive"] == "1" { attrs["catchup"] = "xc"; attrs["catchup-days"] = o["tv_archive_duration"] ?? "" }
+		let ext = panel?.hlsOnly == true ? "m3u8" : "ts"
+		if attrs["catchup"] != nil && ext != "ts" { attrs[Channel.catchupExt] = ext }
 		if let n = o["num"], !n.trimmingCharacters(in: .whitespaces).isEmpty, n != "null" { attrs[Channel.chno] = n }
 		let epg = o["epg_channel_id"]
 		return Channel(
 			sourceId: src.id, itemId: id, name: o["name"] ?? "", group: cats[o["category_id"] ?? ""] ?? ungrouped,
-			url: "\(panel?.base ?? src.url)/live/\(Source.pathEnc(src.username))/\(Source.pathEnc(src.password))/\(id).ts",
+			url: "\(panel?.base ?? src.url)/live/\(Source.pathEnc(src.username))/\(Source.pathEnc(src.password))/\(id).\(ext)",
 			tvgId: epg == "null" ? "" : epg ?? "", attrs: attrs
 		)
 	}

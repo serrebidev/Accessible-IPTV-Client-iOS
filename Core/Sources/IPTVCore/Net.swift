@@ -105,11 +105,12 @@ public enum Net {
 		return (try gunzipIfNeeded(d), resp?.url)
 	}
 
-	/// [data] as sent, and given up with the task that asked: a stopped recording frees its connection.
-	static func fetch(_ s: String, headers: [String: String]) async throws -> Data {
+	/// [data] as sent and the address it came from after redirects, given up with the task that
+	/// asked: a stopped recording frees its connection.
+	static func fetch(_ s: String, headers: [String: String]) async throws -> (Data, String) {
 		let (d, resp) = try await session.data(for: try request(s, headers: headers))
 		try check(resp)
-		return d
+		return (d, resp.url?.absoluteString ?? s)
 	}
 
 	public static func text(_ s: String, headers: [String: String] = [:]) async throws -> String {

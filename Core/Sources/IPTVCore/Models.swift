@@ -130,6 +130,9 @@ public struct Channel: Hashable, Identifiable {
 	}
 	public static let dispatcharrAttr = "x-dispatcharr"
 
+	/// Set on channels of an HLS-only Xtream panel: its archive addresses end in this, not ts.
+	public static let catchupExt = "catchup-ext"
+
 	/// The provider's channel number (M3U tvg-chno, Xtream num, Stalker number), or "".
 	public var number: String { attrs[Channel.chno] ?? "" }
 

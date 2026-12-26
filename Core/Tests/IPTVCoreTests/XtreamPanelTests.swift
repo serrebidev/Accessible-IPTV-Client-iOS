@@ -19,6 +19,22 @@ final class XtreamPanelTests: XCTestCase {
 		XCTAssertFalse(Xtream.live(src, ["stream_id": "7"], [:], nil).isDispatcharr)
 	}
 
+	func testPanelWithoutTsPlaysHls() {
+		// teleelevidenie: the .ts address answers with an HLS playlist.
+		let src = source("http://tv.example")
+		let p = Xtream.panel(src, body: Data(#"{"user_info":{"allowed_output_formats":["hls","m3u8"]},"server_info":{"https_port":443}}"#.utf8), finalURL: nil)
+		let ch = Xtream.live(src, ["stream_id": "7", "tv_archive": "1", "tv_archive_duration": "3"], [:], p)
+		XCTAssertEqual(ch.url, "http://tv.example/live/user/pass/7.m3u8")
+		XCTAssertEqual(Catchup.url(ch, 0, 1_800_000, zone: TimeZone(identifier: "UTC")!), "http://tv.example/timeshift/user/pass/30/1970-01-01:00-00/7.m3u8")
+		let both = Xtream.panel(src, body: Data(#"{"user_info":{"allowed_output_formats":["m3u8","ts"]}}"#.utf8), finalURL: nil)
+		XCTAssertFalse(both.hlsOnly)
+	}
+
+	func testShiftCatchupNeedsNoTemplate() {
+		let ch = Channel(sourceId: "s", itemId: "1", name: "A", group: "G", url: "http://h/play/mpegts-c1", attrs: ["catchup": "shift", "catchup-days": "3"])
+		XCTAssertEqual(Catchup.url(ch, 60_000, 120_000, now: 5_000), "http://h/play/mpegts-c1?utc=60&lutc=5")
+	}
+
 	func testSameHostHttpsRedirectBecomesTheStreamBase() {
 		let src = source("http://tv.example")
 		let final = URL(string: "https://tv.example/player_api.php?username=user&password=pass")

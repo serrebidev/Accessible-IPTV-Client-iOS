@@ -40,7 +40,8 @@ plus a CarPlay audio scene. iOS 18 / tvOS 18 / visionOS 2 (SwiftVLC's minimum).
 - libVLC 4 options (`StreamOptions` in Playback.swift): `:http-reconnect` is dead (legacy HTTP module
   only); live `.ts` uses `:http-continuous=1` (reconnect in place, never on HLS or files: it refetches a
   finished body forever). HLS through VLC ignores network-caching: `:adaptive-livedelay` (15 s floor).
-  Provider URLs stay `.ts` (Dispatcharr answers `.m3u8` with 500). On iPhone/iPad, VideoRelay uses
+  Provider URLs stay `.ts` (Dispatcharr answers `.m3u8` with 500), unless `allowed_output_formats` has
+  m3u8 but no ts (teleelevidenie: `Panel.hlsOnly`). On iPhone/iPad, VideoRelay uses
   shipped VLC transcode/HLS modules to create local H.264/AAC HLS for AirPlay video and Chromecast.
   No separate server. Conversion needs foreground use and receiver access to the phone’s LAN address.
   PlaybackTeardown waits for VLC’s asynchronous stop (`stopAndWait`) before another provider reader
@@ -87,6 +88,7 @@ plus a CarPlay audio scene. iOS 18 / tvOS 18 / visionOS 2 (SwiftVLC's minimum).
   Recording keeps the app awake with a silent looping sound while recording or a schedule is within 6 h;
   otherwise a local notification at start time asks to open the app. iOS cannot wake an app on time.
 - tvOS: data and recordings live in Caches (no persistent storage); no file picker, voice or notifications.
+- Never put `.accessibilityLabel` on an inline Picker: it replaces the name of every option (0.8.18).
 - Accessibility: follow cvs-health/ios-swiftui-accessibility-techniques. Rows are one element
   (`.row(speech, actions:)`): VoiceOver custom actions + context menu, never per-row buttons. Headings via
   `.heading()`. Status changes go through `announce()`. Errors: text under the field, VoiceOver focus moved

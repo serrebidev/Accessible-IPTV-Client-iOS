@@ -87,7 +87,7 @@ struct SettingsView: View {
 					Text(L("announce_important")).tag(2)
 					Text(L("announce_detailed")).tag(3)
 				}
-				.accessibilityLabel(L("announcements"))
+				// No accessibilityLabel: on an inline picker it replaces the name of every option.
 				#if os(tvOS)
 				.pickerStyle(.navigationLink)
 				#else

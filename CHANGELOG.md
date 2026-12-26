@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.18
+
+- Settings: VoiceOver reads each announcement level by its own name. All four options used to read as "Announcements".
+- Recording an HLS channel or programme works when the provider's address redirects to another server.
+- Xtream logins that offer HLS but not TS now use HLS, for live channels and catch-up.
+- Catch-up works with playlists marked catchup="shift", such as OTT Navigator playlists.
+
 ## 0.8.17
 
 - The Siri AI tools are on. On iOS 27.3, Siri can run the app's actions from a natural request (what is on BBC One later, record the football tonight) instead of only the fixed App Shortcut phrases. Apple allows 40 tools, so near-identical actions are merged into one tool with a choice: pause, resume or stop; send to a cast device or stop sending; start or leave SharePlay; refresh the guide or the channel lists; set or cancel a reminder; watch or download a programme; open a channel guide or a programme; and share what is playing, a programme or a recording. Every action is still in Shortcuts, and the Stop playback phrase keeps its own action.

@@ -91,7 +91,7 @@ public enum Catchup {
 			let user = path.substring(with: m.range(at: 1)), pass = path.substring(with: m.range(at: 2)), id = path.substring(with: m.range(at: 3))
 			let token = tokenFormat(wallClock(start, ch, zone))
 			let query = uri.query.map { "?\($0)" } ?? ""
-			return "\(uri.scheme)://\(uri.authority)/timeshift/\(user)/\(pass)/\(durationMin)/\(token)/\(id).ts\(query)\(headerTail)"
+			return "\(uri.scheme)://\(uri.authority)/timeshift/\(user)/\(pass)/\(durationMin)/\(token)/\(id).\(ch.attrs[Channel.catchupExt] ?? "ts")\(query)\(headerTail)"
 		}
 
 		if tokens.contains(where: { source.contains($0.0) }) {
@@ -135,12 +135,15 @@ public enum Catchup {
 		String(format: "%04d-%02d-%02d:%02d-%02d", w.year, w.month, w.day, w.hour, w.minute)
 	}
 
-	/// The template of a known provider that only sends `timeshift` (Python
+	/// `catchup="shift"` names this template (Kodi), as teleelevidenie's OTT Navigator playlist does.
+	/// Also the template of a known provider that only sends `timeshift` (Python
 	/// `_implicit_catchup_source`): teleelevidenie leaves catchup-source out of its newer playlists.
 	private static func implicitSource(_ ch: Channel) -> String {
+		let shift = "?utc=${start}&lutc=${timestamp}"
+		if (ch.attrs["catchup"] ?? "").caseInsensitiveCompare("shift") == .orderedSame { return shift }
 		guard (ch.attrs["catchup"] ?? "").trimmingCharacters(in: .whitespaces).isEmpty, (archiveWindowDays(ch.attrs["timeshift"]) ?? 0) > 0 else { return "" }
 		let host = (URLComponents(string: ch.url.before("|").trimmingCharacters(in: .whitespaces))?.host ?? "").lowercased().trimmingSuffix(".")
-		return host == "teleelevidenie.com" || host.hasSuffix(".teleelevidenie.com") ? "?utc=${start}&lutc=${timestamp}" : ""
+		return host == "teleelevidenie.com" || host.hasSuffix(".teleelevidenie.com") ? shift : ""
 	}
 
 	/// Archive start on the provider's clock: "UTC" (Dispatcharr), an IANA zone, else local.
